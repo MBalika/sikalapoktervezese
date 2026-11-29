@@ -6,6 +6,10 @@ Az angol változat a magyar forrásból készül: az i18n/apply.mjs a fordítás
 JS-karakterláncok) az i18n/en_*.tsv párjai szerint cseréli. Hiányzó fordításnál vagy hibás párnál a build leáll.
 (Előfeltétel: cd _src && npm install)
 """
+def _kp(h):  # frissítéskor ugyanott marad az oldal (közös keep-pos.min.js a <head> elején)
+    import pathlib as _p
+    js = (_p.Path(__file__).resolve().parent / 'keep-pos.min.js').read_text(encoding='utf-8')
+    return h if '/*keep-pos*/' in h else h.replace('<head>', '<head>\n<script>' + js + '</script>', 1)
 import os, pathlib, shutil, subprocess, sys
 
 def _bxt(h):  # dobozcímek középre (formázás skill) – boxtitle.inc.html a build.py mellett
@@ -75,7 +79,7 @@ def build(src, out, lang):
 </body>
 </html>
 """
-    out.write_text(_bxt(html))
+    out.write_text(_kp(_bxt(html)))
     print(out.name, len(html) // 1024, 'KB')
 
 build(R, R.parent / 'index.html', 'hu')

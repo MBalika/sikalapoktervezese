@@ -629,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const centerFigs = () => $$('.svgwrap').forEach(w => { if (w.scrollWidth > w.clientWidth + 4 && !w.dataset.sc) { w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; w.dataset.sc = '1'; } });
   requestAnimationFrame(centerFigs); setTimeout(centerFigs, 800);
   // horgonyra érkezéskor a késleltetett tartalmak után még egyszer odaugrunk
-  if (location.hash && location.hash.length > 1) {
+  if (location.hash && location.hash.length > 1 && !(window.__keepPos && window.__keepPos.restoring)) {   // frissítéskor a keep-pos áll vissza
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (t) [400, 1200].forEach(ms => setTimeout(() => t.scrollIntoView({ block: 'start' }), ms));
   }
