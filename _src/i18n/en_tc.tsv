@@ -1,0 +1,91 @@
+# 2026-11-30: 07 Teszt és fogalomtár (rendező játék, igaz/hamis lista, fogalomtár témákkal és ugrással)
+aeb32ca	<a class="btn" href="#top">↑ Back to the start</a>
+95a8f9e	The terms of shallow foundation design in brief. Search for a word or filter by chapter – one click takes you from any term to the relevant part.
+eed2ceb	Results are stored only in this browser.
+0621e06	Decide for each of the forty statements whether it is true. The statements follow the order of the chapters; the bar at the bottom keeps track of your score, and <b>Start again</b> lets you begin anew at any time.
+ba20c08	True or false?
+78a96e6	Sort the situations!
+a5e08a3	We close the circle with the decision of the first station. Sort the situations according to whether they can be solved with a shallow foundation, or the load has to be taken deeper by a load-transferring element. Drag each card into the right box – or tap it, then the box.
+791bd47	You have reached the end of shallow foundation design! Now check how much has stuck: first decide for thirteen situations whether a shallow or a deep foundation suits them, then for forty statements whether they are true – after each answer you get a short explanation. At the end a searchable glossary helps you revise.
+f0e99fc	Test and glossary
+992dcbd	Station 7 · sorting game · 40 true/false · glossary
+11d80e3	<span class="fill"></span>⏎      <a class="st" data-sec="mikor" href="#mikor" style="--k:var(--c1)"><i></i><span>01 Shallow?</span></a>⏎      <a class="st" data-sec="tipusok" href="#tipusok" style="--k:var(--c2)"><i></i><span>02 Types</span></a>⏎      <a class="st" data-sec="menet" href="#menet" style="--k:var(--c3)"><i></i><span>03 Process</span></a>⏎      <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Foundation level</span></a>⏎      <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Limit states</span></a>⏎      <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Bearing failure</span></a>⏎      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Test and glossary</span></a>⏎      <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/" target="_blank" rel="noopener"><i></i><span>Bearing res. ↗</span></a>
+032fd70	Total
+2bb0386	07 Shallow or deep? (sorting)
+e15ce4a	The piles pass through the soft layer and transfer the load into the bearing gravel.
+8b13087	If the high construction groundwater level makes a shallow foundation more expensive, a deep foundation is the more economical choice.
+660f778	High groundwater, costly dewatering
+c9ee5f2	Under a strongly inclined load a shallow foundation could slide.
+44009d1	Large inclined load, risk of sliding
+39233fb	If a shallow foundation would settle too much, the load has to be taken deeper.
+56719d9	Unacceptable settlement with a shallow foundation
+6416bd5	Water could scour and undermine the ground beneath a shallow foundation.
+83a6fca	A load-transferring element – a pile, for example – is needed between the structure and the deep bearing layer.
+71411bd	Bearing layer only at 15 m depth
+c7f52c0	For a building with a basement, “near the surface” means near the superstructure – the basement floor.
+f9c0e39	House with a basement, bearing layer below the basement floor
+f8cc3af	Its underside may stay above the frost depth if it rests on compacted granular bedding at least 50–60 cm thick.
+7615bbf	Ground-bearing slab on compacted bedding
+2a6a112	It is built with shallow-foundation technology and designed as a shallow foundation: without shaft resistance.
+0f17aeb	Deepened shallow foundation 3–5 m deep
+aa01697	A shallow foundation may also do if it avoids costly dewatering or a deep foundation.
+52f6058	Weaker ground, warehouse insensitive to settlement
+f1385d7	A raft: the weight of the building is spread over a large area.
+22bf029	Weak ground, nothing better at depth
+75d7e70	A strip footing below the frost depth (0.8–1.0 m) – a deep foundation would be an unnecessary cost here.
+c3912a7	Family house on dense sand
+a256419	The classic case: the footing transfers the load directly to the bearing layer.
+1ce4a7c	Bearing layer within 1–2 m
+bf13cfb	Which failure mode is to be expected as a function of the relative density and the relative depth (D/B*).
+c00b99b	Vesić’s chart
+fe9eb67	In general shear failure it has a distinct peak; in local shear failure and punching there is no peak, and the curve gets steeper and steeper.
+29b7d46	Canada, 1913: on first filling, a deep bearing failure developed in the clay beneath the raft of the grain elevator – the classic example of the GEO limit state.
+2a9cb70	Transcona grain elevator
+d87c500	Different settlements of the footings; it can tilt and crack the structure – a serviceability limit state.
+ce71160	A new building next to an old one: the new foundation level must not be above the old one; if it is deeper, the old foundation has to be underpinned.
+5a01591	Building next to an existing one
+d8f2959	Stepped connection of two foundation levels at different depths: the line joining the corner points is at most 30°, and on sloping ground one step is at most 50 cm high.
+993b34e	Stepped foundation
+6f2d2de	Choice of type and foundation level, sizing of the base area at the ultimate limit state, settlement check, positional stability and uplift, and finally structural design (concrete grade, reinforcement).
+43dc0b2	The first step of design is to check whether the report is adequate – if not, additional ground investigation is needed.
+3bfda7a	In framed buildings with larger loads, a raft thickened under the columns: it prevents punching shear.
+288fe72	Flat-slab type raft
+331b675	Fixing a steel column to the footing: it transfers any tensile forces and can also provide a moment-resisting connection.
+9cbf9f0	Anchor-bolt connection
+05993f4	Partition walls must also have foundations: a separate strip footing, a thickened floor slab or a reinforced concrete beam.
+89a8133	Foundations for partition walls
+21a8c5a	Concrete placed and tamped in layers between the trench sides; formwork is needed only where near-vertical trench sides do not stand in the granular soil.
+a6f117f	Bearing failure
+f5328f8	Limit states
+ffc6029	Foundation level
+724de8c	Design process
+279e954	Foundation types
+bc33dbf	Shallow or deep
+cb87737	What is more, the line joining the corner points of the steps may be at most 30°.
+c08f9e3	Quite the opposite: they are relatively flexible, so they can be stiffened with ribs.
+0e71072	Because they are relatively thin, raft foundations are usually very stiff.
+5a00652	Not necessarily: a raft foundation may also be considered, which spreads the weight of the building over a large area.
+abd9758	If the near-surface layer is weak and there is nothing better deeper down, a deep foundation must always be designed.
+3967816	For a building with a basement, close to the superstructure – the basement floor.
+14219de	No match – try a shorter part of a word.
+cf9fd72	Go to the chapter →
+adc278b	Filter by chapter
+033f894	Search the terms… (e.g. frost depth, raft, GEO)
+1df770d	<span>Answered: <b>${done}/${TF_ITEMS.length}</b></span><span>Correct: <b>${ok}</b></span>
+4a41774	Worth revising.
+fa50020	Good result!
+47ab8d7	Excellent!
+85e9fe5	<b>Solution</b>Every situation is now in its place. Press Start again to have another go.
+4b2efd3	<b>Start!</b>Drag the cards into the right box – or tap a card, then the box.
+4d98a98	<b>Done!</b>You have sorted all ${ITEMS.length} situations, ${st.first} of them right first time.
+c6c9179	<b>✗ Not quite – ${it.t}</b>${it.e}
+e6a2c49	Sorted: <b>${st.done}/${ITEMS.length}</b> · right first time: <b>${st.first}</b>
+4db3e11	a load-transferring element is needed
+c3cf618	the bearing layer is near the surface
+020ae72	Situations waiting to be sorted
+267d7d4	Solution
+6888643	True.
+1337f76	False.
+59e63f7	All
+3e8648e!	${n} / ${GLOSSARY.length} terms
+a30c962	12 m of soft clay over gravel

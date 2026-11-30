@@ -56,17 +56,6 @@ e599a35	Flawless! You decided correctly in every case.
 6ada5d2	Nice result! Look again at the cases you got wrong.
 c8ada00	It is worth going through the cases again.
 d65a779	Again
-a2e2385	Statement ${i + 1} / ${items.length} · ${ok} correct so far
-22a5581	<b>${r ? 'Helyes' : 'Tévedés'} – the statement is ${it.a ? 'igaz' : 'hamis'}.</b> ${it.e}
 551597f	Correct
-f152fb9	Wrong
-9ef2cee	true
-4670909	false
-3951bcb	Next →
-bc4bd30	${ok} / ${items.length} correct answers (${Math.round(ok / items.length * 100)} %)
-d5901ec	Excellent – you have the basics of designing shallow foundations at your fingertips.
-77473e3	Good result; it is worth rereading the explanations of the statements you got wrong.
-86b2fe3	Go through the chapters again, then try once more!
-dec1fec	Start again in shuffled order
 2306d01	True
 e7676db	False

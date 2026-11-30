@@ -9,8 +9,6 @@ ad3639b	The holding-down bolts of a steel column serve to transfer any tensile f
 b260767	They can also provide a moment-resisting connection in one or two directions.
 6294bb9	A continuous beam foundation reduces differential settlements in both directions.
 f493a90	Only in one direction; in both directions it is the beam-grid foundation.
-173de3a	Because they are relatively thin, raft foundations are usually very flexible.
-bcc7ec4	They can be stiffened with ribs.
 9083aae	A mushroom (flat-slab) type raft serves to prevent punching.
 faa024c	In framed buildings, with larger loads.
 7e90377	For a ground-bearing raft, the underside of the slab may stay above the frost depth.
@@ -41,7 +39,6 @@ e3c5aae	In stepped deepening, the line joining the corners may be at most 45°.
 5f3aecb	On sloping ground an inclined foundation level may be designed if the slope is small.
 8b3829d	Never design an inclined foundation level; it must always be stepped.
 c20e5ff	On sloping ground, a single step should be no higher than 50 cm.
-76b33ae	True: a higher step is not allowed on sloping ground.
 816fe23	The foundation level of the new building may be above that of the neighbour’s old building if the new building is lighter.
 328bb93	It must not be above the old one; it has to be deepened if necessary.
 ab81299	Bearing failure beneath the foundation is a GEO ultimate limit state.

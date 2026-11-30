@@ -579,6 +579,105 @@ dl > div{text-align:center}
 .xref { background: transparent; }
 .xref small, .xref-h { color: color-mix(in srgb, var(--ink) 64%, transparent); }
 
+/* ============ 07 Teszt és fogalomtár: rendező játék, igaz/hamis lista, fogalomtár ============ */
+#onell h3{text-align:center}
+#lab-rendezo{overflow:visible}
+.srt{padding:16px}
+.srt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.srt-score{font:600 .84rem/1.4 var(--f-mono);color:var(--ink-2)}
+.srt-score b{color:var(--ink)}
+.srt-sp{flex:1}
+.srt-pool{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;min-height:58px;padding:14px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--card-2)}
+.srt-chip{max-width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 .9rem/1.3 var(--f-body);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}
+.srt-chip:hover{border-color:var(--k)}
+.srt-chip.sel{border-color:var(--lime-ink);background:var(--lime-soft);box-shadow:0 0 0 3px var(--lime-soft)}
+.srt-chip.drag{position:relative;z-index:30;cursor:grabbing;box-shadow:var(--shadow);transition:none}
+.srt-chip.placed{cursor:default;touch-action:auto}
+.srt-bin[data-k=s] .srt-chip.placed{border-color:color-mix(in srgb,var(--c1) 55%,transparent);background:var(--c1s)}
+.srt-bin[data-k=m] .srt-chip.placed{border-color:color-mix(in srgb,var(--c4) 55%,transparent);background:var(--c4s)}
+.srt-chip.bad{animation:srtShake .35s}
+@keyframes srtShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.srt-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.srt-bin{border:2px solid var(--line);border-radius:var(--r);background:var(--card);min-height:150px;padding:12px;transition:border-color .15s,background .15s}
+.srt-bin[data-k=s]{border-top:5px solid var(--c1)}
+.srt-bin[data-k=m]{border-top:5px solid var(--c4)}
+.srt-bin.armed{cursor:pointer;border-style:dashed}
+.srt-bin.hover,.srt-bin.armed:hover{background:var(--card-2)}
+.srt-bin-h{text-align:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line-2)}
+.srt-bin-h b{display:block;font:700 1.25rem/1.2 var(--f-head)}
+.srt-bin[data-k=s] .srt-bin-h b{color:var(--c1)}
+.srt-bin[data-k=m] .srt-bin-h b{color:var(--c4)}
+.srt-bin-h small{display:block;margin-top:2px;color:var(--ink-3);font-size:.82rem}
+.srt-bin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.srt-fb{margin-top:14px;padding:14px 18px;border-radius:var(--r);background:var(--card-2);border:1px solid var(--line);text-align:center;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.srt-fb b{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:3px}
+.srt-fb[data-s=ok]{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.srt-fb[data-s=bad]{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.srt-fb[data-s=done]{background:var(--lime-soft);border-color:color-mix(in srgb,var(--lime) 50%,transparent)}
+.tf2{display:flex;flex-direction:column;gap:10px}
+.tf2-list{display:contents}
+.tf2-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.tf2-item .n{font:700 .82rem var(--f-mono);color:var(--ink-3)}
+.tf2-item p.s{margin:0;text-align:center;font-size:1rem;line-height:1.5;color:var(--ink)}
+.tf2-btns{display:flex;gap:6px}
+.tf2-btns button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 15px;font:600 .9rem var(--f-body);cursor:pointer;transition:background .15s,border-color .15s}
+.tf2-btns button:hover:not(:disabled){border-color:var(--k);background:var(--card-2)}
+.tf2-btns button:disabled{cursor:default;opacity:.5}
+.tf2-btns button.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.tf2-btns button.wrong{background:var(--bad);border-color:var(--bad);color:#fff;opacity:1}
+:root[data-theme="dark"] .tf2-btns button.right,:root[data-theme="dark"] .tf2-btns button.wrong{color:#111}
+.tf2-item.ok{border-left-color:var(--ok)}
+.tf2-item.bad{border-left-color:var(--bad)}
+.tf2-item p.e{grid-column:1 / -1;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line-2);text-align:center;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.tf2-item p.e b{color:var(--ink)}
+.tf2-item.ok p.e b{color:var(--ok)}
+.tf2-item.bad p.e b{color:var(--bad)}
+.tf2-score{position:sticky;bottom:14px;z-index:5;align-self:center;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:9px 10px 9px 20px;border-radius:999px;background:var(--graph);color:var(--on-graph);font-size:.9rem;box-shadow:var(--shadow)}
+.tf2-score b{color:var(--lime)}
+.tf2-score button{border:0;border-radius:999px;padding:7px 15px;background:var(--lime);color:#13200a;font:700 .86rem var(--f-body);cursor:pointer}
+#scoreBoard{grid-template-columns:repeat(4,1fr)}
+#scoreBoard .kpi.total > div{background:var(--lime-soft);border-color:var(--lime)}
+.gl-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gl-in{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+.gl-in:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 25%,transparent)}
+.gl-cnt{font:600 .82rem var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.gl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.gl-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:6px 14px;font:600 .84rem var(--f-body);cursor:pointer}
+.gl-chips button:hover{border-color:var(--k)}
+.gl-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gl-i{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:var(--r);padding:30px 16px 14px;box-shadow:var(--shadow);text-align:center}
+.gl-i[data-t=t2]{border-top-color:var(--c2)}.gl-i[data-t=t3]{border-top-color:var(--c3)}.gl-i[data-t=t4]{border-top-color:var(--c4)}.gl-i[data-t=t5]{border-top-color:var(--c5)}.gl-i[data-t=t6]{border-top-color:var(--c6)}
+.gl-tp{position:absolute;top:9px;left:0;right:0;font:700 .66rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--c1)}
+.gl-i[data-t=t2] .gl-tp{color:var(--c2)}.gl-i[data-t=t3] .gl-tp{color:var(--c3)}.gl-i[data-t=t4] .gl-tp{color:var(--c4)}.gl-i[data-t=t5] .gl-tp{color:var(--c5)}.gl-i[data-t=t6] .gl-tp{color:var(--c6)}
+.gl-i dt{font:700 1.05rem/1.3 var(--f-head);color:var(--ink);margin-bottom:6px}
+.gl-i dd{margin:0;display:flex;flex-direction:column;flex:1}
+.gl-i dd p{margin:0 0 10px;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.gl-i dd a{margin-top:auto;font-weight:600;font-size:.86rem;color:var(--ink);text-decoration:none}
+.gl-i dd a:hover{text-decoration:underline}
+.gl-none{grid-column:1 / -1;text-align:center;color:var(--ink-3)}
+.gl-back{text-align:center;margin:26px 0 0}
+#onell sub,#onell sup{line-height:0}
+@media (max-width:900px){.gl-list{grid-template-columns:repeat(2,minmax(0,1fr))}#scoreBoard{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .srt{padding:12px}
+  .srt-bins{gap:8px}
+  .srt-bin{padding:8px;min-height:120px}
+  .srt-bin-h b{font-size:1.05rem}
+  .srt-chip{padding:7px 11px;font-size:.84rem}
+  .gl-list{grid-template-columns:1fr}
+  .gl-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .gl-cnt{text-align:center}
+  .tf2-item{grid-template-columns:28px minmax(0,1fr);padding:12px}
+  .tf2-btns{grid-column:1 / -1;justify-content:center}
+  .tf2-btns button{flex:1;max-width:170px}
+  .tf2-score{padding:8px 8px 8px 16px;font-size:.84rem;gap:4px 12px;align-self:stretch;margin-right:52px}
+  #scoreBoard{grid-template-columns:repeat(2,1fr)}
+}
+
+:root[data-theme="dark"] .tf2-score{border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tf2-score{border:1px solid var(--line)}}
+
 </style>
 <style id="bxt-css">
 /* Dobozcímek középre – formázás skill */
@@ -712,7 +811,7 @@ dl > div{text-align:center}
       <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Foundation level</span></a>
       <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Limit states</span></a>
       <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Bearing failure</span></a>
-      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Self-test</span></a>
+      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Test and glossary</span></a>
       <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/en" target="_blank" rel="noopener"><i></i><span>Bearing res. ↗</span></a>
     </div>
   </div>
@@ -1304,14 +1403,28 @@ dl > div{text-align:center}
 <!-- ================= 07 ================= -->
 <section class="chap k7" id="onell">
   <div class="wrap">
-    <div class="chead"><div class="num">07</div><span class="kick">Station 7 · test yourself</span><h2>Self-test</h2></div>
-    <div class="prose"><p class="lead">Forty statements from the whole module, one by one, with an immediate explanation. At the end you can start again in a shuffled order.</p></div>
-    <div id="tf"></div>
-    <h3>Your results on this page</h3>
+    <div class="chead"><div class="num">07</div><span class="kick">Station 7 · sorting game · 40 true/false · glossary</span><h2>Test and glossary</h2></div>
+    <div class="prose"><p class="lead">You have reached the end of shallow foundation design! Now check how much has stuck: first decide for thirteen situations whether a shallow or a deep foundation suits them, then for forty statements whether they are true – after each answer you get a short explanation. At the end a searchable glossary helps you revise.</p></div>
+
+    <h3 id="rendezo">Shallow or deep foundation?</h3>
+    <div class="prose"><p>We close the circle with the decision of the first station. Sort the situations according to whether they can be solved with a shallow foundation, or the load has to be taken deeper by a load-transferring element. Drag each card into the right box – or tap it, then the box.</p></div>
+    <div class="lab" id="lab-rendezo">
+      <header><h4>Sort the situations!</h4></header>
+      <div class="srt" id="srtGame"></div>
+    </div>
+
+    <h3 id="igazhamis">True or false?</h3>
+    <div class="prose"><p>Decide for each of the forty statements whether it is true. The statements follow the order of the chapters; the bar at the bottom keeps track of your score, and <b>Start again</b> lets you begin anew at any time.</p></div>
+    <div class="tf2" id="tf"></div>
+
+    <h3 id="eredmenyek">Your results on this page</h3>
     <div class="grid g4" id="scoreBoard"></div>
-    <p class="small muted" style="margin-top:8px">Total: <b id="scoreTotal">–</b> · Results are stored only in this browser.</p>
-    <h3>Glossary</h3>
-    <div class="gloss"><input type="search" id="glossQ" placeholder="Search the terms…" aria-label="Search the glossary"><dl id="glossDl"></dl></div>
+    <p class="small muted" style="margin-top:8px">Results are stored only in this browser.</p>
+
+    <h3 id="fogalomtar">Glossary</h3>
+    <div class="prose"><p>The terms of shallow foundation design in brief. Search for a word or filter by chapter – one click takes you from any term to the relevant part.</p></div>
+    <div class="gl" id="gloss"></div>
+    <p class="gl-back"><a class="btn" href="#top">↑ Back to the start</a></p>
   </div>
 </section>
 
@@ -1705,7 +1818,7 @@ const SCORE = {
   load() { try { this.data = JSON.parse(localStorage.getItem('sikt-score') || '{}') || {}; } catch (e) { this.data = {}; } },
   render() {
     const el = $('#scoreBoard'); if (!el) return;
-    const names = { q1: '01 Shallow or deep foundation?', q2: '02 Foundation types', g2: '02 Which foundation type? (game)', q3: '03 The design process', q4: '04 The foundation level', g4: '04 Foundation-level detective', q5: '05 Limit states', g5: '05 Which limit state? (game)', q6: '06 Bearing failure', tf: '07 True or false?' };
+    const names = { q1: '01 Shallow or deep foundation?', q2: '02 Foundation types', g2: '02 Which foundation type? (game)', q3: '03 The design process', q4: '04 The foundation level', g4: '04 Foundation-level detective', q5: '05 Limit states', g5: '05 Which limit state? (game)', q6: '06 Bearing failure', s7: '07 Shallow or deep? (sorting)', tf: '07 True or false?' };
     el.innerHTML = '';
     let so = 0, sn = 0;
     for (const k in names) {
@@ -1716,7 +1829,9 @@ const SCORE = {
       H('b', { text: d ? `${d.ok} / ${d.n}` : 'not yet' }, c);
       if (d) { so += d.ok; sn += d.n; }
     }
-    const t = $('#scoreTotal'); if (t) t.textContent = sn ? `${so} / ${sn} (${Math.round(so / sn * 100)} %)` : '–';
+    const tot = H('div', { cls: 'kpi total' }, el), tc = H('div', {}, tot);   // 12. csempe: az összesítés (teli sorok)
+    H('small', { text: 'Total' }, tc);
+    H('b', { text: sn ? `${so} / ${sn} (${Math.round(so / sn * 100)} %)` : '–' }, tc);
   }
 };
 SCORE.load();
@@ -1820,44 +1935,6 @@ function renderGame(el, cfg) {
 }
 
 /* ---------- Igaz / hamis ---------- */
-function renderTF(el, items) {
-  if (!el) return;
-  el.classList.add('tf');
-  el.innerHTML = '';
-  const bar = H('div', { cls: 'bar' }, el); const bi = H('i', {}, bar);
-  const inn = H('div', { cls: 'in' }, el);
-  let order = items.map((x, k) => k), i = 0, ok = 0;
-  function shuffle() { for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; } }
-  function show() {
-    const it = items[order[i]];
-    bi.style.width = (i / items.length * 100) + '%';
-    inn.innerHTML = '';
-    H('div', { cls: 'cnt', text: `Statement ${i + 1} / ${items.length} · ${ok} correct so far` }, inn);
-    H('div', { cls: 'stmt', html: it.s }, inn);
-    const row = H('div', { cls: 'row' }, inn);
-    const fb = H('div', { cls: 'fb' }, inn);
-    const go = ans => {
-      $$('button', row).forEach(b => b.disabled = true);
-      const r = ans === it.a; if (r) ok++;
-      fb.className = 'fb show ' + (r ? 'ok' : 'no');
-      fb.innerHTML = `<b>${r ? 'Correct' : 'Wrong'} – the statement is ${it.a ? 'true' : 'false'}.</b> ${it.e}`;
-      const last = i === items.length - 1;
-      H('button', { cls: 'pbtn solid', type: 'button', text: last ? 'Result' : 'Next →', onclick: () => { if (last) end(); else { i++; show(); } } }, row);
-    };
-    H('button', { cls: 'pbtn yes', type: 'button', text: 'True', onclick: () => go(true) }, row);
-    H('button', { cls: 'pbtn no', type: 'button', text: 'False', onclick: () => go(false) }, row);
-  }
-  function end() {
-    bi.style.width = '100%';
-    inn.innerHTML = '';
-    H('div', { cls: 'stmt', text: `${ok} / ${items.length} correct answers (${Math.round(ok / items.length * 100)} %)` }, inn);
-    H('p', { text: ok >= 36 ? 'Excellent – you have the basics of designing shallow foundations at your fingertips.' : ok >= 28 ? 'Good result; it is worth rereading the explanations of the statements you got wrong.' : 'Go through the chapters again, then try once more!' }, inn);
-    H('button', { cls: 'pbtn solid', type: 'button', text: 'Start again in shuffled order', onclick: () => { shuffle(); i = 0; ok = 0; show(); } }, inn);
-    SCORE.set('tf', ok, items.length);
-  }
-  show();
-}
-
 /* ---------- Szegmentált gombsor ---------- */
 function bindSeg(el, cb) {
   if (!el) return;
@@ -1969,6 +2046,29 @@ onReady(function galRows() {
   const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
   all.forEach(el => { fit(el); ro.observe(el); });
 });
+/* ---------- oldalon belüli ugrás (#horgony): a később felépülő tartalom (3D, laborok, képek) elmozdíthatja a célt,
+   ezért messzi célra azonnal ugrunk, és néhány másodpercig utánaigazítunk – amíg az olvasó maga nem görget ---------- */
+function jumpTo(t) {
+  if (t.id === 'top') { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const far = Math.abs(t.getBoundingClientRect().top) > innerHeight * 1.5;
+  t.scrollIntoView({ block: 'start', behavior: far ? 'instant' : 'smooth' });
+  let user = false; const stop = () => { user = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true, capture: true }));
+  const want = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  [300, 800, 1500, 2300, 3300].forEach(ms => setTimeout(() => {
+    if (user) return;
+    if (Math.abs(t.getBoundingClientRect().top - want()) > 24) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, ms));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1)); const t = id && document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  jumpTo(t);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   initRanges();
   for (const f of INIT) { try { f(); } catch (e) { console.error(e); } }
@@ -1982,7 +2082,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // horgonyra érkezéskor a késleltetett tartalmak után még egyszer odaugrunk
   if (location.hash && location.hash.length > 1 && !(window.__keepPos && window.__keepPos.restoring)) {   // frissítéskor a keep-pos áll vissza
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (t) [400, 1200].forEach(ms => setTimeout(() => t.scrollIntoView({ block: 'start' }), ms));
+    if (t) setTimeout(() => jumpTo(t), 400);   // utánaigazít, amíg a lusta tartalom (3D, laborok) felépül
   }
 });
 
@@ -2149,10 +2249,10 @@ const QUIZ = {
 })();
 
 const TF_ITEMS = [
-  { s: 'The bearing stratum of a shallow foundation is typically within 1–2 m of the surface.', a: true, e: 'For a building with a basement, close to the superstructure.' },
+  { s: 'The bearing stratum of a shallow foundation is typically within 1–2 m of the surface.', a: true, e: 'For a building with a basement, close to the superstructure – the basement floor.' },
   { s: 'For the bearing resistance of a deepened shallow foundation, the shaft resistance is also taken into account.', a: false, e: 'We use the assumptions made for shallow foundations, i.e. the shaft resistance is neglected.' },
   { s: 'A piled raft is a mixed (hybrid) foundation system.', a: true, e: 'It combines the techniques of shallow and deep foundations.' },
-  { s: 'If the near-surface layer is weak but there is nothing better deeper down either, a raft foundation may also be considered.', a: true, e: 'The weight of the building has to be spread over a large area.' },
+  { s: 'If the near-surface layer is weak and there is nothing better deeper down, a deep foundation must always be designed.', a: false, e: 'Not necessarily: a raft foundation may also be considered, which spreads the weight of the building over a large area.' },
   { s: 'At bridge piers in a river, the risk of scour argues for a deep foundation.', a: true, e: 'Water can scour and undermine the ground beneath a shallow foundation.' },
   { s: 'The steps of a brick strip footing are formed horizontally by whole multiples of the brick length.', a: false, e: 'By whole multiples of half a brick.' },
   { s: 'For practical reasons, the width and depth of a strip footing are at least 50 cm.', a: true, e: 'A rule of thumb, for reasons of construction.' },
@@ -2163,7 +2263,7 @@ const TF_ITEMS = [
   { s: 'For a pad foundation, the side ratio L/B is usually between 1 and 3.5.', a: true, e: 'Most often it is square in plan.' },
   { s: 'The holding-down bolts of a steel column serve to transfer any tensile forces.', a: true, e: 'They can also provide a moment-resisting connection in one or two directions.' },
   { s: 'A continuous beam foundation reduces differential settlements in both directions.', a: false, e: 'Only in one direction; in both directions it is the beam-grid foundation.' },
-  { s: 'Because they are relatively thin, raft foundations are usually very flexible.', a: true, e: 'They can be stiffened with ribs.' },
+  { s: 'Because they are relatively thin, raft foundations are usually very stiff.', a: false, e: 'Quite the opposite: they are relatively flexible, so they can be stiffened with ribs.' },
   { s: 'A mushroom (flat-slab) type raft serves to prevent punching.', a: true, e: 'In framed buildings, with larger loads.' },
   { s: 'For a ground-bearing raft, the underside of the slab may stay above the frost depth.', a: true, e: 'It is placed on a well-compacted granular bedding layer at least 50–60 cm thick.' },
   { s: 'Shell foundations are still often used today because they save material.', a: false, e: 'They need a lot of labour and time and did not prove economical – they are no longer used.' },
@@ -2180,7 +2280,7 @@ const TF_ITEMS = [
   { s: 'On clay that changes volume, the foundation level must be designed below the desiccation depth (about 2 m).', a: true, e: 'Seasonal shrinkage and swelling act above this depth.' },
   { s: 'In stepped deepening, the line joining the corners may be at most 45°.', a: false, e: 'At most 30°.' },
   { s: 'On sloping ground an inclined foundation level may be designed if the slope is small.', a: false, e: 'Never design an inclined foundation level; it must always be stepped.' },
-  { s: 'On sloping ground, a single step should be no higher than 50 cm.', a: true, e: 'True: a higher step is not allowed on sloping ground.' },
+  { s: 'On sloping ground, a single step should be no higher than 50 cm.', a: true, e: 'What is more, the line joining the corner points of the steps may be at most 30°.' },
   { s: 'The foundation level of the new building may be above that of the neighbour’s old building if the new building is lighter.', a: false, e: 'It must not be above the old one; it has to be deepened if necessary.' },
   { s: 'Bearing failure beneath the foundation is a GEO ultimate limit state.', a: true, e: 'The resistance is governed by the strength of the ground.' },
   { s: 'Unacceptable vibration is an ultimate limit state.', a: false, e: 'It is a serviceability limit state.' },
@@ -2191,49 +2291,80 @@ const TF_ITEMS = [
   { s: 'In punching shear failure there is a distinct peak on the load–settlement curve.', a: false, e: 'There is no peak there; the curve continues ever more steeply.' }
 ];
 
+// fogalomtár: [fogalom, magyarázat, ugrási cél (azonosító), témakör]
+const GL_TOPICS = [['t1', 'Shallow or deep'], ['t2', 'Foundation types'], ['t3', 'Design process'], ['t4', 'Foundation level'], ['t5', 'Limit states'], ['t6', 'Bearing failure']];
 const GLOSSARY = [
-  ['Shallow foundation', 'A foundation that transfers the load directly to the near-surface bearing stratum (within 1–2 m).'],
-  ['Deep foundation', 'A system founded on a deeper bearing stratum through a load-transferring element (pile, diaphragm wall, well or caisson foundation).'],
-  ['Deepened shallow foundation', 'A foundation built 3–5 m deep with shallow-foundation technology. It is designed as a shallow foundation, without shaft resistance.'],
-  ['Mixed (hybrid) foundation', 'A combination of shallow and deep foundations, e.g. a piled raft.'],
-  ['Strip foundation', 'A footing, usually widened, providing continuous support for walls.'],
-  ['Rubble concrete', 'Concrete mixed with rubble stone (“cyclopean concrete”). The stone is in about half of the depth.'],
-  ['Pad foundation (block foundation)', 'A footing under columns and posts, usually square (L/B = 1–3.5).'],
-  ['Pocket foundation, pocket neck', 'A pocket for fixing a precast column. Today a pocket neck placed on a cast-in-place block footing.'],
-  ['Continuous beam foundation', 'A heavily reinforced ground beam connecting a row of columns in one direction.'],
-  ['Beam-grid foundation', 'Intersecting ground beams. It reduces differential settlement in both directions.'],
-  ['Raft foundation', 'A continuous reinforced concrete slab running under the whole building. It supports both walls and columns.'],
-  ['Raft with hidden ribs', 'Only additional reinforcement is placed where the ribs would be; the thickness is constant.'],
-  ['Inverted floor', 'The reinforced concrete base slab of a building with a basement when the groundwater is high.'],
-  ['Ground-bearing raft', 'A reinforced concrete slab placed on compacted granular bedding; its underside may stay above the frost depth.'],
-  ['Box foundation', 'A monolithic box girder of the base slab, the basement walls and the floor acting together.'],
-  ['Shell foundation', 'A slab with a curved surface in which only normal forces develop. It is no longer used.'],
-  ['Foundation level', 'The lower bearing surface of a shallow foundation, where it transfers the load to the ground.'],
-  ['Depth of foundation', 'The vertical distance between the foundation level and the final ground surface.'],
-  ['Frost depth', 'The greatest thickness of the soil layer that cools below 0 °C in winter (0.5–1.0 m in Hungary).'],
-  ['Ice lens', 'A layer of ice growing from water that seeps by capillary action to the frost front. The main cause of frost heave.'],
-  ['Desiccation depth', 'The depth (about 2 m) down to which clay that changes volume dries out and swells seasonally.'],
-  ['Natural slope', 'The inclination at which the soil still stands by itself. The check line for a partial basement.'],
-  ['Underpinning', 'Underpinning the neighbouring old footing in sections with concrete when the new foundation level is deeper.'],
-  ['Jet-grouting', 'High-pressure grouting that forms columns of soil-concrete. Also used to strengthen old foundations.'],
-  ['Ultimate limit state (ULS)', 'Failure or severe damage; GEO, STR, EQU, UPL, HYD.'],
-  ['Serviceability limit state (SLS)', 'Excessive settlement, differential settlement, vibration or heave.'],
-  ['GEO', 'Failure or excessive deformation of the ground.'],
-  ['STR', 'Internal failure or excessive deformation of structural elements.'],
-  ['EQU', 'Loss of static equilibrium as a rigid body.'],
-  ['UPL', 'Loss of equilibrium due to uplift.'],
-  ['HYD', 'Hydraulic heave: upward seepage of water loosens and lifts the soil.'],
-  ['Direct method', 'A separate calculation model for each limit state (failure mechanism, settlement calculation).'],
-  ['Indirect method', 'Based on experience and measurements (e.g. penetration tests), with empirical formulae.'],
-  ['Prescriptive method', 'With a presumed bearing resistance, mainly for foundations on rock.'],
-  ['Consequence class (CC)', 'Classification according to the consequences of failure (CC0–CC4).'],
-  ['Geotechnical Category', 'The geotechnical classification of the structure (GC1–GC3). In the new EC7 it follows from the CC and the geotechnical complexity together.'],
-  ['MFA / RFA', 'Material factor and resistance factor approaches to verification in the new EC7.'],
-  ['General shear failure', 'A slip surface running out to the surface, heave, a peak on the load–settlement curve.'],
-  ['Local shear failure', 'A partly developed failure surface, larger settlement, no peak.'],
-  ['Punching shear failure', 'Failure without a failure surface, with large settlement, in loose or soft soil.'],
-  ['Density index (I<sub>D</sub>)', 'I<sub>D</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). The state of density of a granular soil.'],
-  ['Prandtl mechanism', 'Active wedge, radial shear zone and passive wedge – the basis of the bearing resistance formula.']
+  ['Shallow foundation', 'A foundation that transfers the load directly to the near-surface bearing stratum (within 1–2 m).', 'mikor', 't1'],
+  ['Deep foundation', 'A system founded on a deeper bearing stratum through a load-transferring element (pile, diaphragm wall, well or caisson foundation).', 'mikor', 't1'],
+  ['Deepened shallow foundation', 'A foundation built 3–5 m deep with shallow-foundation technology. It is designed as a shallow foundation, without shaft resistance.', 'mikor', 't1'],
+  ['Mixed (hybrid) foundation', 'A combination of shallow and deep foundations, e.g. a piled raft.', 'mikor', 't1'],
+  ['Strip foundation', 'A footing, usually widened, providing continuous support for walls.', 'lab-sav', 't2'],
+  ['Rubble concrete', 'Concrete mixed with rubble stone (“cyclopean concrete”). The stone is in about half of the depth.', 'lab-sav', 't2'],
+  ['Mass concrete', 'Concrete placed and tamped in layers between the trench sides; formwork is needed only where near-vertical trench sides do not stand in the granular soil.', 'lab-sav', 't2'],
+  ['Foundations for partition walls', 'Partition walls must also have foundations: a separate strip footing, a thickened floor slab or a reinforced concrete beam.', 'lab-valaszfal', 't2'],
+  ['Pad foundation (block foundation)', 'A footing under columns and posts, usually square (L/B = 1–3.5).', 'lab-kapcs', 't2'],
+  ['Pocket foundation, pocket neck', 'A pocket for fixing a precast column. Today a pocket neck placed on a cast-in-place block footing.', 'lab-kapcs', 't2'],
+  ['Anchor-bolt connection', 'Fixing a steel column to the footing: it transfers any tensile forces and can also provide a moment-resisting connection.', 'lab-kapcs', 't2'],
+  ['Continuous beam foundation', 'A heavily reinforced ground beam connecting a row of columns in one direction.', 'lab-types', 't2'],
+  ['Beam-grid foundation', 'Intersecting ground beams. It reduces differential settlement in both directions.', 'lab-types', 't2'],
+  ['Raft foundation', 'A continuous reinforced concrete slab running under the whole building. It supports both walls and columns.', 'lab-lemez', 't2'],
+  ['Raft with hidden ribs', 'Only additional reinforcement is placed where the ribs would be; the thickness is constant.', 'lab-lemez', 't2'],
+  ['Flat-slab type raft', 'In framed buildings with larger loads, a raft thickened under the columns: it prevents punching shear.', 'lab-lemez', 't2'],
+  ['Inverted floor', 'The reinforced concrete base slab of a building with a basement when the groundwater is high.', 'lab-lemez', 't2'],
+  ['Ground-bearing raft', 'A reinforced concrete slab placed on compacted granular bedding; its underside may stay above the frost depth.', 'lab-lemez', 't2'],
+  ['Box foundation', 'A monolithic box girder of the base slab, the basement walls and the floor acting together.', 'lab-types', 't2'],
+  ['Shell foundation', 'A slab with a curved surface in which only normal forces develop. It is no longer used.', 'lab-types', 't2'],
+  ['Ground investigation report', 'The first step of design is to check whether the report is adequate – if not, additional ground investigation is needed.', 'lab-flow', 't3'],
+  ['The design process', 'Choice of type and foundation level, sizing of the base area at the ultimate limit state, settlement check, positional stability and uplift, and finally structural design (concrete grade, reinforcement).', 'lab-flow', 't3'],
+  ['Foundation level', 'The lower bearing surface of a shallow foundation, where it transfers the load to the ground.', 'alapsik', 't4'],
+  ['Depth of foundation', 'The vertical distance between the foundation level and the final ground surface.', 'alapsik', 't4'],
+  ['Frost depth', 'The greatest thickness of the soil layer that cools below 0 °C in winter (0.5–1.0 m in Hungary).', 'lab-fagy', 't4'],
+  ['Ice lens', 'A layer of ice growing from water that seeps by capillary action to the frost front. The main cause of frost heave.', 'lab-fagy', 't4'],
+  ['Desiccation depth', 'The depth (about 2 m) down to which clay that changes volume dries out and swells seasonally.', 'lab-alapsik', 't4'],
+  ['Natural slope', 'The inclination at which the soil still stands by itself. The check line for a partial basement.', 'lab-resz', 't4'],
+  ['Stepped foundation', 'Stepped connection of two foundation levels at different depths: the line joining the corner points is at most 30°, and on sloping ground one step is at most 50 cm high.', 'lab-lepcso', 't4'],
+  ['Building next to an existing one', 'A new building next to an old one: the new foundation level must not be above the old one; if it is deeper, the old foundation has to be underpinned.', 'lab-szom', 't4'],
+  ['Underpinning', 'Underpinning the neighbouring old footing in sections with concrete when the new foundation level is deeper.', 'lab-szom', 't4'],
+  ['Jet-grouting', 'High-pressure grouting that forms columns of soil-concrete. Also used to strengthen old foundations.', 'lab-szom', 't4'],
+  ['Ultimate limit state (ULS)', 'Failure or severe damage; GEO, STR, EQU, UPL, HYD.', 'hatar', 't5'],
+  ['Serviceability limit state (SLS)', 'Excessive settlement, differential settlement, vibration or heave.', 'hatar', 't5'],
+  ['GEO', 'Failure or excessive deformation of the ground.', 'hatar', 't5'],
+  ['STR', 'Internal failure or excessive deformation of structural elements.', 'hatar', 't5'],
+  ['EQU', 'Loss of static equilibrium as a rigid body.', 'hatar', 't5'],
+  ['UPL', 'Loss of equilibrium due to uplift.', 'hatar', 't5'],
+  ['HYD', 'Hydraulic heave: upward seepage of water loosens and lifts the soil.', 'hatar', 't5'],
+  ['Differential settlement', 'Different settlements of the footings; it can tilt and crack the structure – a serviceability limit state.', 'lab-letra', 't5'],
+  ['Transcona grain elevator', 'Canada, 1913: on first filling, a deep bearing failure developed in the clay beneath the raft of the grain elevator – the classic example of the GEO limit state.', 'hatar', 't5'],
+  ['Direct method', 'A separate calculation model for each limit state (failure mechanism, settlement calculation).', 'lab-eljaras', 't5'],
+  ['Indirect method', 'Based on experience and measurements (e.g. penetration tests), with empirical formulae.', 'lab-eljaras', 't5'],
+  ['Prescriptive method', 'With a presumed bearing resistance, mainly for foundations on rock.', 'lab-eljaras', 't5'],
+  ['Consequence class (CC)', 'Classification according to the consequences of failure (CC0–CC4).', 'lab-gc', 't5'],
+  ['Geotechnical Category', 'The geotechnical classification of the structure (GC1–GC3). In the new EC7 it follows from the CC and the geotechnical complexity together.', 'lab-gc', 't5'],
+  ['MFA / RFA', 'Material factor and resistance factor approaches to verification in the new EC7.', 'lab-gc', 't5'],
+  ['General shear failure', 'A slip surface running out to the surface, heave, a peak on the load–settlement curve.', 'lab-toro', 't6'],
+  ['Local shear failure', 'A partly developed failure surface, larger settlement, no peak.', 'lab-toro', 't6'],
+  ['Punching shear failure', 'Failure without a failure surface, with large settlement, in loose or soft soil.', 'lab-toro', 't6'],
+  ['Density index (I<sub>D</sub>)', 'I<sub>D</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). The state of density of a granular soil.', 'lab-toro', 't6'],
+  ['Load–settlement curve', 'In general shear failure it has a distinct peak; in local shear failure and punching there is no peak, and the curve gets steeper and steeper.', 'lab-toro', 't6'],
+  ['Vesić’s chart', 'Which failure mode is to be expected as a function of the relative density and the relative depth (D/B*).', 'lab-toro', 't6'],
+  ['Prandtl mechanism', 'Active wedge, radial shear zone and passive wedge – the basis of the bearing resistance formula.', 'toro', 't6']
+];
+
+// rendező játék: síkalap (s) vagy mélyalap (m)?
+const SRT_ITEMS = [
+  { k: 's', t: 'Bearing layer within 1–2 m', e: 'The classic case: the footing transfers the load directly to the bearing layer.' },
+  { k: 's', t: 'Family house on dense sand', e: 'A strip footing below the frost depth (0.8–1.0 m) – a deep foundation would be an unnecessary cost here.' },
+  { k: 's', t: 'Weak ground, nothing better at depth', e: 'A raft: the weight of the building is spread over a large area.' },
+  { k: 's', t: 'Weaker ground, warehouse insensitive to settlement', e: 'A shallow foundation may also do if it avoids costly dewatering or a deep foundation.' },
+  { k: 's', t: 'Deepened shallow foundation 3–5 m deep', e: 'It is built with shallow-foundation technology and designed as a shallow foundation: without shaft resistance.' },
+  { k: 's', t: 'Ground-bearing slab on compacted bedding', e: 'Its underside may stay above the frost depth if it rests on compacted granular bedding at least 50–60 cm thick.' },
+  { k: 's', t: 'House with a basement, bearing layer below the basement floor', e: 'For a building with a basement, “near the surface” means near the superstructure – the basement floor.' },
+  { k: 'm', t: 'Bearing layer only at 15 m depth', e: 'A load-transferring element – a pile, for example – is needed between the structure and the deep bearing layer.' },
+  { k: 'm', t: 'Bridge pier in a river', e: 'Water could scour and undermine the ground beneath a shallow foundation.' },
+  { k: 'm', t: 'Unacceptable settlement with a shallow foundation', e: 'If a shallow foundation would settle too much, the load has to be taken deeper.' },
+  { k: 'm', t: 'Large inclined load, risk of sliding', e: 'Under a strongly inclined load a shallow foundation could slide.' },
+  { k: 'm', t: 'High groundwater, costly dewatering', e: 'If the high construction groundwater level makes a shallow foundation more expensive, a deep foundation is the more economical choice.' },
+  { k: 'm', t: '12 m of soft clay over gravel', e: 'The piles pass through the soft layer and transfer the load into the bearing gravel.' }
 ];
 
 </script>
@@ -4208,23 +4339,146 @@ onReady(() => renderQuiz($('#quiz6'), QUIZ.q6));
 
 </script>
 <script>
-/* ===== 07 – Önellenőrzés: igaz/hamis és fogalomtár ===== */
-onReady(() => renderTF($('#tf'), TF_ITEMS));
-onReady(function glossary() {
-  const dl = $('#glossDl'), q = $('#glossQ'); if (!dl) return;
-  const plain = x => x.replace(/<[^>]+>/g, '').toLowerCase();
-  function draw() {
-    const s = (q.value || '').trim().toLowerCase();
-    dl.innerHTML = '';
-    GLOSSARY.filter(([t, d]) => !s || plain(t).includes(s) || plain(d).includes(s)).forEach(([t, d]) => {
-      const div = H('div', {}, dl);
-      H('dt', { html: t }, div);
-      H('dd', { html: d }, div);
-    });
-    if (!dl.children.length) H('p', { cls: 'muted', text: 'No results.' }, dl);
+/* ===== 07 – Teszt és fogalomtár: rendező játék, 40 igaz/hamis állítás, fogalomtár ===== */
+const shuffleArr = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- rendező játék: síkalap vagy mélyalap? ---------- */
+onReady(function sorter() {
+  const host = $('#srtGame'); if (!host) return;
+  const ITEMS = SRT_ITEMS;
+  const bar = H('div', { cls: 'srt-bar' }, host);
+  const score = H('span', { cls: 'srt-score' }, bar);
+  H('span', { cls: 'srt-sp' }, bar);
+  const bSol = H('button', { cls: 'pbtn', type: 'button', text: 'Solution' }, bar);
+  const bRe = H('button', { cls: 'pbtn', type: 'button', text: 'Start again' }, bar);
+  const pool = H('div', { cls: 'srt-pool', 'aria-label': 'Situations waiting to be sorted' }, host);
+  const bins = H('div', { cls: 'srt-bins' }, host);
+  const bin = (k, t, sub) => { const b = H('div', { cls: 'srt-bin', role: 'button', tabindex: '0' }, bins); b.dataset.k = k; H('div', { cls: 'srt-bin-h', html: `<b>${t}</b><small>${sub}</small>` }, b); H('div', { cls: 'srt-bin-l' }, b); return b; };
+  const binS = bin('s', 'Shallow foundation', 'the bearing layer is near the surface'), binM = bin('m', 'Deep foundation', 'a load-transferring element is needed');
+  const fb = H('div', { cls: 'srt-fb', 'aria-live': 'polite' }, host);
+  let st, sel = null;
+  const upd = () => { score.innerHTML = `Sorted: <b>${st.done}/${ITEMS.length}</b> · right first time: <b>${st.first}</b>`; };
+  const select = (i) => { sel = i; $$('.srt-chip', pool).forEach(c => c.classList.toggle('sel', +c.dataset.i === i)); [binS, binM].forEach(b => b.classList.toggle('armed', i !== null)); };
+  const binAt = (x, y) => [binS, binM].find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+  function place(i, k, quiet) {
+    const it = ITEMS[i], c = $(`.srt-chip[data-i="${i}"]`, host); if (!c || c.classList.contains('placed')) return;
+    if (it.k === k) {
+      if (!st.tried.has(i) && !quiet) st.first++;
+      st.done++; c.classList.remove('sel'); c.classList.add('placed');
+      $('.srt-bin-l', k === 's' ? binS : binM).appendChild(c);
+      if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+    } else {
+      st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+      fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Not quite – ${it.t}</b>${it.e}`;
+    }
+    select(null); upd();
+    if (st.done === ITEMS.length && !quiet) {
+      fb.dataset.s = 'done'; fb.innerHTML = `<b>Done!</b>You have sorted all ${ITEMS.length} situations, ${st.first} of them right first time.`;
+      SCORE.set('s7', st.first, ITEMS.length);
+    }
   }
-  q.addEventListener('input', draw);
-  draw();
+  function chip(i) {
+    const c = H('button', { cls: 'srt-chip', type: 'button', text: ITEMS[i].t }); c.dataset.i = i;
+    let drag = null;
+    c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) {} });
+    c.addEventListener('pointermove', (e) => {
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+      if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); [binS, binM].forEach(x => x.classList.toggle('hover', x === b)); }
+    });
+    c.addEventListener('pointerup', (e) => {
+      if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; [binS, binM].forEach(x => x.classList.remove('hover'));
+      if (c.classList.contains('placed')) return;
+      if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+    });
+    c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+    return c;
+  }
+  [binS, binM].forEach(b => {
+    const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+    b.addEventListener('click', go);
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  function reset() {
+    st = { first: 0, done: 0, tried: new Set() }; sel = null;
+    pool.innerHTML = ''; [binS, binM].forEach(b => { $('.srt-bin-l', b).innerHTML = ''; b.classList.remove('armed'); });
+    shuffleArr(ITEMS.map((x, i) => i)).forEach(i => pool.appendChild(chip(i)));
+    fb.dataset.s = ''; fb.innerHTML = '<b>Start!</b>Drag the cards into the right box – or tap a card, then the box.';
+    upd();
+  }
+  bRe.addEventListener('click', reset);
+  bSol.addEventListener('click', () => {
+    ITEMS.forEach((it, i) => place(i, it.k, true));
+    fb.dataset.s = 'done'; fb.innerHTML = '<b>Solution</b>Every situation is now in its place. Press Start again to have another go.';
+  });
+  reset();
+});
+
+/* ---------- 40 igaz/hamis állítás, egy listában, ragadós eredménysávval ---------- */
+onReady(function tfList() {
+  const host = $('#tf'); if (!host) return;
+  const list = H('div', { cls: 'tf2-list' }, host);
+  const score = H('div', { cls: 'tf2-score' }, host);
+  let ans;
+  const upd = () => {
+    const done = ans.filter(a => a !== null).length, ok = ans.filter(a => a === true).length;
+    const verdict = done < TF_ITEMS.length ? '' : ok >= TF_ITEMS.length * 0.9 ? 'Excellent!' : ok >= TF_ITEMS.length * 0.7 ? 'Good result!' : 'Worth revising.';
+    score.innerHTML = `<span>Answered: <b>${done}/${TF_ITEMS.length}</b></span><span>Correct: <b>${ok}</b></span>` + (verdict ? `<span>${verdict}</span>` : '');
+    H('button', { type: 'button', text: 'Start again', onclick: build }, score);
+    if (done === TF_ITEMS.length) SCORE.set('tf', ok, TF_ITEMS.length);
+  };
+  function build() {
+    ans = TF_ITEMS.map(() => null); list.innerHTML = '';
+    TF_ITEMS.forEach((it, k) => {
+      const row = H('div', { cls: 'tf2-item' }, list);
+      H('span', { cls: 'n', text: String(k + 1).padStart(2, '0') }, row);
+      H('p', { cls: 's', html: it.s }, row);
+      const btns = H('span', { cls: 'tf2-btns' }, row);
+      const e = H('p', { cls: 'e' }, row); e.hidden = true;
+      const pick = (val, b) => {
+        if (ans[k] !== null) return;
+        ans[k] = val === it.a; b.classList.add(ans[k] ? 'right' : 'wrong'); $$('button', btns).forEach(x => x.disabled = true);
+        row.classList.add(ans[k] ? 'ok' : 'bad');
+        e.innerHTML = `<b>${it.a ? 'True.' : 'False.'}</b> ${it.e}`; e.hidden = false; upd();
+      };
+      const bt = H('button', { type: 'button', text: 'True' }, btns), bf = H('button', { type: 'button', text: 'False' }, btns);
+      bt.addEventListener('click', () => pick(true, bt)); bf.addEventListener('click', () => pick(false, bf));
+    });
+    upd();
+  }
+  build();
+});
+
+/* ---------- fogalomtár: keresés, szűrés fejezetre, ugrás a fejezethez ---------- */
+onReady(function glossary() {
+  const host = $('#gloss'); if (!host) return;
+  const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const TN = Object.fromEntries(GL_TOPICS);
+  const barEl = H('div', { cls: 'gl-bar' }, host);
+  const inp = H('input', { type: 'search', cls: 'gl-in', placeholder: 'Search the terms… (e.g. frost depth, raft, GEO)', 'aria-label': 'Search the glossary' }, barEl);
+  const cnt = H('span', { cls: 'gl-cnt' }, barEl);
+  const chips = H('div', { cls: 'gl-chips', role: 'group', 'aria-label': 'Filter by chapter' }, host);
+  const list = H('dl', { cls: 'gl-list' }, host);
+  let topic = 'all';
+  const chip = (k, t) => H('button', { type: 'button', cls: k === topic ? 'on' : '', text: t, onclick: (ev) => { topic = k; $$('button', chips).forEach(x => x.classList.toggle('on', x === ev.currentTarget)); render(); } }, chips);
+  chip('all', 'All'); GL_TOPICS.forEach(([k, t]) => chip(k, t));
+  function render() {
+    const q = norm(inp.value.trim()); list.innerHTML = ''; let n = 0;
+    for (const [term, def, go, tp] of GLOSSARY) {
+      if (topic !== 'all' && tp !== topic) continue;
+      if (q && !norm(term + ' ' + def).includes(q)) continue;
+      n++;
+      const it = H('div', { cls: 'gl-i' }, list); it.dataset.t = tp;
+      H('span', { cls: 'gl-tp', text: TN[tp] }, it);
+      H('dt', { html: term }, it);
+      const dd = H('dd', {}, it); H('p', { html: def }, dd); H('a', { href: '#' + go, text: 'Go to the chapter →' }, dd);
+    }
+    cnt.textContent = `${n} / ${GLOSSARY.length} terms`;
+    if (!n) H('p', { cls: 'gl-none', text: 'No match – try a shorter part of a word.' }, list);
+  }
+  inp.addEventListener('input', render);
+  render();
 });
 
 </script>

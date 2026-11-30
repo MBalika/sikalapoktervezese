@@ -107,13 +107,10 @@ ec6ad6f	It does not change
 0b19fef	At what relative settlement is the peak in general shear failure?
 0f46d8f	In local shear failure it is 0.07–0.15B, in punching 0.15–0.20B.
 1689ba7	The bearing stratum of a shallow foundation is typically within 1–2 m of the surface.
-df6ac99	For a building with a basement, close to the superstructure.
 ece10cc	For the bearing resistance of a deepened shallow foundation, the shaft resistance is also taken into account.
 1afdf23	We use the assumptions made for shallow foundations, i.e. the shaft resistance is neglected.
 2e9edea	A piled raft is a mixed (hybrid) foundation system.
 ba7ede3	It combines the techniques of shallow and deep foundations.
-6a51d41	If the near-surface layer is weak but there is nothing better deeper down either, a raft foundation may also be considered.
-f4f0c37	The weight of the building has to be spread over a large area.
 24ff05e	At bridge piers in a river, the risk of scour argues for a deep foundation.
 38c572c	Water can scour and undermine the ground beneath a shallow foundation.
 4ad1b2b	The steps of a brick strip footing are formed horizontally by whole multiples of the brick length.

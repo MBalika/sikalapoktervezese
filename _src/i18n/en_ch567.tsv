@@ -101,7 +101,6 @@ f0151ef	time →
 e24ec89	↓ settlement
 4756706	<span><i style="background:rgba(134,181,28,.6)"></i>active wedge</span><span><i style="background:rgba(230,140,40,.6)"></i>radial zone</span><span><i style="background:rgba(214,72,140,.5)"></i>passive wedge</span><span><i style="background:rgba(200,110,20,.5)"></i>plastic zone</span><span><i style="background:#d23f2a"></i>slip surface</span>
 # js/w_ch7.js
-00d8652	No results.
 # js/toro_geo.js
 7649810	Large raft on loose or soft ground: depression of the ground surface, punching.
 eb68190	Under a large reinforced concrete raft a deep slip surface cannot form – settlements of decimetres destroy the structure first – so local shear failure is to be expected under the edges.

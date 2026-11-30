@@ -580,6 +580,105 @@ dl > div{text-align:center}
 .xref { background: transparent; }
 .xref small, .xref-h { color: color-mix(in srgb, var(--ink) 64%, transparent); }
 
+/* ============ 07 Teszt és fogalomtár: rendező játék, igaz/hamis lista, fogalomtár ============ */
+#onell h3{text-align:center}
+#lab-rendezo{overflow:visible}
+.srt{padding:16px}
+.srt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.srt-score{font:600 .84rem/1.4 var(--f-mono);color:var(--ink-2)}
+.srt-score b{color:var(--ink)}
+.srt-sp{flex:1}
+.srt-pool{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;min-height:58px;padding:14px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--card-2)}
+.srt-chip{max-width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 .9rem/1.3 var(--f-body);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}
+.srt-chip:hover{border-color:var(--k)}
+.srt-chip.sel{border-color:var(--lime-ink);background:var(--lime-soft);box-shadow:0 0 0 3px var(--lime-soft)}
+.srt-chip.drag{position:relative;z-index:30;cursor:grabbing;box-shadow:var(--shadow);transition:none}
+.srt-chip.placed{cursor:default;touch-action:auto}
+.srt-bin[data-k=s] .srt-chip.placed{border-color:color-mix(in srgb,var(--c1) 55%,transparent);background:var(--c1s)}
+.srt-bin[data-k=m] .srt-chip.placed{border-color:color-mix(in srgb,var(--c4) 55%,transparent);background:var(--c4s)}
+.srt-chip.bad{animation:srtShake .35s}
+@keyframes srtShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.srt-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.srt-bin{border:2px solid var(--line);border-radius:var(--r);background:var(--card);min-height:150px;padding:12px;transition:border-color .15s,background .15s}
+.srt-bin[data-k=s]{border-top:5px solid var(--c1)}
+.srt-bin[data-k=m]{border-top:5px solid var(--c4)}
+.srt-bin.armed{cursor:pointer;border-style:dashed}
+.srt-bin.hover,.srt-bin.armed:hover{background:var(--card-2)}
+.srt-bin-h{text-align:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line-2)}
+.srt-bin-h b{display:block;font:700 1.25rem/1.2 var(--f-head)}
+.srt-bin[data-k=s] .srt-bin-h b{color:var(--c1)}
+.srt-bin[data-k=m] .srt-bin-h b{color:var(--c4)}
+.srt-bin-h small{display:block;margin-top:2px;color:var(--ink-3);font-size:.82rem}
+.srt-bin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.srt-fb{margin-top:14px;padding:14px 18px;border-radius:var(--r);background:var(--card-2);border:1px solid var(--line);text-align:center;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.srt-fb b{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:3px}
+.srt-fb[data-s=ok]{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.srt-fb[data-s=bad]{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.srt-fb[data-s=done]{background:var(--lime-soft);border-color:color-mix(in srgb,var(--lime) 50%,transparent)}
+.tf2{display:flex;flex-direction:column;gap:10px}
+.tf2-list{display:contents}
+.tf2-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.tf2-item .n{font:700 .82rem var(--f-mono);color:var(--ink-3)}
+.tf2-item p.s{margin:0;text-align:center;font-size:1rem;line-height:1.5;color:var(--ink)}
+.tf2-btns{display:flex;gap:6px}
+.tf2-btns button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 15px;font:600 .9rem var(--f-body);cursor:pointer;transition:background .15s,border-color .15s}
+.tf2-btns button:hover:not(:disabled){border-color:var(--k);background:var(--card-2)}
+.tf2-btns button:disabled{cursor:default;opacity:.5}
+.tf2-btns button.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.tf2-btns button.wrong{background:var(--bad);border-color:var(--bad);color:#fff;opacity:1}
+:root[data-theme="dark"] .tf2-btns button.right,:root[data-theme="dark"] .tf2-btns button.wrong{color:#111}
+.tf2-item.ok{border-left-color:var(--ok)}
+.tf2-item.bad{border-left-color:var(--bad)}
+.tf2-item p.e{grid-column:1 / -1;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line-2);text-align:center;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.tf2-item p.e b{color:var(--ink)}
+.tf2-item.ok p.e b{color:var(--ok)}
+.tf2-item.bad p.e b{color:var(--bad)}
+.tf2-score{position:sticky;bottom:14px;z-index:5;align-self:center;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:9px 10px 9px 20px;border-radius:999px;background:var(--graph);color:var(--on-graph);font-size:.9rem;box-shadow:var(--shadow)}
+.tf2-score b{color:var(--lime)}
+.tf2-score button{border:0;border-radius:999px;padding:7px 15px;background:var(--lime);color:#13200a;font:700 .86rem var(--f-body);cursor:pointer}
+#scoreBoard{grid-template-columns:repeat(4,1fr)}
+#scoreBoard .kpi.total > div{background:var(--lime-soft);border-color:var(--lime)}
+.gl-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gl-in{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+.gl-in:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 25%,transparent)}
+.gl-cnt{font:600 .82rem var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.gl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.gl-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;padding:6px 14px;font:600 .84rem var(--f-body);cursor:pointer}
+.gl-chips button:hover{border-color:var(--k)}
+.gl-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gl-i{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:var(--r);padding:30px 16px 14px;box-shadow:var(--shadow);text-align:center}
+.gl-i[data-t=t2]{border-top-color:var(--c2)}.gl-i[data-t=t3]{border-top-color:var(--c3)}.gl-i[data-t=t4]{border-top-color:var(--c4)}.gl-i[data-t=t5]{border-top-color:var(--c5)}.gl-i[data-t=t6]{border-top-color:var(--c6)}
+.gl-tp{position:absolute;top:9px;left:0;right:0;font:700 .66rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--c1)}
+.gl-i[data-t=t2] .gl-tp{color:var(--c2)}.gl-i[data-t=t3] .gl-tp{color:var(--c3)}.gl-i[data-t=t4] .gl-tp{color:var(--c4)}.gl-i[data-t=t5] .gl-tp{color:var(--c5)}.gl-i[data-t=t6] .gl-tp{color:var(--c6)}
+.gl-i dt{font:700 1.05rem/1.3 var(--f-head);color:var(--ink);margin-bottom:6px}
+.gl-i dd{margin:0;display:flex;flex-direction:column;flex:1}
+.gl-i dd p{margin:0 0 10px;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.gl-i dd a{margin-top:auto;font-weight:600;font-size:.86rem;color:var(--ink);text-decoration:none}
+.gl-i dd a:hover{text-decoration:underline}
+.gl-none{grid-column:1 / -1;text-align:center;color:var(--ink-3)}
+.gl-back{text-align:center;margin:26px 0 0}
+#onell sub,#onell sup{line-height:0}
+@media (max-width:900px){.gl-list{grid-template-columns:repeat(2,minmax(0,1fr))}#scoreBoard{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .srt{padding:12px}
+  .srt-bins{gap:8px}
+  .srt-bin{padding:8px;min-height:120px}
+  .srt-bin-h b{font-size:1.05rem}
+  .srt-chip{padding:7px 11px;font-size:.84rem}
+  .gl-list{grid-template-columns:1fr}
+  .gl-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .gl-cnt{text-align:center}
+  .tf2-item{grid-template-columns:28px minmax(0,1fr);padding:12px}
+  .tf2-btns{grid-column:1 / -1;justify-content:center}
+  .tf2-btns button{flex:1;max-width:170px}
+  .tf2-score{padding:8px 8px 8px 16px;font-size:.84rem;gap:4px 12px;align-self:stretch;margin-right:52px}
+  #scoreBoard{grid-template-columns:repeat(2,1fr)}
+}
+
+:root[data-theme="dark"] .tf2-score{border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tf2-score{border:1px solid var(--line)}}
+
 </style>
 <style id="bxt-css">
 /* Dobozcímek középre – formázás skill */
@@ -713,7 +812,7 @@ dl > div{text-align:center}
       <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Az alapsík</span></a>
       <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Határállapotok</span></a>
       <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Talajtörés</span></a>
-      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Önellenőrzés</span></a>
+      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Teszt és fogalomtár</span></a>
       <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/" target="_blank" rel="noopener"><i></i><span>Teherbírás ↗</span></a>
     </div>
   </div>
@@ -1305,14 +1404,28 @@ dl > div{text-align:center}
 <!-- ================= 07 ================= -->
 <section class="chap k7" id="onell">
   <div class="wrap">
-    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · ellenőrizd magad</span><h2>Önellenőrzés</h2></div>
-    <div class="prose"><p class="lead">Negyven állítás a teljes anyagból, egyenként, azonnali magyarázattal. A végén kevert sorrendben újrakezdheted.</p></div>
-    <div id="tf"></div>
-    <h3>Eredményeid ezen az oldalon</h3>
+    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · rendező játék · 40 igaz/hamis · fogalomtár</span><h2>Teszt és fogalomtár</h2></div>
+    <div class="prose"><p class="lead">Végigértél a síkalapok tervezésén! Most ellenőrizd, mennyi maradt meg: előbb döntsd el tizenhárom helyzetről, hogy síkalap vagy mélyalap illik-e hozzá, aztán negyven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén egy kereshető fogalomtár segít az ismétlésben.</p></div>
+
+    <h3 id="rendezo">Síkalap vagy mélyalap?</h3>
+    <div class="prose"><p>Az első állomás döntésével zárjuk a kört. Sorold be a helyzeteket aszerint, hogy síkalappal megoldhatók-e, vagy a terhet teherközvetítő elemmel mélyebbre kell vinni. Húzd a kártyát a megfelelő dobozba – vagy koppints rá, majd a dobozra.</p></div>
+    <div class="lab" id="lab-rendezo">
+      <header><h4>Rendezd a helyzeteket!</h4></header>
+      <div class="srt" id="srtGame"></div>
+    </div>
+
+    <h3 id="igazhamis">Igaz vagy hamis?</h3>
+    <div class="prose"><p>Döntsd el mind a negyven állításról, hogy igaz-e. Az állítások a fejezetek sorrendjét követik; az eredményt az alsó sáv folyamatosan mutatja, az <b>Újrakezdés</b> gombbal bármikor elölről indulhatsz.</p></div>
+    <div class="tf2" id="tf"></div>
+
+    <h3 id="eredmenyek">Eredményeid ezen az oldalon</h3>
     <div class="grid g4" id="scoreBoard"></div>
-    <p class="small muted" style="margin-top:8px">Összesen: <b id="scoreTotal">–</b> · Az eredmények csak ebben a böngészőben tárolódnak.</p>
-    <h3>Fogalomtár</h3>
-    <div class="gloss"><input type="search" id="glossQ" placeholder="Keresés a fogalmak között…" aria-label="Keresés a fogalomtárban"><dl id="glossDl"></dl></div>
+    <p class="small muted" style="margin-top:8px">Az eredmények csak ebben a böngészőben tárolódnak.</p>
+
+    <h3 id="fogalomtar">Fogalomtár</h3>
+    <div class="prose"><p>A síkalapok tervezésének fogalmai röviden. Keress rá egy szóra, vagy szűrj fejezetre – minden fogalomból egy kattintással a megfelelő részhez juthatsz.</p></div>
+    <div class="gl" id="gloss"></div>
+    <p class="gl-back"><a class="btn" href="#top">↑ Vissza az elejére</a></p>
   </div>
 </section>
 
@@ -1706,7 +1819,7 @@ const SCORE = {
   load() { try { this.data = JSON.parse(localStorage.getItem('sikt-score') || '{}') || {}; } catch (e) { this.data = {}; } },
   render() {
     const el = $('#scoreBoard'); if (!el) return;
-    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', tf: '07 Igaz vagy hamis?' };
+    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', s7: '07 Síkalap vagy mélyalap? (rendező)', tf: '07 Igaz vagy hamis?' };
     el.innerHTML = '';
     let so = 0, sn = 0;
     for (const k in names) {
@@ -1717,7 +1830,9 @@ const SCORE = {
       H('b', { text: d ? `${d.ok} / ${d.n}` : 'még nincs' }, c);
       if (d) { so += d.ok; sn += d.n; }
     }
-    const t = $('#scoreTotal'); if (t) t.textContent = sn ? `${so} / ${sn} (${Math.round(so / sn * 100)} %)` : '–';
+    const tot = H('div', { cls: 'kpi total' }, el), tc = H('div', {}, tot);   // 12. csempe: az összesítés (teli sorok)
+    H('small', { text: 'Összesen' }, tc);
+    H('b', { text: sn ? `${so} / ${sn} (${Math.round(so / sn * 100)} %)` : '–' }, tc);
   }
 };
 SCORE.load();
@@ -1821,44 +1936,6 @@ function renderGame(el, cfg) {
 }
 
 /* ---------- Igaz / hamis ---------- */
-function renderTF(el, items) {
-  if (!el) return;
-  el.classList.add('tf');
-  el.innerHTML = '';
-  const bar = H('div', { cls: 'bar' }, el); const bi = H('i', {}, bar);
-  const inn = H('div', { cls: 'in' }, el);
-  let order = items.map((x, k) => k), i = 0, ok = 0;
-  function shuffle() { for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; } }
-  function show() {
-    const it = items[order[i]];
-    bi.style.width = (i / items.length * 100) + '%';
-    inn.innerHTML = '';
-    H('div', { cls: 'cnt', text: `${i + 1}. állítás / ${items.length} · eddig ${ok} helyes` }, inn);
-    H('div', { cls: 'stmt', html: it.s }, inn);
-    const row = H('div', { cls: 'row' }, inn);
-    const fb = H('div', { cls: 'fb' }, inn);
-    const go = ans => {
-      $$('button', row).forEach(b => b.disabled = true);
-      const r = ans === it.a; if (r) ok++;
-      fb.className = 'fb show ' + (r ? 'ok' : 'no');
-      fb.innerHTML = `<b>${r ? 'Helyes' : 'Tévedés'} – az állítás ${it.a ? 'igaz' : 'hamis'}.</b> ${it.e}`;
-      const last = i === items.length - 1;
-      H('button', { cls: 'pbtn solid', type: 'button', text: last ? 'Eredmény' : 'Következő →', onclick: () => { if (last) end(); else { i++; show(); } } }, row);
-    };
-    H('button', { cls: 'pbtn yes', type: 'button', text: 'Igaz', onclick: () => go(true) }, row);
-    H('button', { cls: 'pbtn no', type: 'button', text: 'Hamis', onclick: () => go(false) }, row);
-  }
-  function end() {
-    bi.style.width = '100%';
-    inn.innerHTML = '';
-    H('div', { cls: 'stmt', text: `${ok} / ${items.length} helyes válasz (${Math.round(ok / items.length * 100)} %)` }, inn);
-    H('p', { text: ok >= 36 ? 'Kiváló – a síkalapok tervezésének alapjai a kisujjadban vannak.' : ok >= 28 ? 'Jó eredmény; a hibás állítások magyarázatát érdemes újraolvasni.' : 'Nézd át újra a fejezeteket, utána próbáld meg még egyszer!' }, inn);
-    H('button', { cls: 'pbtn solid', type: 'button', text: 'Újrakezdés kevert sorrendben', onclick: () => { shuffle(); i = 0; ok = 0; show(); } }, inn);
-    SCORE.set('tf', ok, items.length);
-  }
-  show();
-}
-
 /* ---------- Szegmentált gombsor ---------- */
 function bindSeg(el, cb) {
   if (!el) return;
@@ -1970,6 +2047,29 @@ onReady(function galRows() {
   const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
   all.forEach(el => { fit(el); ro.observe(el); });
 });
+/* ---------- oldalon belüli ugrás (#horgony): a később felépülő tartalom (3D, laborok, képek) elmozdíthatja a célt,
+   ezért messzi célra azonnal ugrunk, és néhány másodpercig utánaigazítunk – amíg az olvasó maga nem görget ---------- */
+function jumpTo(t) {
+  if (t.id === 'top') { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const far = Math.abs(t.getBoundingClientRect().top) > innerHeight * 1.5;
+  t.scrollIntoView({ block: 'start', behavior: far ? 'instant' : 'smooth' });
+  let user = false; const stop = () => { user = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true, capture: true }));
+  const want = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  [300, 800, 1500, 2300, 3300].forEach(ms => setTimeout(() => {
+    if (user) return;
+    if (Math.abs(t.getBoundingClientRect().top - want()) > 24) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, ms));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1)); const t = id && document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  jumpTo(t);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   initRanges();
   for (const f of INIT) { try { f(); } catch (e) { console.error(e); } }
@@ -1983,7 +2083,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // horgonyra érkezéskor a késleltetett tartalmak után még egyszer odaugrunk
   if (location.hash && location.hash.length > 1 && !(window.__keepPos && window.__keepPos.restoring)) {   // frissítéskor a keep-pos áll vissza
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (t) [400, 1200].forEach(ms => setTimeout(() => t.scrollIntoView({ block: 'start' }), ms));
+    if (t) setTimeout(() => jumpTo(t), 400);   // utánaigazít, amíg a lusta tartalom (3D, laborok) felépül
   }
 });
 
@@ -2150,10 +2250,10 @@ const QUIZ = {
 })();
 
 const TF_ITEMS = [
-  { s: 'A síkalap teherbíró rétege jellemzően a felszíntől 1–2 m-en belül van.', a: true, e: 'Pincés épületnél a felszerkezethez közel.' },
+  { s: 'A síkalap teherbíró rétege jellemzően a felszíntől 1–2 m-en belül van.', a: true, e: 'Pincés épületnél a felszerkezethez – a pince padlójához – közel.' },
   { s: 'A mélyített síkalap teherbírásánál a köpenymenti ellenállást is figyelembe vesszük.', a: false, e: 'A síkalapoknál használt feltevésekkel élünk, azaz a köpenymenti ellenállást elhanyagoljuk.' },
   { s: 'A cölöppel gyámolított lemezalap vegyes (hibrid) alapozási rendszer.', a: true, e: 'A sík- és a mélyalapozás technológiáit ötvözi.' },
-  { s: 'Ha a felszínközeli réteg gyenge, de mélyebben sincs jobb, lemezalap is szóba jöhet.', a: true, e: 'Az épület súlyát nagy felületen kell elosztani.' },
+  { s: 'Ha a felszínközeli réteg gyenge, és mélyebben sincs jobb, mindenképpen mélyalapot kell tervezni.', a: false, e: 'Nem feltétlenül: lemezalap is szóba jöhet, amely az épület súlyát nagy felületen osztja el.' },
   { s: 'Hidak mederpilléreinél a kimosás veszélye a mélyalap mellett szól.', a: true, e: 'Síkalap alól a víz kimoshatja, kiüregelheti a talajt.' },
   { s: 'A tégla sávalap lépcsőit vízszintesen a téglahossz egész számú többszöröse szerint képezzük.', a: false, e: 'A féltégla egész számú többszöröse szerint.' },
   { s: 'A sávalap szélessége és magassága gyakorlati okokból legalább 50 cm.', a: true, e: 'Ökölszabály, kivitelezési okokból.' },
@@ -2164,7 +2264,7 @@ const TF_ITEMS = [
   { s: 'Pilléralapnál az L/B oldalarány általában 1 és 3,5 között van.', a: true, e: 'Leggyakrabban négyzet alaprajzú.' },
   { s: 'Az acélpillér tőcsavaros lekötése az esetleges húzóerők átadására szolgál.', a: true, e: 'Egy- vagy kétirányú nyomatékbíró kapcsolatot is adhat.' },
   { s: 'A szalagalap mindkét irányban csökkenti a süllyedéskülönbségeket.', a: false, e: 'Csak egy irányban; mindkét irányban a gerendarács-alap.' },
-  { s: 'A lemezalapok viszonylag kis vastagságuk miatt általában igen hajlékonyak.', a: true, e: 'Bordákkal merevíthetők.' },
+  { s: 'A lemezalapok viszonylag kis vastagságuk miatt általában igen merevek.', a: false, e: 'Épp ellenkezőleg: viszonylag hajlékonyak, ezért bordákkal merevíthetők.' },
   { s: 'A gombafödém-jellegű lemezalap az átszúródás megakadályozását szolgálja.', a: true, e: 'Pillérvázas épületeknél, nagyobb terheknél.' },
   { s: 'Térszíni lemezalapnál a lemez alsó síkja a fagyhatár felett maradhat.', a: true, e: 'Egy jól tömörített, min. 50–60 cm vastag szemcsés ágyazati rétegre kerül.' },
   { s: 'A héjalapokat anyagtakarékosságuk miatt ma is gyakran alkalmazzák.', a: false, e: 'Munka- és időigényesek, nem bizonyultak gazdaságosnak – ma már nem alkalmazzák.' },
@@ -2181,7 +2281,7 @@ const TF_ITEMS = [
   { s: 'Térfogatváltozó agyagon az alapsíkot a kiszáradási határ (kb. 2 m) alá kell tervezni.', a: true, e: 'Az évszakos zsugorodás–duzzadás e mélység felett hat.' },
   { s: 'Lépcsőzetes mélyítésnél a sarokpontokat összekötő egyenes legfeljebb 45°-os lehet.', a: false, e: 'Legfeljebb 30°-os.' },
   { s: 'Lejtős terepen ferde alapsík is tervezhető, ha a lejtés kicsi.', a: false, e: 'Sosem szabad ferde alapsíkot tervezni, azt mindig lépcsőzni kell.' },
-  { s: 'Lejtős terepen egy lépcső magassága ne legyen nagyobb 50 cm-nél.', a: true, e: 'Igaz: ennél magasabb lépcső lejtős terepen nem lehet.' },
+  { s: 'Lejtős terepen egy lépcső magassága ne legyen nagyobb 50 cm-nél.', a: true, e: 'A lépcsők sarokpontjait összekötő egyenes ráadásul legfeljebb 30°-os lehet.' },
   { s: 'Az új épület alapsíkja kerülhet a szomszéd régi épületé fölé, ha az új épület könnyebb.', a: false, e: 'Nem kerülhet a régi fölé, szükség esetén mélyíteni kell.' },
   { s: 'Az alap alatti talajtörés GEO teherbírási határállapot.', a: true, e: 'Az ellenállást a talaj szilárdsága határozza meg.' },
   { s: 'Az elfogadhatatlan mértékű rezgés teherbírási határállapot.', a: false, e: 'Használhatósági határállapot.' },
@@ -2192,49 +2292,80 @@ const TF_ITEMS = [
   { s: 'Benyomódásos törésnél határozott csúcs van a teher–süllyedés görbén.', a: false, e: 'Ott nincs csúcs; a görbe folyamatosan, egyre meredekebben halad.' }
 ];
 
+// fogalomtár: [fogalom, magyarázat, ugrási cél (azonosító), témakör]
+const GL_TOPICS = [['t1', 'Síkalap vagy mélyalap'], ['t2', 'Alaptípusok'], ['t3', 'Tervezés menete'], ['t4', 'Alapsík'], ['t5', 'Határállapotok'], ['t6', 'Talajtörés']];
 const GLOSSARY = [
-  ['Síkalap', 'A terhet közvetlenül a felszín közeli (1–2 m-en belüli) teherbíró rétegre átadó alap.'],
-  ['Mélyalap', 'Teherközvetítő elemmel (cölöp, résfal, kút- és szekrényalap) a mélyebb teherbíró rétegre alapozó rendszer.'],
-  ['Mélyített síkalap', '3–5 m mélyen, síkalap-technológiával készülő alap. Síkalapként számítjuk, köpenymenti ellenállás nélkül.'],
-  ['Vegyes (hibrid) alapozás', 'A sík- és mélyalapozás ötvözete, pl. cölöppel gyámolított lemezalap.'],
-  ['Sávalap', 'Falak folyamatos alátámasztására szolgáló, általában kiszélesített alaptest.'],
-  ['Úsztatott beton', 'Terméskővel kevert beton („francia beton”). A kő a magasság kb. felében.'],
-  ['Pilléralap (tömbalap)', 'Pillérek, oszlopok alatti, általában négyzetes alaptest (L/B = 1–3,5).'],
-  ['Kehelyalap, kehelynyak', 'Előregyártott oszlop befogására szolgáló kehely. Ma monolit tömbalapra helyezett kehelynyak.'],
-  ['Szalagalap', 'Pillérsort egy irányban összekötő, erősen vasalt talpgerenda.'],
-  ['Gerendarács-alap', 'Egymást metsző szalagalapok. Mindkét irányban csökkenti a süllyedéskülönbséget.'],
-  ['Lemezalap', 'Az építmény alatt átmenő, összefüggő vasbeton lemez. Falakat és pilléreket is alátámaszt.'],
-  ['Rejtettbordás lemez', 'A bordák helyén csak erősítő vasalás van, a vastagság azonos.'],
-  ['Ellenfödém', 'Alápincézett épület vasbeton alaplemeze magas talajvíz esetén.'],
-  ['Térszíni lemezalap', 'Tömörített szemcsés ágyazatra helyezett vasbeton lemez, alsó síkja a fagyhatár felett maradhat.'],
-  ['Dobozalap', 'Az alaplemez, a pincefalak és a födém együttdolgozó, monolit szekrénytartója.'],
-  ['Héjalap', 'Görbült felületű lemez, amelyben csak normálerők ébrednek. Ma már nem alkalmazzák.'],
-  ['Alapozási sík (alapsík)', 'A síkalap alsó támaszkodó felülete, ahol a terhet az altalajnak átadja.'],
-  ['Alapozási mélység', 'Az alapsík és a végleges térszín közötti függőleges távolság.'],
-  ['Fagyhatár', 'A télen 0 °C alá hűlő talajréteg legnagyobb vastagsága (hazánkban 0,5–1,0 m).'],
-  ['Jéglencse', 'A fagyfronthoz kapillárisan szivárgó vízből növő jégréteg. A fagyemelés fő oka.'],
-  ['Kiszáradási határ', 'Az a mélység (kb. 2 m), ameddig a térfogatváltozó agyag évszakosan kiszárad és duzzad.'],
-  ['Természetes rézsű', 'Az a hajlás, amellyel a talaj még magától megáll. Részleges pincénél a próbavonal.'],
-  ['Alábetonozás', 'A szomszédos régi alap szakaszos alábetonozása, ha az új alapsík mélyebb.'],
-  ['Jet-grouting', 'Nagynyomású talajinjektálás, amely talajbeton oszlopot hoz létre. Régi alapok megerősítésére is.'],
-  ['Teherbírási határállapot (ULS)', 'Tönkremenetel vagy súlyos károsodás; GEO, STR, EQU, UPL, HYD.'],
-  ['Használhatósági határállapot (SLS)', 'Túlzott süllyedés, süllyedéskülönbség, rezgés vagy megemelkedés.'],
-  ['GEO', 'A talaj törése vagy túlzott alakváltozása.'],
-  ['STR', 'A szerkezeti elemek belső törése vagy túlzott alakváltozása.'],
-  ['EQU', 'A helyzeti állékonyság elvesztése merev testként.'],
-  ['UPL', 'Felúszás miatti egyensúlyvesztés.'],
-  ['HYD', 'Hidraulikus talajtörés: a felfelé áramló víz megbontja a talajt.'],
-  ['Közvetlen tervezési eljárás', 'Minden határállapotra külön számítási modell (törési mechanizmus, süllyedésszámítás).'],
-  ['Közvetett tervezési eljárás', 'Tapasztalatok és mérések (pl. szondázás) alapján, tapasztalati képletekkel.'],
-  ['Szokáson alapuló eljárás', 'Valószínűsített talajtörési ellenállással, elsősorban kőzetre alapozásnál.'],
-  ['Következményosztály (CC)', 'A tönkremenetel következményei szerinti besorolás (CC0–CC4).'],
-  ['Geotechnikai kategória', 'Az építmény geotechnikai besorolása (GC1–GC3). Az új EC7-ben a CC és a geotechnikai komplexitás együtt adja.'],
-  ['MFA / RFA', 'Anyagtényezős, illetve ellenállástényezős igazolási eljárás az új EC7-ben.'],
-  ['Általános nyírási törés', 'A felszínig kifutó csúszólap, felpúposodás, csúcs a teher–süllyedés görbén.'],
-  ['Helyi nyírási törés', 'Részlegesen kifejlődő törési felület, nagyobb süllyedés, csúcs nélkül.'],
-  ['Benyomódás (befúródás)', 'Törési felület nélküli, nagy süllyedéssel járó tönkremenetel laza vagy puha talajban.'],
-  ['Relatív tömörség (T<sub>re</sub>)', 'T<sub>re</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). A szemcsés talaj tömörségi állapota.'],
-  ['Prandtl-mechanizmus', 'Aktív ék, radiális nyírási zóna és passzív ék – a teherbírási képlet alapja.']
+  ['Síkalap', 'A terhet közvetlenül a felszín közeli (1–2 m-en belüli) teherbíró rétegre átadó alap.', 'mikor', 't1'],
+  ['Mélyalap', 'Teherközvetítő elemmel (cölöp, résfal, kút- és szekrényalap) a mélyebb teherbíró rétegre alapozó rendszer.', 'mikor', 't1'],
+  ['Mélyített síkalap', '3–5 m mélyen, síkalap-technológiával készülő alap. Síkalapként számítjuk, köpenymenti ellenállás nélkül.', 'mikor', 't1'],
+  ['Vegyes (hibrid) alapozás', 'A sík- és mélyalapozás ötvözete, pl. cölöppel gyámolított lemezalap.', 'mikor', 't1'],
+  ['Sávalap', 'Falak folyamatos alátámasztására szolgáló, általában kiszélesített alaptest.', 'lab-sav', 't2'],
+  ['Úsztatott beton', 'Terméskővel kevert beton („francia beton”). A kő a magasság kb. felében.', 'lab-sav', 't2'],
+  ['Csömöszölt beton', 'Földpartok közé rétegesen bedolgozott beton; zsaluzat csak ott kell, ahol a szemcsés talajban nem állnak meg a közel függőleges földpartok.', 'lab-sav', 't2'],
+  ['Válaszfal alapozása', 'A válaszfalakat is le kell alapozni: külön sávalappal, padozatvastagítással vagy vasbeton gerendával.', 'lab-valaszfal', 't2'],
+  ['Pilléralap (tömbalap)', 'Pillérek, oszlopok alatti, általában négyzetes alaptest (L/B = 1–3,5).', 'lab-kapcs', 't2'],
+  ['Kehelyalap, kehelynyak', 'Előregyártott oszlop befogására szolgáló kehely. Ma monolit tömbalapra helyezett kehelynyak.', 'lab-kapcs', 't2'],
+  ['Tőcsavaros lekötés', 'Az acélpillér rögzítése az alaptesthez: az esetleges húzóerőket adja át, és nyomatékbíró kapcsolatot is adhat.', 'lab-kapcs', 't2'],
+  ['Szalagalap', 'Pillérsort egy irányban összekötő, erősen vasalt talpgerenda.', 'lab-types', 't2'],
+  ['Gerendarács-alap', 'Egymást metsző szalagalapok. Mindkét irányban csökkenti a süllyedéskülönbséget.', 'lab-types', 't2'],
+  ['Lemezalap', 'Az építmény alatt átmenő, összefüggő vasbeton lemez. Falakat és pilléreket is alátámaszt.', 'lab-lemez', 't2'],
+  ['Rejtettbordás lemez', 'A bordák helyén csak erősítő vasalás van, a vastagság azonos.', 'lab-lemez', 't2'],
+  ['Gombafödém-jellegű lemezalap', 'Pillérvázas épületeknél, nagyobb terheknél a pillérek alatt megvastagított lemez: az átszúródást akadályozza meg.', 'lab-lemez', 't2'],
+  ['Ellenfödém', 'Alápincézett épület vasbeton alaplemeze magas talajvíz esetén.', 'lab-lemez', 't2'],
+  ['Térszíni lemezalap', 'Tömörített szemcsés ágyazatra helyezett vasbeton lemez, alsó síkja a fagyhatár felett maradhat.', 'lab-lemez', 't2'],
+  ['Dobozalap', 'Az alaplemez, a pincefalak és a födém együttdolgozó, monolit szekrénytartója.', 'lab-types', 't2'],
+  ['Héjalap', 'Görbült felületű lemez, amelyben csak normálerők ébrednek. Ma már nem alkalmazzák.', 'lab-types', 't2'],
+  ['Talajvizsgálati jelentés', 'A tervezés első lépése annak ellenőrzése, hogy a jelentés megfelelő-e – ha nem, kiegészítő feltárás kell.', 'lab-flow', 't3'],
+  ['A tervezés folyamata', 'Típusválasztás és alapsík, az alapfelület méretezése teherbírási határállapotban, süllyedésvizsgálat, helyzeti állékonyság és felúszás, végül szilárdsági méretezés (betonminőség, vasalás).', 'lab-flow', 't3'],
+  ['Alapozási sík (alapsík)', 'A síkalap alsó támaszkodó felülete, ahol a terhet az altalajnak átadja.', 'alapsik', 't4'],
+  ['Alapozási mélység', 'Az alapsík és a végleges térszín közötti függőleges távolság.', 'alapsik', 't4'],
+  ['Fagyhatár', 'A télen 0 °C alá hűlő talajréteg legnagyobb vastagsága (hazánkban 0,5–1,0 m).', 'lab-fagy', 't4'],
+  ['Jéglencse', 'A fagyfronthoz kapillárisan szivárgó vízből növő jégréteg. A fagyemelés fő oka.', 'lab-fagy', 't4'],
+  ['Kiszáradási határ', 'Az a mélység (kb. 2 m), ameddig a térfogatváltozó agyag évszakosan kiszárad és duzzad.', 'lab-alapsik', 't4'],
+  ['Természetes rézsű', 'Az a hajlás, amellyel a talaj még magától megáll. Részleges pincénél a próbavonal.', 'lab-resz', 't4'],
+  ['Lépcsőzetes mélyítés', 'Két eltérő mélységű alapsík lépcsős összekötése: a sarokpontokat összekötő egyenes legfeljebb 30°-os, lejtős terepen egy lépcső legfeljebb 50 cm magas.', 'lab-lepcso', 't4'],
+  ['Melléépítés', 'Új épület a régi mellett: az új alapsík nem kerülhet a régi fölé; ha mélyebb, a régi alapot alá kell támasztani.', 'lab-szom', 't4'],
+  ['Alábetonozás', 'A szomszédos régi alap szakaszos alábetonozása, ha az új alapsík mélyebb.', 'lab-szom', 't4'],
+  ['Jet-grouting', 'Nagynyomású talajinjektálás, amely talajbeton oszlopot hoz létre. Régi alapok megerősítésére is.', 'lab-szom', 't4'],
+  ['Teherbírási határállapot (ULS)', 'Tönkremenetel vagy súlyos károsodás; GEO, STR, EQU, UPL, HYD.', 'hatar', 't5'],
+  ['Használhatósági határállapot (SLS)', 'Túlzott süllyedés, süllyedéskülönbség, rezgés vagy megemelkedés.', 'hatar', 't5'],
+  ['GEO', 'A talaj törése vagy túlzott alakváltozása.', 'hatar', 't5'],
+  ['STR', 'A szerkezeti elemek belső törése vagy túlzott alakváltozása.', 'hatar', 't5'],
+  ['EQU', 'A helyzeti állékonyság elvesztése merev testként.', 'hatar', 't5'],
+  ['UPL', 'Felúszás miatti egyensúlyvesztés.', 'hatar', 't5'],
+  ['HYD', 'Hidraulikus talajtörés: a felfelé áramló víz megbontja a talajt.', 'hatar', 't5'],
+  ['Süllyedéskülönbség', 'Az alaptestek eltérő süllyedése; a szerkezet elferdülését, repedését okozhatja – használhatósági határállapot.', 'lab-letra', 't5'],
+  ['Transcona-siló', 'Kanada, 1913: az első feltöltéskor a gabonasiló lemezalapja alatt mély talajtörés alakult ki az agyagban – a GEO határállapot klasszikus példája.', 'hatar', 't5'],
+  ['Közvetlen tervezési eljárás', 'Minden határállapotra külön számítási modell (törési mechanizmus, süllyedésszámítás).', 'lab-eljaras', 't5'],
+  ['Közvetett tervezési eljárás', 'Tapasztalatok és mérések (pl. szondázás) alapján, tapasztalati képletekkel.', 'lab-eljaras', 't5'],
+  ['Szokáson alapuló eljárás', 'Valószínűsített talajtörési ellenállással, elsősorban kőzetre alapozásnál.', 'lab-eljaras', 't5'],
+  ['Következményosztály (CC)', 'A tönkremenetel következményei szerinti besorolás (CC0–CC4).', 'lab-gc', 't5'],
+  ['Geotechnikai kategória', 'Az építmény geotechnikai besorolása (GC1–GC3). Az új EC7-ben a CC és a geotechnikai komplexitás együtt adja.', 'lab-gc', 't5'],
+  ['MFA / RFA', 'Anyagtényezős, illetve ellenállástényezős igazolási eljárás az új EC7-ben.', 'lab-gc', 't5'],
+  ['Általános nyírási törés', 'A felszínig kifutó csúszólap, felpúposodás, csúcs a teher–süllyedés görbén.', 'lab-toro', 't6'],
+  ['Helyi nyírási törés', 'Részlegesen kifejlődő törési felület, nagyobb süllyedés, csúcs nélkül.', 'lab-toro', 't6'],
+  ['Benyomódás (befúródás)', 'Törési felület nélküli, nagy süllyedéssel járó tönkremenetel laza vagy puha talajban.', 'lab-toro', 't6'],
+  ['Relatív tömörség (T<sub>re</sub>)', 'T<sub>re</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). A szemcsés talaj tömörségi állapota.', 'lab-toro', 't6'],
+  ['Teher–süllyedés görbe', 'Általános nyírási törésnél határozott csúcsa van; helyi nyírási törésnél és benyomódásnál nincs csúcs, a görbe egyre meredekebben halad.', 'lab-toro', 't6'],
+  ['Vesić-térkép', 'Mikor melyik tönkremeneteli mód várható a relatív tömörség és a relatív mélység (D/B*) függvényében.', 'lab-toro', 't6'],
+  ['Prandtl-mechanizmus', 'Aktív ék, radiális nyírási zóna és passzív ék – a teherbírási képlet alapja.', 'toro', 't6']
+];
+
+// rendező játék: síkalap (s) vagy mélyalap (m)?
+const SRT_ITEMS = [
+  { k: 's', t: 'Teherbíró réteg 1–2 m-en belül', e: 'A klasszikus eset: az alaptest közvetlenül a teherbíró rétegre adja át a terhet.' },
+  { k: 's', t: 'Családi ház tömör homokon', e: 'Sávalap a fagyhatár alatt (0,8–1,0 m) – a mélyalap itt felesleges költség lenne.' },
+  { k: 's', t: 'Gyenge talaj, mélyebben sincs jobb', e: 'Lemezalap: az épület súlyát nagy felületen osztjuk el.' },
+  { k: 's', t: 'Gyengébb talaj, süllyedésre nem érzékeny raktár', e: 'Síkalap is megfelelhet, ha így elkerülhető a költséges víztelenítés vagy mélyalapozás.' },
+  { k: 's', t: 'Mélyített síkalap 3–5 m mélyen', e: 'Síkalap-technológiával készül, és síkalapként számítjuk: köpenymenti ellenállás nélkül.' },
+  { k: 's', t: 'Térszíni lemez tömörített ágyazaton', e: 'Alsó síkja a fagyhatár felett maradhat, ha legalább 50–60 cm vastag, tömörített szemcsés ágyazatra kerül.' },
+  { k: 's', t: 'Pincés ház, teherbíró réteg a pincepadló alatt', e: 'Pincés épületnél a „felszín közeli” a felszerkezethez – a pince padlójához – közelit jelenti.' },
+  { k: 'm', t: 'Teherbíró réteg csak 15 m mélyen', e: 'Teherközvetítő elem – például cölöp – kell a szerkezet és a mély teherbíró réteg közé.' },
+  { k: 'm', t: 'Híd mederpillére', e: 'A víz kimoshatja, kiüregelheti a talajt a síkalap alól.' },
+  { k: 'm', t: 'Síkalappal megengedhetetlen süllyedés', e: 'Ha a síkalap túl nagy süllyedést adna, a terhet mélyebbre kell vinni.' },
+  { k: 'm', t: 'Nagy ferde teher, elcsúszás veszélye', e: 'Nagy ferdeségű terhelő erőnél a síkalap elcsúszhatna.' },
+  { k: 'm', t: 'Magas talajvíz, drága víztelenítés', e: 'Ha a magas építési talajvízszint miatt a síkalap költségesebb, a mélyalap a gazdaságosabb.' },
+  { k: 'm', t: '12 m puha agyag, alatta kavics', e: 'A cölöpök átérnek a puha rétegen, és a teherbíró kavicsba adják át a terhet.' }
 ];
 
 </script>
@@ -4209,23 +4340,146 @@ onReady(() => renderQuiz($('#quiz6'), QUIZ.q6));
 
 </script>
 <script>
-/* ===== 07 – Önellenőrzés: igaz/hamis és fogalomtár ===== */
-onReady(() => renderTF($('#tf'), TF_ITEMS));
-onReady(function glossary() {
-  const dl = $('#glossDl'), q = $('#glossQ'); if (!dl) return;
-  const plain = x => x.replace(/<[^>]+>/g, '').toLowerCase();
-  function draw() {
-    const s = (q.value || '').trim().toLowerCase();
-    dl.innerHTML = '';
-    GLOSSARY.filter(([t, d]) => !s || plain(t).includes(s) || plain(d).includes(s)).forEach(([t, d]) => {
-      const div = H('div', {}, dl);
-      H('dt', { html: t }, div);
-      H('dd', { html: d }, div);
-    });
-    if (!dl.children.length) H('p', { cls: 'muted', text: 'Nincs találat.' }, dl);
+/* ===== 07 – Teszt és fogalomtár: rendező játék, 40 igaz/hamis állítás, fogalomtár ===== */
+const shuffleArr = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- rendező játék: síkalap vagy mélyalap? ---------- */
+onReady(function sorter() {
+  const host = $('#srtGame'); if (!host) return;
+  const ITEMS = SRT_ITEMS;
+  const bar = H('div', { cls: 'srt-bar' }, host);
+  const score = H('span', { cls: 'srt-score' }, bar);
+  H('span', { cls: 'srt-sp' }, bar);
+  const bSol = H('button', { cls: 'pbtn', type: 'button', text: 'Megoldás' }, bar);
+  const bRe = H('button', { cls: 'pbtn', type: 'button', text: 'Újrakezdés' }, bar);
+  const pool = H('div', { cls: 'srt-pool', 'aria-label': 'Besorolásra váró helyzetek' }, host);
+  const bins = H('div', { cls: 'srt-bins' }, host);
+  const bin = (k, t, sub) => { const b = H('div', { cls: 'srt-bin', role: 'button', tabindex: '0' }, bins); b.dataset.k = k; H('div', { cls: 'srt-bin-h', html: `<b>${t}</b><small>${sub}</small>` }, b); H('div', { cls: 'srt-bin-l' }, b); return b; };
+  const binS = bin('s', 'Síkalap', 'a teherbíró réteg a felszín közelében'), binM = bin('m', 'Mélyalap', 'teherközvetítő elem kell');
+  const fb = H('div', { cls: 'srt-fb', 'aria-live': 'polite' }, host);
+  let st, sel = null;
+  const upd = () => { score.innerHTML = `Besorolva: <b>${st.done}/${ITEMS.length}</b> · elsőre jó: <b>${st.first}</b>`; };
+  const select = (i) => { sel = i; $$('.srt-chip', pool).forEach(c => c.classList.toggle('sel', +c.dataset.i === i)); [binS, binM].forEach(b => b.classList.toggle('armed', i !== null)); };
+  const binAt = (x, y) => [binS, binM].find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+  function place(i, k, quiet) {
+    const it = ITEMS[i], c = $(`.srt-chip[data-i="${i}"]`, host); if (!c || c.classList.contains('placed')) return;
+    if (it.k === k) {
+      if (!st.tried.has(i) && !quiet) st.first++;
+      st.done++; c.classList.remove('sel'); c.classList.add('placed');
+      $('.srt-bin-l', k === 's' ? binS : binM).appendChild(c);
+      if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+    } else {
+      st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+      fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Nem egészen – ${it.t}</b>${it.e}`;
+    }
+    select(null); upd();
+    if (st.done === ITEMS.length && !quiet) {
+      fb.dataset.s = 'done'; fb.innerHTML = `<b>Kész!</b>Mind a ${ITEMS.length} helyzetet besoroltad, ebből ${st.first} elsőre sikerült.`;
+      SCORE.set('s7', st.first, ITEMS.length);
+    }
   }
-  q.addEventListener('input', draw);
-  draw();
+  function chip(i) {
+    const c = H('button', { cls: 'srt-chip', type: 'button', text: ITEMS[i].t }); c.dataset.i = i;
+    let drag = null;
+    c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) {} });
+    c.addEventListener('pointermove', (e) => {
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+      if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); [binS, binM].forEach(x => x.classList.toggle('hover', x === b)); }
+    });
+    c.addEventListener('pointerup', (e) => {
+      if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; [binS, binM].forEach(x => x.classList.remove('hover'));
+      if (c.classList.contains('placed')) return;
+      if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+    });
+    c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+    return c;
+  }
+  [binS, binM].forEach(b => {
+    const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+    b.addEventListener('click', go);
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  function reset() {
+    st = { first: 0, done: 0, tried: new Set() }; sel = null;
+    pool.innerHTML = ''; [binS, binM].forEach(b => { $('.srt-bin-l', b).innerHTML = ''; b.classList.remove('armed'); });
+    shuffleArr(ITEMS.map((x, i) => i)).forEach(i => pool.appendChild(chip(i)));
+    fb.dataset.s = ''; fb.innerHTML = '<b>Kezdd el!</b>Húzd a kártyákat a megfelelő dobozba – vagy koppints egy kártyára, majd a dobozra.';
+    upd();
+  }
+  bRe.addEventListener('click', reset);
+  bSol.addEventListener('click', () => {
+    ITEMS.forEach((it, i) => place(i, it.k, true));
+    fb.dataset.s = 'done'; fb.innerHTML = '<b>Megoldás</b>Minden helyzet a helyére került. Az Újrakezdés gombbal újra próbálhatod.';
+  });
+  reset();
+});
+
+/* ---------- 40 igaz/hamis állítás, egy listában, ragadós eredménysávval ---------- */
+onReady(function tfList() {
+  const host = $('#tf'); if (!host) return;
+  const list = H('div', { cls: 'tf2-list' }, host);
+  const score = H('div', { cls: 'tf2-score' }, host);
+  let ans;
+  const upd = () => {
+    const done = ans.filter(a => a !== null).length, ok = ans.filter(a => a === true).length;
+    const verdict = done < TF_ITEMS.length ? '' : ok >= TF_ITEMS.length * 0.9 ? 'Kiváló!' : ok >= TF_ITEMS.length * 0.7 ? 'Jó eredmény!' : 'Érdemes ismételni.';
+    score.innerHTML = `<span>Megválaszolva: <b>${done}/${TF_ITEMS.length}</b></span><span>Helyes: <b>${ok}</b></span>` + (verdict ? `<span>${verdict}</span>` : '');
+    H('button', { type: 'button', text: 'Újrakezdés', onclick: build }, score);
+    if (done === TF_ITEMS.length) SCORE.set('tf', ok, TF_ITEMS.length);
+  };
+  function build() {
+    ans = TF_ITEMS.map(() => null); list.innerHTML = '';
+    TF_ITEMS.forEach((it, k) => {
+      const row = H('div', { cls: 'tf2-item' }, list);
+      H('span', { cls: 'n', text: String(k + 1).padStart(2, '0') }, row);
+      H('p', { cls: 's', html: it.s }, row);
+      const btns = H('span', { cls: 'tf2-btns' }, row);
+      const e = H('p', { cls: 'e' }, row); e.hidden = true;
+      const pick = (val, b) => {
+        if (ans[k] !== null) return;
+        ans[k] = val === it.a; b.classList.add(ans[k] ? 'right' : 'wrong'); $$('button', btns).forEach(x => x.disabled = true);
+        row.classList.add(ans[k] ? 'ok' : 'bad');
+        e.innerHTML = `<b>${it.a ? 'Igaz.' : 'Hamis.'}</b> ${it.e}`; e.hidden = false; upd();
+      };
+      const bt = H('button', { type: 'button', text: 'Igaz' }, btns), bf = H('button', { type: 'button', text: 'Hamis' }, btns);
+      bt.addEventListener('click', () => pick(true, bt)); bf.addEventListener('click', () => pick(false, bf));
+    });
+    upd();
+  }
+  build();
+});
+
+/* ---------- fogalomtár: keresés, szűrés fejezetre, ugrás a fejezethez ---------- */
+onReady(function glossary() {
+  const host = $('#gloss'); if (!host) return;
+  const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const TN = Object.fromEntries(GL_TOPICS);
+  const barEl = H('div', { cls: 'gl-bar' }, host);
+  const inp = H('input', { type: 'search', cls: 'gl-in', placeholder: 'Keresés a fogalmak között… (pl. fagyhatár, lemez, GEO)', 'aria-label': 'Keresés a fogalomtárban' }, barEl);
+  const cnt = H('span', { cls: 'gl-cnt' }, barEl);
+  const chips = H('div', { cls: 'gl-chips', role: 'group', 'aria-label': 'Szűrés fejezetre' }, host);
+  const list = H('dl', { cls: 'gl-list' }, host);
+  let topic = 'all';
+  const chip = (k, t) => H('button', { type: 'button', cls: k === topic ? 'on' : '', text: t, onclick: (ev) => { topic = k; $$('button', chips).forEach(x => x.classList.toggle('on', x === ev.currentTarget)); render(); } }, chips);
+  chip('all', 'Mind'); GL_TOPICS.forEach(([k, t]) => chip(k, t));
+  function render() {
+    const q = norm(inp.value.trim()); list.innerHTML = ''; let n = 0;
+    for (const [term, def, go, tp] of GLOSSARY) {
+      if (topic !== 'all' && tp !== topic) continue;
+      if (q && !norm(term + ' ' + def).includes(q)) continue;
+      n++;
+      const it = H('div', { cls: 'gl-i' }, list); it.dataset.t = tp;
+      H('span', { cls: 'gl-tp', text: TN[tp] }, it);
+      H('dt', { html: term }, it);
+      const dd = H('dd', {}, it); H('p', { html: def }, dd); H('a', { href: '#' + go, text: 'Ugrás a fejezethez →' }, dd);
+    }
+    cnt.textContent = `${n} / ${GLOSSARY.length} fogalom`;
+    if (!n) H('p', { cls: 'gl-none', text: 'Nincs találat – próbálj rövidebb szórészletet.' }, list);
+  }
+  inp.addEventListener('input', render);
+  render();
 });
 
 </script>

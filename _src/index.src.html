@@ -22,7 +22,7 @@
       <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Az alapsík</span></a>
       <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Határállapotok</span></a>
       <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Talajtörés</span></a>
-      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Önellenőrzés</span></a>
+      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Teszt és fogalomtár</span></a>
       <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/" target="_blank" rel="noopener"><i></i><span>Teherbírás ↗</span></a>
     </div>
   </div>
@@ -614,14 +614,28 @@
 <!-- ================= 07 ================= -->
 <section class="chap k7" id="onell">
   <div class="wrap">
-    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · ellenőrizd magad</span><h2>Önellenőrzés</h2></div>
-    <div class="prose"><p class="lead">Negyven állítás a teljes anyagból, egyenként, azonnali magyarázattal. A végén kevert sorrendben újrakezdheted.</p></div>
-    <div id="tf"></div>
-    <h3>Eredményeid ezen az oldalon</h3>
+    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · rendező játék · 40 igaz/hamis · fogalomtár</span><h2>Teszt és fogalomtár</h2></div>
+    <div class="prose"><p class="lead">Végigértél a síkalapok tervezésén! Most ellenőrizd, mennyi maradt meg: előbb döntsd el tizenhárom helyzetről, hogy síkalap vagy mélyalap illik-e hozzá, aztán negyven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén egy kereshető fogalomtár segít az ismétlésben.</p></div>
+
+    <h3 id="rendezo">Síkalap vagy mélyalap?</h3>
+    <div class="prose"><p>Az első állomás döntésével zárjuk a kört. Sorold be a helyzeteket aszerint, hogy síkalappal megoldhatók-e, vagy a terhet teherközvetítő elemmel mélyebbre kell vinni. Húzd a kártyát a megfelelő dobozba – vagy koppints rá, majd a dobozra.</p></div>
+    <div class="lab" id="lab-rendezo">
+      <header><h4>Rendezd a helyzeteket!</h4></header>
+      <div class="srt" id="srtGame"></div>
+    </div>
+
+    <h3 id="igazhamis">Igaz vagy hamis?</h3>
+    <div class="prose"><p>Döntsd el mind a negyven állításról, hogy igaz-e. Az állítások a fejezetek sorrendjét követik; az eredményt az alsó sáv folyamatosan mutatja, az <b>Újrakezdés</b> gombbal bármikor elölről indulhatsz.</p></div>
+    <div class="tf2" id="tf"></div>
+
+    <h3 id="eredmenyek">Eredményeid ezen az oldalon</h3>
     <div class="grid g4" id="scoreBoard"></div>
-    <p class="small muted" style="margin-top:8px">Összesen: <b id="scoreTotal">–</b> · Az eredmények csak ebben a böngészőben tárolódnak.</p>
-    <h3>Fogalomtár</h3>
-    <div class="gloss"><input type="search" id="glossQ" placeholder="Keresés a fogalmak között…" aria-label="Keresés a fogalomtárban"><dl id="glossDl"></dl></div>
+    <p class="small muted" style="margin-top:8px">Az eredmények csak ebben a böngészőben tárolódnak.</p>
+
+    <h3 id="fogalomtar">Fogalomtár</h3>
+    <div class="prose"><p>A síkalapok tervezésének fogalmai röviden. Keress rá egy szóra, vagy szűrj fejezetre – minden fogalomból egy kattintással a megfelelő részhez juthatsz.</p></div>
+    <div class="gl" id="gloss"></div>
+    <p class="gl-back"><a class="btn" href="#top">↑ Vissza az elejére</a></p>
   </div>
 </section>
 

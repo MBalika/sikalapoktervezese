@@ -354,7 +354,7 @@ const SCORE = {
   load() { try { this.data = JSON.parse(localStorage.getItem('sikt-score') || '{}') || {}; } catch (e) { this.data = {}; } },
   render() {
     const el = $('#scoreBoard'); if (!el) return;
-    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', tf: '07 Igaz vagy hamis?' };
+    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', s7: '07 Síkalap vagy mélyalap? (rendező)', tf: '07 Igaz vagy hamis?' };
     el.innerHTML = '';
     let so = 0, sn = 0;
     for (const k in names) {
@@ -365,7 +365,9 @@ const SCORE = {
       H('b', { text: d ? `${d.ok} / ${d.n}` : 'még nincs' }, c);
       if (d) { so += d.ok; sn += d.n; }
     }
-    const t = $('#scoreTotal'); if (t) t.textContent = sn ? `${so} / ${sn} (${Math.round(so / sn * 100)} %)` : '–';
+    const tot = H('div', { cls: 'kpi total' }, el), tc = H('div', {}, tot);   // 12. csempe: az összesítés (teli sorok)
+    H('small', { text: 'Összesen' }, tc);
+    H('b', { text: sn ? `${so} / ${sn} (${Math.round(so / sn * 100)} %)` : '–' }, tc);
   }
 };
 SCORE.load();
@@ -469,44 +471,6 @@ function renderGame(el, cfg) {
 }
 
 /* ---------- Igaz / hamis ---------- */
-function renderTF(el, items) {
-  if (!el) return;
-  el.classList.add('tf');
-  el.innerHTML = '';
-  const bar = H('div', { cls: 'bar' }, el); const bi = H('i', {}, bar);
-  const inn = H('div', { cls: 'in' }, el);
-  let order = items.map((x, k) => k), i = 0, ok = 0;
-  function shuffle() { for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; } }
-  function show() {
-    const it = items[order[i]];
-    bi.style.width = (i / items.length * 100) + '%';
-    inn.innerHTML = '';
-    H('div', { cls: 'cnt', text: `${i + 1}. állítás / ${items.length} · eddig ${ok} helyes` }, inn);
-    H('div', { cls: 'stmt', html: it.s }, inn);
-    const row = H('div', { cls: 'row' }, inn);
-    const fb = H('div', { cls: 'fb' }, inn);
-    const go = ans => {
-      $$('button', row).forEach(b => b.disabled = true);
-      const r = ans === it.a; if (r) ok++;
-      fb.className = 'fb show ' + (r ? 'ok' : 'no');
-      fb.innerHTML = `<b>${r ? 'Helyes' : 'Tévedés'} – az állítás ${it.a ? 'igaz' : 'hamis'}.</b> ${it.e}`;
-      const last = i === items.length - 1;
-      H('button', { cls: 'pbtn solid', type: 'button', text: last ? 'Eredmény' : 'Következő →', onclick: () => { if (last) end(); else { i++; show(); } } }, row);
-    };
-    H('button', { cls: 'pbtn yes', type: 'button', text: 'Igaz', onclick: () => go(true) }, row);
-    H('button', { cls: 'pbtn no', type: 'button', text: 'Hamis', onclick: () => go(false) }, row);
-  }
-  function end() {
-    bi.style.width = '100%';
-    inn.innerHTML = '';
-    H('div', { cls: 'stmt', text: `${ok} / ${items.length} helyes válasz (${Math.round(ok / items.length * 100)} %)` }, inn);
-    H('p', { text: ok >= 36 ? 'Kiváló – a síkalapok tervezésének alapjai a kisujjadban vannak.' : ok >= 28 ? 'Jó eredmény; a hibás állítások magyarázatát érdemes újraolvasni.' : 'Nézd át újra a fejezeteket, utána próbáld meg még egyszer!' }, inn);
-    H('button', { cls: 'pbtn solid', type: 'button', text: 'Újrakezdés kevert sorrendben', onclick: () => { shuffle(); i = 0; ok = 0; show(); } }, inn);
-    SCORE.set('tf', ok, items.length);
-  }
-  show();
-}
-
 /* ---------- Szegmentált gombsor ---------- */
 function bindSeg(el, cb) {
   if (!el) return;
@@ -618,6 +582,29 @@ onReady(function galRows() {
   const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
   all.forEach(el => { fit(el); ro.observe(el); });
 });
+/* ---------- oldalon belüli ugrás (#horgony): a később felépülő tartalom (3D, laborok, képek) elmozdíthatja a célt,
+   ezért messzi célra azonnal ugrunk, és néhány másodpercig utánaigazítunk – amíg az olvasó maga nem görget ---------- */
+function jumpTo(t) {
+  if (t.id === 'top') { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const far = Math.abs(t.getBoundingClientRect().top) > innerHeight * 1.5;
+  t.scrollIntoView({ block: 'start', behavior: far ? 'instant' : 'smooth' });
+  let user = false; const stop = () => { user = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true, capture: true }));
+  const want = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  [300, 800, 1500, 2300, 3300].forEach(ms => setTimeout(() => {
+    if (user) return;
+    if (Math.abs(t.getBoundingClientRect().top - want()) > 24) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, ms));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1)); const t = id && document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  jumpTo(t);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   initRanges();
   for (const f of INIT) { try { f(); } catch (e) { console.error(e); } }
@@ -631,7 +618,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // horgonyra érkezéskor a késleltetett tartalmak után még egyszer odaugrunk
   if (location.hash && location.hash.length > 1 && !(window.__keepPos && window.__keepPos.restoring)) {   // frissítéskor a keep-pos áll vissza
     const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (t) [400, 1200].forEach(ms => setTimeout(() => t.scrollIntoView({ block: 'start' }), ms));
+    if (t) setTimeout(() => jumpTo(t), 400);   // utánaigazít, amíg a lusta tartalom (3D, laborok) felépül
   }
 });
 
