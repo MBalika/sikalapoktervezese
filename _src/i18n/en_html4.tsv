@@ -105,3 +105,4 @@ d1f50c5	The Foundation Engineering modules
 0ba1846	The failure mechanism under a rigid, rough footing was first described by Prandtl (1920) for the plastic indentation of metals; Terzaghi applied it to strip foundations in 1943 – this became the bearing resistance formula. Vesić distinguished the three failure modes from model tests in the 1960s, and in 1973 he showed in a chart which one to expect depending on the density index and the relative depth (D/B*, where B* = 2BL/(B + L)).
 bc0bcb2	Settlement over time at the three load levels
 76835c2	Consequence class: CC0–CC4, according to the consequences of failure; the classification table uses CC1–CC3
+64ed682	Slope and overall stability (DA3, M2): γ<sub>φ</sub> = γ<sub>c</sub> = 1.35, γ<sub>cu</sub> = 1.5
