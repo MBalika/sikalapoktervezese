@@ -25,3 +25,7 @@ Interaktív tananyag a BME Építőmérnöki Kar *Alapozás* tárgyához – a �
 - Betűk (Bricolage Grotesque, IBM Plex Sans/Mono) a `fonts/`, a three.js és a Hyphenopoly (magyar elválasztás) a `vendor/` mappában – nincs külső CDN-hívás.
 
 A `main` ágra történő push után a Vercel automatikusan frissíti az oldalt.
+
+## Net nélküli használat (2026-12-26)
+
+A gyökérben lévő `sw.js` (az Alapozás-sorozat közös service workere: hálózat az első, a tároló csak net nélkül szolgál ki) és az `offline.json` (az előre elmenthető fájlok listája: tananyag, magyar / angol videók) a `MBalika/BME-Alapozas` repó `_src/pwa/` mappájából való. A service workert és a láblécben látható „Net nélkül is” sávot a közös lábléc (`alapozas-lablec.js`) kezeli – ebben a repóban ehhez más nem kell. Ha új fájl készül vagy fájl szűnik meg (kép, videó, aloldal), a lista frissítése: `python3 <BME-Alapozas>/_src/pwa/offline.py <ennek a repónak a mappája>`. A közös kereső és fogalomtár (bme-alapozas.vercel.app/kereso) adatai ennek az appnak a kész oldalából készülnek: ha a fogalomtár, egy fejezetcím vagy egy horgony változik, ott kell újrafuttatni a `_src/kereso/scrape.mjs`-t és a `build.py`-t.
