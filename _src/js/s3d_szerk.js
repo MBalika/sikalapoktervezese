@@ -106,6 +106,54 @@
     },
     S => 'pl');
 
+  /* ---- a k : h arány öt esete egymás mellett (magyarázó ábra a táblázathoz) ---- */
+  (function khFigure() {
+    const el = document.getElementById('kh3d'), host = document.getElementById('lab-khfig'); if (!el || !host) return;
+    let st = null, grp = null, dead = false, key = '';
+    const CASES = [
+      { r: 2, soil: 'kavics', p: 0.78, rc: 0, kh: '1 : 2', hl: 'h ≥ 2 · k', cap: 'tömör vagy kemény talaj' },
+      { r: 1.5, soil: 'homok', p: 0.58, rc: 0, kh: '1 : 1,5', hl: 'h ≥ 1,5 · k', cap: 'közepes talaj' },
+      { r: 1, soil: 'iszap', p: 0.38, rc: 0, kh: '1 : 1', hl: 'h ≥ k', cap: 'kis teherbírású talaj' },
+      { r: 0.75, soil: 'homok', p: 0.58, rc: 1, kh: 'közbenső', hl: '', cap: 'pecsétnyomásra vasalva' },
+      { r: 0.5, soil: 'homok', p: 0.58, rc: 2, kh: '2 : 1', hl: 'h ≈ k / 2', cap: 'hajlított vasbeton' }
+    ];
+    const dcx = t => EN ? t.replace(/(\d),(\d)/g, '$1.$2') : t;
+    function build() {
+      const k2 = (isDark() ? 'd' : 'l') + (el.clientWidth < 620 ? 'n' : 'w'); if (k2 === key) return; key = k2;
+      disposeGroup(grp); Object.values(st.L).forEach(L => { L.show = false; });
+      const nar = el.clientWidth < 620, k = 0.66, b = 0.62, B = b + 2 * k, Lz = 1.7, step = nar ? 2.12 : 2.75, yT = -0.1, Hd = 2 * k + 1.25, wh = 1.15, kc = KCOL().getHex();
+      const steel = new THREE.MeshStandardMaterial({ color: 0x2a2f2c, metalness: 0.6, roughness: 0.4 }), red = new THREE.MeshBasicMaterial({ color: 0xd23f2a }), ink = new THREE.MeshBasicMaterial({ color: isDark() ? 0xe6ebe6 : 0x1b221e });
+      CASES.forEach((c, i) => {
+        const x0 = (i - 2) * step, h = c.r * k, yB = yT - h, W = step / 2 - 0.06, g = new THREE.Group(); g.position.x = x0; grp.add(g);
+        g.add(soilBlock([{ kind: c.soil, top: 0, bot: -Hd, topColor: 1 }], -W, -B / 2, -Lz, 0)); g.add(soilBlock([{ kind: c.soil, top: 0, bot: -Hd, topColor: 1 }], B / 2, W, -Lz, 0));
+        g.add(soilBlock([{ kind: c.soil, top: yB, bot: -Hd }], -B / 2, B / 2, -Lz, 0));
+        const fb = boxAt(B, h, Lz + 0.06, 0, yT - h / 2, -Lz / 2 + 0.03, concMat(2, 1)); edges(fb, 0x1b221e, 0.45); g.add(fb);
+        const wl = boxAt(b, wh, Lz + 0.06, 0, yT + wh / 2, -Lz / 2 + 0.03, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
+        if (c.rc) { const nb = c.rc === 2 ? 7 : 4; for (let j = 0; j < nb; j++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.03, 12), steel); r.rotation.x = Math.PI / 2; r.position.set(-B / 2 + 0.12 + (B - 0.24) * j / (nb - 1), yB + 0.09, 0.075); g.add(r); } g.add(boxAt(B - 0.16, 0.03, 0.03, 0, yB + 0.14, 0.075, steel)); }
+        // talpfeszültség alulról: a nyíl hossza a megengedett talpfeszültséggel arányos
+        const na = 5; for (let j = 0; j < na; j++) { const a = arrow3(c.p, kc, 0.035); a.rotation.z = Math.PI; a.position.set(-B / 2 + 0.1 + (B - 0.2) * j / (na - 1), yB - 0.02, 0.12); g.add(a); }
+        g.add(boxAt(B, 0.028, 0.028, 0, yB - c.p - 0.04, 0.12, new THREE.MeshBasicMaterial({ color: kc })));
+        // méretvonalak: k a kinyúlás fölött, h az alaptest jobb oldalán
+        g.add(boxAt(k, 0.03, 0.03, b / 2 + k / 2, yT + 0.16, 0.1, red)); [b / 2, B / 2].forEach(xx => g.add(boxAt(0.03, 0.16, 0.03, xx, yT + 0.16, 0.1, red)));
+        g.add(boxAt(0.03, h, 0.03, B / 2 + 0.16, yT - h / 2, 0.1, ink)); [yT, yB].forEach(yy => g.add(boxAt(0.16, 0.03, 0.03, B / 2 + 0.16, yy, 0.1, ink)));
+        lbl(st, 'r' + i, c.rc === 1 ? (nar ? 'köztes' : c.kh) : nar ? dcx(c.kh) : `k : h = ${dcx(c.kh)}`, 'k', x0, yT + wh + 0.34, -Lz / 2);
+        if (!nar || !i) lbl(st, 'k' + i, 'k', 'bad', x0 + b / 2 + k / 2, yT + 0.4, 0.12);
+        if (nar) lbl(st, 'h' + i, c.rc === 1 ? 'h' : dcx(c.hl).replace(/ /g, ''), '', x0, yB - c.p - 0.38, 0.14); else lbl(st, 'h' + i, c.rc === 1 ? 'h' : dcx(c.hl), '', x0 + B / 2 + 0.62, yT - h / 2, 0.12);
+        if (!nar) lbl(st, 'c' + i, c.cap, '', x0, -Hd - 0.3, 0.1);
+      });
+      st.kick(); st.renderer.render(st.scene, st.camera);
+    }
+    function ensure() {
+      if (st || dead) return !!st;
+      try { st = makeStage(el, Object.assign({ shadows: false, minDist: 3, maxDist: 60, maxPolar: Math.PI * 0.6 }, el.clientWidth < 620 ? { pos: [0.9, 2.2, 7.3], target: [0, -0.8, -0.6], fitAspect: 2.5, fitPow: 1 } : { pos: [1.5, 2.7, 9.4], target: [0, -0.7, -0.6], fitAspect: 2.5, fitPow: 1 })); }
+      catch (e) { dead = true; host.style.display = 'none'; return false; }
+      grp = new THREE.Group(); st.scene.add(grp); st.L = {}; return true;
+    }
+    onVisible(host, () => { if (ensure()) requestAnimationFrame(build); }, '500px');
+    window.addEventListener('themechange', () => { if (st) requestAnimationFrame(build); });
+    let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (st) build(); }, 200); });
+  })();
+
   /* ---- magassági méretezés ---- */
   mount('mg', { host: 'magassag', stage: { pos: [4.6, 2.5, 6.4], target: [0, -0.35, -1.2], fitAspect: 1.3 } },
     (S, g, st) => {

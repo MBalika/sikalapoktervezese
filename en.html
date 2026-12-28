@@ -691,6 +691,8 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
 .sztbl:not(.kh) td:first-child{white-space:nowrap}
 @media(min-width:700px){.sztbl th:first-child,.sztbl.kh th:nth-child(2),.sztbl.kh td:nth-child(2){white-space:nowrap}}
 @media(max-width:560px){.sztbl th,.sztbl td{padding:8px 8px;font-size:.86rem}}
+#lab-khfig .stage3d{height:clamp(240px,36vw,470px)}
+.szkhcap{margin:0;padding:12px 16px 14px}
 .chips.col{flex-direction:column;align-items:stretch}
 .chips.col button{white-space:normal;text-align:left;border-radius:10px;line-height:1.3;padding:7px 12px}
 .szks{margin-top:12px}
@@ -1618,6 +1620,11 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
     <div class="prose">
       <p>The standard does not deal in detail with the depth design of strip and pad footings, so practice uses a simplified rule. The footing projects beyond the face of the wall or column by a length k as a cantilever. The cantilever is loaded from below by the contact pressure, and the critical section – in shear and bending – is at the face of the wall. For a strip footing <span class="nw">k = (B − b) / 2,</span> where B is the foundation width and b the thickness of the wall.</p>
       <p>The depth h of the footing follows from the <b>k : h ratio</b>. The higher the contact pressure the ground allows, the larger the force bending the cantilever, so the same projection needs a deeper plain concrete footing. Reinforcement works the other way round: the tension is carried by the steel, so the footing can be flatter.</p>
+    </div>
+    <div class="lab" id="lab-khfig">
+      <header><h4>Same projection – five footing depths</h4></header>
+      <div class="stage3d" id="kh3d" role="img" aria-label="Rotatable 3D figure: five strip footings with the same projection, for the five cases of the k : h ratio"><span class="hint">drag: rotate · wheel: zoom</span></div>
+      <p class="small just szkhcap">All five strip footings project the same length k beyond the face of the wall; their depth varies according to the five rows of the table. The purple arrows show the contact pressure: the higher it is, the deeper the plain concrete footing has to be. In the two footings on the right the tension is carried by reinforcement, so they can be flatter.</p>
     </div>
     <div class="tblw"><table class="tbl sztbl kh">
       <thead><tr><th>Field of application</th><th>k : h</th><th>Footing depth</th></tr></thead>
@@ -6639,6 +6646,54 @@ function initToro3D(container) {
       lbl(st, 'p', `contact pressure: ${fmt(Math.min(...R.p), 0)}–${fmt(R.p[im], 0)} kPa`, 'k', xs[Math.round(n * 0.3)], bot[Math.round(n * 0.3)] - 0.3, 0.1);
     },
     S => 'pl');
+
+  /* ---- a k : h arány öt esete egymás mellett (magyarázó ábra a táblázathoz) ---- */
+  (function khFigure() {
+    const el = document.getElementById('kh3d'), host = document.getElementById('lab-khfig'); if (!el || !host) return;
+    let st = null, grp = null, dead = false, key = '';
+    const CASES = [
+      { r: 2, soil: 'kavics', p: 0.78, rc: 0, kh: '1 : 2', hl: 'h ≥ 2 · k', cap: 'dense or stiff ground' },
+      { r: 1.5, soil: 'homok', p: 0.58, rc: 0, kh: '1 : 1.5', hl: 'h ≥ 1.5 · k', cap: 'medium ground' },
+      { r: 1, soil: 'iszap', p: 0.38, rc: 0, kh: '1 : 1', hl: 'h ≥ k', cap: 'ground of low bearing resistance' },
+      { r: 0.75, soil: 'homok', p: 0.58, rc: 1, kh: 'intermediate', hl: '', cap: 'reinforced for local bearing' },
+      { r: 0.5, soil: 'homok', p: 0.58, rc: 2, kh: '2 : 1', hl: 'h ≈ k / 2', cap: 'reinforced concrete in bending' }
+    ];
+    const dcx = t => EN ? t.replace(/(\d),(\d)/g, '$1.$2') : t;
+    function build() {
+      const k2 = (isDark() ? 'd' : 'l') + (el.clientWidth < 620 ? 'n' : 'w'); if (k2 === key) return; key = k2;
+      disposeGroup(grp); Object.values(st.L).forEach(L => { L.show = false; });
+      const nar = el.clientWidth < 620, k = 0.66, b = 0.62, B = b + 2 * k, Lz = 1.7, step = nar ? 2.12 : 2.75, yT = -0.1, Hd = 2 * k + 1.25, wh = 1.15, kc = KCOL().getHex();
+      const steel = new THREE.MeshStandardMaterial({ color: 0x2a2f2c, metalness: 0.6, roughness: 0.4 }), red = new THREE.MeshBasicMaterial({ color: 0xd23f2a }), ink = new THREE.MeshBasicMaterial({ color: isDark() ? 0xe6ebe6 : 0x1b221e });
+      CASES.forEach((c, i) => {
+        const x0 = (i - 2) * step, h = c.r * k, yB = yT - h, W = step / 2 - 0.06, g = new THREE.Group(); g.position.x = x0; grp.add(g);
+        g.add(soilBlock([{ kind: c.soil, top: 0, bot: -Hd, topColor: 1 }], -W, -B / 2, -Lz, 0)); g.add(soilBlock([{ kind: c.soil, top: 0, bot: -Hd, topColor: 1 }], B / 2, W, -Lz, 0));
+        g.add(soilBlock([{ kind: c.soil, top: yB, bot: -Hd }], -B / 2, B / 2, -Lz, 0));
+        const fb = boxAt(B, h, Lz + 0.06, 0, yT - h / 2, -Lz / 2 + 0.03, concMat(2, 1)); edges(fb, 0x1b221e, 0.45); g.add(fb);
+        const wl = boxAt(b, wh, Lz + 0.06, 0, yT + wh / 2, -Lz / 2 + 0.03, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
+        if (c.rc) { const nb = c.rc === 2 ? 7 : 4; for (let j = 0; j < nb; j++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.03, 12), steel); r.rotation.x = Math.PI / 2; r.position.set(-B / 2 + 0.12 + (B - 0.24) * j / (nb - 1), yB + 0.09, 0.075); g.add(r); } g.add(boxAt(B - 0.16, 0.03, 0.03, 0, yB + 0.14, 0.075, steel)); }
+        // talpfeszültség alulról: a nyíl hossza a megengedett talpfeszültséggel arányos
+        const na = 5; for (let j = 0; j < na; j++) { const a = arrow3(c.p, kc, 0.035); a.rotation.z = Math.PI; a.position.set(-B / 2 + 0.1 + (B - 0.2) * j / (na - 1), yB - 0.02, 0.12); g.add(a); }
+        g.add(boxAt(B, 0.028, 0.028, 0, yB - c.p - 0.04, 0.12, new THREE.MeshBasicMaterial({ color: kc })));
+        // méretvonalak: k a kinyúlás fölött, h az alaptest jobb oldalán
+        g.add(boxAt(k, 0.03, 0.03, b / 2 + k / 2, yT + 0.16, 0.1, red)); [b / 2, B / 2].forEach(xx => g.add(boxAt(0.03, 0.16, 0.03, xx, yT + 0.16, 0.1, red)));
+        g.add(boxAt(0.03, h, 0.03, B / 2 + 0.16, yT - h / 2, 0.1, ink)); [yT, yB].forEach(yy => g.add(boxAt(0.16, 0.03, 0.03, B / 2 + 0.16, yy, 0.1, ink)));
+        lbl(st, 'r' + i, c.rc === 1 ? (nar ? 'between' : c.kh) : nar ? dcx(c.kh) : `k : h = ${dcx(c.kh)}`, 'k', x0, yT + wh + 0.34, -Lz / 2);
+        if (!nar || !i) lbl(st, 'k' + i, 'k', 'bad', x0 + b / 2 + k / 2, yT + 0.4, 0.12);
+        if (nar) lbl(st, 'h' + i, c.rc === 1 ? 'h' : dcx(c.hl).replace(/ /g, ''), '', x0, yB - c.p - 0.38, 0.14); else lbl(st, 'h' + i, c.rc === 1 ? 'h' : dcx(c.hl), '', x0 + B / 2 + 0.62, yT - h / 2, 0.12);
+        if (!nar) lbl(st, 'c' + i, c.cap, '', x0, -Hd - 0.3, 0.1);
+      });
+      st.kick(); st.renderer.render(st.scene, st.camera);
+    }
+    function ensure() {
+      if (st || dead) return !!st;
+      try { st = makeStage(el, Object.assign({ shadows: false, minDist: 3, maxDist: 60, maxPolar: Math.PI * 0.6 }, el.clientWidth < 620 ? { pos: [0.9, 2.2, 7.3], target: [0, -0.8, -0.6], fitAspect: 2.5, fitPow: 1 } : { pos: [1.5, 2.7, 9.4], target: [0, -0.7, -0.6], fitAspect: 2.5, fitPow: 1 })); }
+      catch (e) { dead = true; host.style.display = 'none'; return false; }
+      grp = new THREE.Group(); st.scene.add(grp); st.L = {}; return true;
+    }
+    onVisible(host, () => { if (ensure()) requestAnimationFrame(build); }, '500px');
+    window.addEventListener('themechange', () => { if (st) requestAnimationFrame(build); });
+    let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (st) build(); }, 200); });
+  })();
 
   /* ---- magassági méretezés ---- */
   mount('mg', { host: 'magassag', stage: { pos: [4.6, 2.5, 6.4], target: [0, -0.35, -1.2], fitAspect: 1.3 } },

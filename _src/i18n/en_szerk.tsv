@@ -273,3 +273,12 @@ aa94708	In the middle the pressure is ${fmt(mid, 2)} times the average and it in
 1149f78	coarse soil
 6df31ee	contact pressure: ${fmt(Math.min(...R.p), 0)}–${fmt(R.p[im], 0)} kPa
 da34c59	contact pressure: at most ${fmt(S.res.p[im], 0)} kPa
+2246b87	All five strip footings project the same length k beyond the face of the wall; their depth varies according to the five rows of the table. The purple arrows show the contact pressure: the higher it is, the deeper the plain concrete footing has to be. In the two footings on the right the tension is carried by reinforcement, so they can be flatter.
+a61208d	Rotatable 3D figure: five strip footings with the same projection, for the five cases of the k : h ratio
+1bfc798	Same projection – five footing depths
+b76ac15	reinforced concrete in bending
+e53b36e	reinforced for local bearing
+6d32973	ground of low bearing resistance
+eace9df	medium ground
+75cf393	dense or stiff ground
+472d430	between

@@ -665,6 +665,8 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
 .sztbl:not(.kh) td:first-child{white-space:nowrap}
 @media(min-width:700px){.sztbl th:first-child,.sztbl.kh th:nth-child(2),.sztbl.kh td:nth-child(2){white-space:nowrap}}
 @media(max-width:560px){.sztbl th,.sztbl td{padding:8px 8px;font-size:.86rem}}
+#lab-khfig .stage3d{height:clamp(240px,36vw,470px)}
+.szkhcap{margin:0;padding:12px 16px 14px}
 .chips.col{flex-direction:column;align-items:stretch}
 .chips.col button{white-space:normal;text-align:left;border-radius:10px;line-height:1.3;padding:7px 12px}
 .szks{margin-top:12px}
