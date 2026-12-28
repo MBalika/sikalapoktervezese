@@ -142,12 +142,6 @@ a6bce85	Rigid footing
 663aa17	rigid
 4588fcc	The first question is always whether the foundation is rigid compared with the ground. This decides whether the contact pressure is governed by the position of the resultant alone, or whether the arrangement of the loads also plays a part.
 61de9fe	Rigid or flexible foundation?
-f2b18bd	The magnitude of the loading, the way it is distributed and its point of application, i.e. the eccentricity.
-a80afa1	The loading
-d726a58	The type of ground – coarse or fine – and how much pressure it can sustain under the edges without yielding.
-bcfb4e2	The ground
-aa3249f	The stiffness, shape and width of the foundation, the stiffness of the structure built on it and the depth of the foundation level.
-e490a71	The foundation
 03f65b9	The contact pressure is the stress acting on the foundation base: the pressure with which the footing acts on the ground and the ground on the footing. Its resultant has to be in equilibrium with the loads: it is equal in magnitude to the resultant of the external loads and acts at the same place. The magnitude and position of the resultant are therefore given; the shape of the distribution, however, also depends on the stiffness of the foundation and of the building, on the foundation depth, on the type of ground (coarse or fine) and on the magnitude of the loading and the way it is distributed.
 7a4cfcf	Contact pressure
 6a26b73	This is no longer a check of the failure of the ground but of the footing itself: the <b>STR limit state</b>. The footing is loaded from above by the wall or column and from below by the contact pressure; between the two it bends and shears. The design therefore starts with determining the distribution of the contact pressure.
