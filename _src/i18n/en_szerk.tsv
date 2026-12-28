@@ -117,7 +117,7 @@ e79c738	<b>Coarse soil, t = 0</b>Zero at the edges, nearly twice the average in 
 3bebd60	<b>as the load increases</b> the peaks flatten and the distribution evens out;
 64903f2	<b>at small loads</b> – when the foundation has a large margin of safety against bearing failure – it is saddle-shaped, with peaks under the edges;
 85de5f6	The larger the load, the wider the zone in which the ground yields, so the shape of the distribution <b>changes with the load:</b>
-8737478	According to the theory of elasticity, the contact pressure under a rigid footing is <b>saddle-shaped:</b> only about two thirds of the average in the middle, increasing towards the edges, and theoretically infinite at the edges themselves. The ground cannot sustain an infinite pressure: it yields under the edges, the peaks are cut off, and part of the load is redistributed inwards. This is the distribution found in practice.
+7e66344	According to the theory of elasticity, the contact pressure under a rigid footing is <b>saddle-shaped:</b> only about two thirds of the average in the middle, increasing towards the edges, and theoretically infinite at the edges themselves. The ground cannot sustain an infinite pressure: under the edges it “yields” (becomes plastic), the peaks are cut off, and part of the load is redistributed inwards. This is the distribution found in practice.
 2866a63	Rigid footings: contact pressure and load
 ac60c9a	<b>Certainly behaves as flexible,</b> and must be designed accordingly.
 9332147	<b>To be treated as flexible,</b> because a design based on this assumption can be more economical.
