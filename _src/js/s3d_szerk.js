@@ -54,18 +54,18 @@
   /* ---- merev sávalap ---- */
   mount('rg', { host: 'talp', stage: { pos: [5.6, 2.3, 8.2], target: [0, -1.1, -1.6] } },
     (S, g) => {
-      const P = S.P, W = 3.4, Hd = 3.3, Lz = 3.6, kind = P.soil === 'k' ? 'agyag' : 'homok';
+      const P = S.P, W = 3.4, Hd = Math.max(3.3, P.t + 2.3), Lz = 3.6, kind = P.soil === 'k' ? 'agyag' : 'homok';
       g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], -W, W, -Lz, 0, { opacity: 0.5 }));
       const hf = 0.5, yB = -P.t, fb = boxAt(P.B, hf, Lz + 0.04, 0, yB + hf / 2, -Lz / 2, concMat(2, 1)); edges(fb, 0x1b221e, 0.4); g.add(fb);
       const wh = 1.25 - (yB + hf), wl = boxAt(0.38, wh, Lz + 0.04, 0, yB + hf + wh / 2, -Lz / 2, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
     },
     (S, g, st) => {
-      const P = S.P, Lz = 3.6, yB = -P.t, ks = 1.9 / Math.max(...S.lim), n = S.x.length, hw = S.dx / 2;
+      const P = S.P, Lz = 3.6, yB = -P.t, hmax = 1.9 - 0.3 * Math.max(0, P.t - 1), ks = hmax / Math.max(...S.lim, ...S.res.p), n = S.x.length, hw = S.dx / 2;
       const xs = [-P.B / 2], pp = [S.res.p[0]]; for (let i = 0; i < n; i++) { xs.push(S.x[i]); pp.push(S.res.p[i]); } xs.push(P.B / 2); pp.push(S.res.p[n - 1]);
       const top = xs.map(() => yB - 0.004), bot = pp.map(v => yB - 0.004 - v * ks);
-      g.add(prism(xs, top, bot, 0.02, -Lz, pressMat(), shadeOf(1.9)));
+      g.add(prism(xs, top, bot, 0.02, -Lz, pressMat(), shadeOf(hmax)));
       g.add(outline(xs, bot, 0.03, 0x1b221e));
-      g.add(outline(S.x, S.lim.map(v => yB - Math.min(v * ks, 2.3)), 0.035, isDark() ? 0xd0d6d0 : 0x47524b, true));
+      g.add(outline(S.x, S.lim.map(v => yB - Math.min(v * ks, hmax + 0.05)), 0.035, isDark() ? 0xd0d6d0 : 0x47524b, true));
       // megfolyt szakaszok a talp élén
       const red = new THREE.MeshBasicMaterial({ color: 0xd23f2a });
       for (let i = 0; i < n; i++) if (S.res.st[i] === 1) { const m = new THREE.Mesh(new THREE.BoxGeometry(S.dx, 0.05, 0.08), red); m.position.set(S.x[i], yB - 0.02, 0.06); g.add(m); }
@@ -86,7 +86,7 @@
       for (let i = 0; i < n; i++) { const x = (R.x[i] + (i === 0 ? -R.dx / 2 : i === n - 1 ? R.dx / 2 : 0)) * sc; xs.push(x); yb.push(-0.02 - (R.w[i] - wmin) * kk); }
       const slab = prism(xs, yb.map(v => v + th), yb, 0.03, -Lz - 0.03, concMat(6, 2)); g.add(slab);
       g.add(outline(xs, yb.map(v => v + th), 0.04, 0x1b221e)); g.add(outline(xs, yb, 0.04, 0x1b221e));
-      const kp = 1.7 / 260, bot = yb.map((v, i) => v - 0.006 - R.p[i] * kp);
+      const kp = Math.min(1.7 / 260, 3.2 / Math.max(...R.p)), bot = yb.map((v, i) => v - 0.006 - R.p[i] * kp);
       g.add(prism(xs, yb.map(v => v - 0.006), bot, 0.02, -Lz, pressMat(), shadeOf(1.7)));
       g.add(outline(xs, bot, 0.03, 0x1b221e));
       g.add(outline([xs[0], xs[n - 1]], [yb[0] - 0.006 - 100 * kp, yb[n - 1] - 0.006 - 100 * kp], 0.05, isDark() ? 0xd0d6d0 : 0x47524b, true));
