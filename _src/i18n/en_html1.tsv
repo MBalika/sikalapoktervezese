@@ -8,8 +8,6 @@ b2e0db5	Dark theme
 0dadecb	Design route – chapters
 4f21d18	Foundation Engineering · shallow foundations, part 1
 b570432	Design of <em>shallow foundations</em>
-428dc40	Before we calculate anything, we have to decide what kind of foundation is needed, how deep it should go and which limit states it has to be verified for. This module walks that route: from the boundary between shallow and deep foundations, through the seven foundation types and choosing the foundation level, to the three mechanisms of bearing failure. The bearing resistance calculation starts from here.
-ef93a4d	<span><b>7</b> foundation types in 3D</span><span><b>6</b> aspects of the foundation level</span><span><b>3</b> failure mechanisms</span><span><b>40</b> true/false statements</span>
 9fb0771	<a class="btn" href="#mikor">Start at the first station</a><a class="btn ghost" href="#toro">Jump to the failure mechanisms</a>
 fb1036f	Rotatable 3D model: a building on one of the seven types of shallow foundation
 2251255	Choose a foundation type
@@ -99,7 +97,6 @@ b10d2b2	Partition walls also need foundations, even though they carry only thems
 b72f695	Footing width B
 e6a8b40	Footing depth m
 fb1ec62	Ground
-a56b3ae	Simplified rule: k is the projection (c in the drawing), h the footing depth (m). The details come later, in the depth design of shallow foundations.
 eb4b6f3	Resize it to meet the rules
 5285004	Footing for a partition wall – three solutions
 87cf3ad	a) separate strip footing

@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design of shallow foundations</title>
-<meta name="description" content="Interactive learning module: shallow or deep foundation, the seven types of shallow foundation in 3D, setting the foundation level (frost depth, groundwater, neighbours), limit states and the three mechanisms of bearing failure – BME Foundation Engineering.">
+<meta name="description" content="Interactive learning module: shallow or deep foundation, the seven types of shallow foundation in 3D, setting the foundation level (frost depth, groundwater, neighbours), limit states, the three mechanisms of bearing failure and the structural design of the footing – BME Foundation Engineering.">
 <meta name="theme-color" content="#18201c">
 <meta property="og:title" content="Design of shallow foundations">
-<meta property="og:description" content="BME Foundation Engineering – interactive module with 3D models, slider labs, quizzes and 40 true/false statements.">
+<meta property="og:description" content="BME Foundation Engineering – interactive module with 3D models, slider labs, quizzes and 50 true/false statements.">
 <link rel="alternate" hreflang="hu" href="https://sikalapoktervezese.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://sikalapoktervezese.vercel.app/en">
 <link rel="alternate" hreflang="x-default" href="https://sikalapoktervezese.vercel.app/">
@@ -62,8 +62,8 @@ Hyphenopoly.config({
   --lime:#86b51c; --lime-ink:#4a6c05; --lime-soft:#e7f1cf;
   --ok:#2f8f4e; --ok-soft:#dcefdf; --bad:#d23f2a; --bad-soft:#f9dfd9; --warn:#c98a06; --warn-soft:#f8ecd0;
   --frost:#1595b5; --water:#2f6fd0; --water-soft:#d7e5fa;
-  --c1:#2b8a5c; --c2:#d0602a; --c3:#5555d0; --c4:#1590b0; --c5:#c13a6a; --c6:#a87604; --c7:#55626c;
-  --c1s:#dbefe4; --c2s:#f8e2d6; --c3s:#e2e2f8; --c4s:#d6eef5; --c5s:#f6dce6; --c6s:#f3e8cc; --c7s:#e3e7ea;
+  --c1:#2b8a5c; --c2:#d0602a; --c3:#5555d0; --c4:#1590b0; --c5:#c13a6a; --c6:#a87604; --c7:#55626c; --c8:#8b46b3;
+  --c1s:#dbefe4; --c2s:#f8e2d6; --c3s:#e2e2f8; --c4s:#d6eef5; --c5s:#f6dce6; --c6s:#f3e8cc; --c7s:#e3e7ea; --c8s:#efe1f7;
   --shadow:0 1px 2px rgba(20,30,24,.06),0 6px 22px rgba(20,30,24,.07);
   --r:14px; --r-s:9px;
   --wrap:1180px;
@@ -76,8 +76,8 @@ Hyphenopoly.config({
   --lime:#b4e24c; --lime-ink:#c5ec6b; --lime-soft:#2a3517;
   --ok:#58c97a; --ok-soft:#173222; --bad:#ff6b55; --bad-soft:#3b1a15; --warn:#f0b43a; --warn-soft:#3a2c0f;
   --frost:#4cc9ea; --water:#6aa2ff; --water-soft:#18263d;
-  --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8;
-  --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30;
+  --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8; --c8:#c992ee;
+  --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30; --c8s:#2c1a3a;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme:dark){
@@ -89,8 +89,8 @@ Hyphenopoly.config({
     --lime:#b4e24c; --lime-ink:#c5ec6b; --lime-soft:#2a3517;
     --ok:#58c97a; --ok-soft:#173222; --bad:#ff6b55; --bad-soft:#3b1a15; --warn:#f0b43a; --warn-soft:#3a2c0f;
     --frost:#4cc9ea; --water:#6aa2ff; --water-soft:#18263d;
-    --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8;
-    --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30;
+    --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8; --c8:#c992ee;
+    --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30; --c8s:#2c1a3a;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
   }
 }
@@ -156,7 +156,7 @@ main p, main li, main dd, main figcaption, main .note, .eq .w > div, .fb, footer
 .metro{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .metro .wrap{position:relative;overflow-x:auto;scrollbar-width:none}
 .metro .wrap::-webkit-scrollbar{display:none}
-.mline{position:relative;display:flex;justify-content:space-between;min-width:820px;padding:10px 4px 8px}
+.mline{position:relative;display:flex;justify-content:space-between;min-width:930px;padding:10px 4px 8px}
 .mline::before{content:"";position:absolute;left:18px;right:18px;top:21px;height:4px;border-radius:4px;background:var(--line)}
 .mline .fill{position:absolute;left:18px;top:21px;height:4px;border-radius:4px;background:var(--lime);width:0;transition:width .25s}
 .st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--ink-3);font-size:.74rem;font-weight:600;width:110px;text-align:center;line-height:1.2}
@@ -195,7 +195,7 @@ main p, main li, main dd, main figcaption, main .note, .eq .w > div, .fb, footer
 /* ============ Fejezetek ============ */
 .chap{padding:64px 0 30px;border-top:1px solid var(--line);--k:var(--c1);--ks:var(--c1s)}
 .chap.k1{--k:var(--c1);--ks:var(--c1s)} .chap.k2{--k:var(--c2);--ks:var(--c2s)} .chap.k3{--k:var(--c3);--ks:var(--c3s)}
-.chap.k4{--k:var(--c4);--ks:var(--c4s)} .chap.k5{--k:var(--c5);--ks:var(--c5s)} .chap.k6{--k:var(--c6);--ks:var(--c6s)} .chap.k7{--k:var(--c7);--ks:var(--c7s)}
+.chap.k4{--k:var(--c4);--ks:var(--c4s)} .chap.k5{--k:var(--c5);--ks:var(--c5s)} .chap.k6{--k:var(--c6);--ks:var(--c6s)} .chap.k7{--k:var(--c7);--ks:var(--c7s)} .chap.k8{--k:var(--c8);--ks:var(--c8s)}
 .chead{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:26px}
 .chead .num{grid-row:span 2;font:800 clamp(4rem,9vw,7rem)/.82 var(--f-head);color:transparent;-webkit-text-stroke:2px var(--k);letter-spacing:-.04em}
 .chead .kick{color:var(--k)}
@@ -678,6 +678,46 @@ dl > div{text-align:center}
 :root[data-theme="dark"] .tf2-score{border:1px solid var(--line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tf2-score{border:1px solid var(--line)}}
 
+/* ===== 07 – szerkezeti méretezés ===== */
+.szmini{display:block;width:100%;margin:8px 0 6px;border-radius:10px;background:var(--card)}
+.szstage{position:relative;background:var(--card)}
+.szstage canvas{display:block;width:100%}
+figure.szfig{margin:0;padding:12px 14px 14px;display:flex;flex-direction:column}
+figure.szfig figcaption{font-size:.86rem;color:var(--ink-2);text-align:center;margin-top:4px}
+figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-head);font-size:.96rem;margin-bottom:2px}
+.szcap{margin:10px 0 0;min-height:2.9em}
+.sztbl td:first-child{font-weight:500}
+.sztbl td{text-align:left}
+.sztbl:not(.kh) td:first-child{white-space:nowrap}
+@media(min-width:700px){.sztbl th:first-child,.sztbl.kh th:nth-child(2),.sztbl.kh td:nth-child(2){white-space:nowrap}}
+@media(max-width:560px){.sztbl th,.sztbl td{padding:8px 8px;font-size:.86rem}}
+.chips.col{flex-direction:column;align-items:stretch}
+.chips.col button{white-space:normal;text-align:left;border-radius:10px;line-height:1.3;padding:7px 12px}
+.szks{margin-top:12px}
+.szks .bar{position:relative;display:flex;gap:3px;padding-top:14px}
+.szks .z{min-width:0;border-radius:8px;padding:6px 4px;text-align:center;background:var(--card);border:1px solid var(--line);color:var(--ink-3);line-height:1.2;transition:background .2s,color .2s}
+.szks .z b{display:block;font:600 .74rem var(--f-mono);white-space:nowrap}
+.szks .z small{display:block;font-size:.68rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.szks .z.on{background:var(--k);border-color:var(--k);color:#fff}
+.szks .ptr{position:absolute;top:0;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:11px solid var(--ink);transition:left .15s}
+@media (max-width:560px){.szks .z small{display:none}.szks .z b{font-size:.66rem;white-space:normal}.szks .z b span{display:block}.szks .z{display:flex;align-items:center;justify-content:center}}
+.szqa{display:grid;gap:10px;margin:14px 0 6px}
+.szqa details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:var(--r-s);box-shadow:var(--shadow)}
+.szqa summary{cursor:pointer;padding:13px 18px;font-family:var(--f-head);font-weight:600;font-size:1.02rem;list-style:none;display:flex;gap:12px;align-items:center}
+.szqa summary::-webkit-details-marker{display:none}
+.szqa summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ks);color:var(--k);font:700 1.05rem/1 var(--f-mono)}
+.szqa details[open] summary::before{content:"–"}
+.szqa details p{margin:0;padding:0 18px 16px 56px}
+@media (max-width:560px){.szqa details p{padding-left:18px}}
+.gl-i[data-t=t7]{border-top-color:var(--c8)}.gl-i[data-t=t7] .gl-tp{color:var(--c8)}
+#scoreBoard .kpi.total{grid-column:1 / -1}
+#lab-magassag .stage{padding:8px}
+@media (min-width:980px){
+  #lab-talp .body.side > div:first-child, #lab-lemez2 .body.side > div:first-child, #lab-magassag .body.side > div:first-child, #lab-winkler .body.side > div:first-child, #lab-agyazas .body.side > div:first-child{display:flex;flex-direction:column;min-width:0}
+  #szerk .lab .body.side .stage3d{flex:1;height:auto;min-height:clamp(340px,40vw,540px)}
+  #szerk .lab .body.side .szstage, #szerk .lab .body.side .stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+}
+
 </style>
 <style id="bxt-css">
 /* Dobozcímek középre – formázás skill */
@@ -811,7 +851,8 @@ dl > div{text-align:center}
       <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Foundation level</span></a>
       <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Limit states</span></a>
       <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Bearing failure</span></a>
-      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Test and glossary</span></a>
+      <a class="st" data-sec="szerk" href="#szerk" style="--k:var(--c8)"><i></i><span>07 Structural design</span></a>
+      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>08 Test and glossary</span></a>
       <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/en" target="_blank" rel="noopener"><i></i><span>Bearing res. ↗</span></a>
     </div>
   </div>
@@ -823,8 +864,8 @@ dl > div{text-align:center}
     <div>
       <span class="kick">Foundation Engineering · shallow foundations, part 1</span>
       <h1>Design of <em>shallow foundations</em></h1>
-      <p class="lead">Before we calculate anything, we have to decide what kind of foundation is needed, how deep it should go and which limit states it has to be verified for. This module walks that route: from the boundary between shallow and deep foundations, through the seven foundation types and choosing the foundation level, to the three mechanisms of bearing failure. The bearing resistance calculation starts from here.</p>
-      <div class="stats"><span><b>7</b> foundation types in 3D</span><span><b>6</b> aspects of the foundation level</span><span><b>3</b> failure mechanisms</span><span><b>40</b> true/false statements</span></div>
+      <p class="lead">Before we calculate anything, we have to decide what kind of foundation is needed, how deep it should go and which limit states it has to be verified for. This module walks that route: from the boundary between shallow and deep foundations, through the seven foundation types, choosing the foundation level and the three mechanisms of bearing failure, to the structural design of the footing. The bearing resistance calculation starts from the bearing failure chapter.</p>
+      <div class="stats"><span><b>7</b> foundation types in 3D</span><span><b>6</b> aspects of the foundation level</span><span><b>3</b> failure mechanisms</span><span><b>50</b> true/false statements</span></div>
       <div class="ctas"><a class="btn" href="#mikor">Start at the first station</a><a class="btn ghost" href="#toro">Jump to the failure mechanisms</a></div>
     </div>
     <div>
@@ -960,7 +1001,7 @@ dl > div{text-align:center}
             <div class="grp">Ground</div>
             <div class="chips" id="sKh" style="margin-top:8px"><button type="button" data-v="2" class="on">1 : 2</button><button type="button" data-v="1.5">1 : 1.5</button><button type="button" data-v="1">1 : 1</button></div>
             <div class="small" id="sKhD" style="margin-top:8px;text-align:left;line-height:1.45"></div>
-            <p class="small" style="color:var(--ink-3);margin:8px 0 0">Simplified rule: k is the projection (c in the drawing), h the footing depth (m). The details come later, in the depth design of shallow foundations.</p>
+            <p class="small" style="color:var(--ink-3);margin:8px 0 0">Simplified rule: k is the projection (c in the drawing), h the footing depth (m). The details are in the <a href="#magassag">structural design</a> chapter.</p>
           </div>
           <ul class="checks" id="savChecks"></ul>
           <button class="pbtn solid" type="button" id="sFix">Resize it to meet the rules</button>
@@ -1093,7 +1134,7 @@ dl > div{text-align:center}
           <li><b>Choosing the foundation type</b> – based on the layout, loads and sensitivity of the superstructure and the expected settlements, taking the neighbouring structures into account.</li>
           <li><b>Setting the foundation level</b> – taking into account the bearing stratum, the groundwater level, the frost and volume-change limits, the expected footing depth, the neighbouring foundation levels, and undermining, internal erosion and excavation.</li>
           <li><b>Determining the footing width</b> – with verification calculations for safety against bearing failure and for the settlement criteria.</li>
-          <li><b>Designing the foundation structure</b> – determining the material, the depth and the reinforcement from the contact pressure, by structural design.</li>
+          <li><b>Designing the foundation structure</b> – determining the material, the depth and the reinforcement from the contact pressure, by structural design (<a href="#szerk">Station 7</a>).</li>
           <li><b>Checking stability and uplift</b> – by examining the equilibrium of the foundation, or the structure, treated as a rigid body.</li>
         </ol>
       </div>
@@ -1400,11 +1441,252 @@ dl > div{text-align:center}
   </div>
 </section>
 
-<!-- ================= 07 ================= -->
+<!-- ================= 07 – szerkezeti méretezés ================= -->
+<section class="chap k8" id="szerk">
+  <div class="wrap">
+    <div class="chead"><div class="num">07</div><span class="kick">Station 7 · from width to depth</span><h2>Structural design of shallow foundations</h2></div>
+    <div class="prose">
+      <p class="lead">The bearing resistance and settlement checks have given the width of the foundation. The next step of the design is the structural design of the foundation: what material, what depth and what reinforcement it should have. For this we need to know how the reaction of the ground – the contact pressure – is distributed over the foundation base.</p>
+      <p>This is no longer a check of the failure of the ground but of the footing itself: the <b>STR limit state</b>. The footing is loaded from above by the wall or column and from below by the contact pressure; between the two it bends and shears. The design therefore starts with the distribution of the contact pressure.</p>
+    </div>
+    <div class="callout"><b>Contact pressure</b><p>The contact pressure is the stress acting on the foundation base: the pressure with which the footing acts on the ground and the ground on the footing. Its resultant has to be in equilibrium with the loads: it is equal in magnitude to the resultant of the external loads and acts at the same place. The magnitude and position of the resultant are therefore given; the shape of the distribution, however, depends on the foundation, the ground and the loading.</p></div>
+    <div class="grid g3">
+      <div class="card k"><h4>The foundation</h4><p class="small">The stiffness, shape and width of the foundation, the stiffness of the structure built on it and the depth of the foundation level.</p></div>
+      <div class="card k"><h4>The ground</h4><p class="small">The type of ground – coarse or fine – and how much pressure it can sustain under the edges without yielding.</p></div>
+      <div class="card k"><h4>The loading</h4><p class="small">The magnitude of the loading, the way it is distributed and its point of application, i.e. the eccentricity.</p></div>
+    </div>
+
+    <h3 id="merev-hajlekony">Rigid or flexible foundation?</h3>
+    <div class="prose">
+      <p>The first question is always whether the foundation is rigid compared with the ground. This decides whether the contact pressure is governed by the position of the resultant alone, or whether the arrangement of the loads also plays a part.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card k"><span class="pill">rigid</span><h4 style="margin-top:8px">Rigid footing</h4>
+        <canvas class="szmini" id="szMiniR" role="img" aria-label="Rigid footing: it remains plane, the contact pressure increases towards the edges"></canvas>
+        <p class="small">Its base does not bend under load: it remains plane and at most settles uniformly or rotates. The contact pressure distribution is governed by the <b>position of the resultant</b>; how the load is distributed over the footing is irrelevant. Concrete footings whose width and depth are of similar size are like this: strip and pad footings.</p></div>
+      <div class="card k"><span class="pill">flexible</span><h4 style="margin-top:8px">Flexible foundation</h4>
+        <canvas class="szmini" id="szMiniF" role="img" aria-label="Flexible foundation: pressed down more under the loads, the contact pressure undulates"></canvas>
+        <p class="small">Its horizontal dimensions are many times larger than its depth: rafts are like this, and so are continuous beam foundations in the longitudinal direction. It is pressed down more under the loads and less between them, so its base bends and the contact pressure “undulates”. Here the <b>position and distribution of the loading</b> matter.</p></div>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <p>Stiffness is not a property of the foundation alone: the same raft may appear rigid on soft clay and flexible on dense gravel. The ratio of the stiffness of the foundation to that of the ground is expressed by the <b>stiffness ratio</b> of the German standard DIN 4018:</p>
+    </div>
+    <div class="callout"><b>The stiffness ratio</b><p class="center"><span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> · I<sub>ta</sub>) / (E<sub>oed</sub> · I<sub>sa</sub>)</span></p><p>where E<sub>b</sub> is the modulus of elasticity of the concrete, E<sub>oed</sub> the (average) oedometer modulus of the ground, I<sub>ta</sub> the second moment of area of the foundation structure and I<sub>sa</sub> the second moment of area of the contact surface between the foundation and the ground. For a raft strip of rectangular cross-section, h thick and L long, this takes a simpler form:</p><p class="center"><span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> / E<sub>oed</sub>) · (h / L)<sup>3</sup></span></p><p>For example, on ground with an oedometer modulus of 20 MPa, a concrete strip footing 1.2 m wide and 60 cm deep has K<sub>s</sub> ≈ 16 in the transverse direction, whereas a reinforced concrete raft 20 m long and 50 cm thick has only K<sub>s</sub> ≈ 0.002. The first is certainly rigid, the second flexible.</p></div>
+    <div class="tblw"><table class="tbl sztbl">
+      <thead><tr><th>Stiffness ratio</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td><span class="nw">K<sub>s</sub> &gt; 0.5</span></td><td><b>Certainly behaves as rigid,</b> its curvature is negligible.</td></tr>
+        <tr><td><span class="nw">0.5 &gt; K<sub>s</sub> &gt; 0.1</span></td><td><b>May be taken as rigid,</b> because it can still be designed economically this way.</td></tr>
+        <tr><td><span class="nw">0.1 &gt; K<sub>s</sub> &gt; 0.01</span></td><td><b>Transitional:</b> its behaviour is also affected by the distribution of the loads from the superstructure, so no generally valid statement can be made on the basis of K<sub>s</sub> alone.</td></tr>
+        <tr><td><span class="nw">0.01 &gt; K<sub>s</sub> &gt; 0.001</span></td><td><b>To be treated as flexible,</b> because a design based on this assumption can be more economical.</td></tr>
+        <tr><td><span class="nw">K<sub>s</sub> &lt; 0.001</span></td><td><b>Certainly behaves as flexible,</b> and must be designed accordingly.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="merev-alap">Rigid footings: contact pressure and load</h3>
+    <div class="prose">
+      <p>According to the theory of elasticity, the contact pressure under a rigid footing is <b>saddle-shaped:</b> only about two thirds of the average in the middle, increasing towards the edges, and theoretically infinite at the edges themselves. The ground cannot sustain an infinite pressure: it yields under the edges, the peaks are cut off, and part of the load is redistributed inwards. This is the distribution found in practice.</p>
+      <p>The larger the load, the wider the zone in which the ground yields, so the shape of the distribution <b>changes with the load:</b></p>
+      <ul>
+        <li><b>at small loads</b> – when the foundation has a large margin of safety against bearing failure – it is saddle-shaped, with peaks under the edges;</li>
+        <li><b>as the load increases</b> the peaks flatten and the distribution evens out;</li>
+        <li><b>close to failure</b> the pressure moves towards the middle and the distribution becomes convex, parabolic.</li>
+      </ul>
+      <p>The type of ground and the foundation depth also play a part. <b>In fine soil</b>, because of cohesion, high pressure can develop under the edges too, so the saddle shape persists for a long time. <b>In coarse soil at ground surface</b> nothing supports the grains under the edges: the pressure there is zero, the distribution is parabolic and its peak is about twice the average. <b>With a deeper foundation level</b> the overburden beside the edges supports the ground, so pressure develops under the edges too, and the parabola sits on top of it.</p>
+    </div>
+    <div class="grid g4" id="szSeries">
+      <figure class="card szfig"><canvas class="szmini" data-rig="k,1,0.15"></canvas><figcaption><b>Fine soil, small load</b>Saddle shape: two thirds of the average in the middle, peaks at the edges</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="k,1,0.995"></canvas><figcaption><b>Fine soil, before failure</b>The peaks have been cut off, the distribution is nearly uniform</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="s,0,0.55"></canvas><figcaption><b>Coarse soil, t = 0</b>Zero at the edges, nearly twice the average in the middle</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="s,1,0.55"></canvas><figcaption><b>Coarse soil, t = 1 m</b>Because of the overburden there is pressure under the edges too</figcaption></figure>
+    </div>
+
+    <div class="lab" id="lab-talp">
+      <header><h4>Contact pressure lab: rigid strip footing</h4><span class="sp"></span>
+        <div class="seg" id="rgSoil"><button type="button" data-v="k" class="on">Fine soil</button><button type="button" data-v="s">Coarse soil</button></div>
+        <div class="seg szview" id="rgView" data-lab="rg"><button type="button" data-v="3d">3D model</button><button type="button" data-v="2d" class="on">2D section</button></div>
+      </header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="rg3d" style="display:none" role="img" aria-label="Rotatable 3D model: strip footing and the body of contact pressure beneath it"><span class="hint">drag: rotate · wheel: zoom</span></div>
+          <div class="szstage" id="rg2dWrap"><canvas id="rgCv" role="img" aria-label="Contact pressure distribution under a rigid strip footing as a function of the load and the ground"></canvas></div>
+          <div class="out">
+            <div class="row"><button class="pbtn solid" type="button" id="rgPlay">▶ Load up to failure</button><button class="pbtn" type="button" id="rgReset">From the start</button><span class="sp"></span><span class="verdict" id="rgPhase"></span></div>
+            <p class="small szcap" id="rgCap"></p>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Loading</div>
+          <div class="rng"><label for="rgLam">Load level V/R</label><output id="rgLamO"></output><input type="range" id="rgLam" min="0.05" max="0.98" step="0.005" value="0.2"></div>
+          <div class="rng"><label for="rgE">Eccentricity e/B</label><output id="rgEO"></output><input type="range" id="rgE" min="0" max="0.3" step="0.005" value="0"></div>
+          <div class="grp">Footing and ground</div>
+          <div class="rng"><label for="rgB">Footing width B</label><output id="rgBO"></output><input type="range" id="rgB" min="0.8" max="3" step="0.05" value="2"></div>
+          <div class="rng"><label for="rgT">Foundation depth t</label><output id="rgTO"></output><input type="range" id="rgT" min="0" max="2" step="0.05" value="1"></div>
+          <label class="sw"><input type="checkbox" id="rgTh" checked> Theoretical (elastic) distribution</label>
+          <label class="sw"><input type="checkbox" id="rgLin" checked> Simplified, linear distribution</label>
+          <div class="kpi" id="rgKpi"></div>
+          <div class="leg" id="rgLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="egyszerusites">Simplification in practice</h3>
+    <div class="prose">
+      <p>Strip and pad footings are not designed with the real, curved distribution. Since the base of a rigid footing remains plane, the contact pressure is taken as <b>linear</b>, such that its resultant is in equilibrium with the load. The distribution is then given by the magnitude and eccentricity of the load alone:</p>
+    </div>
+    <div class="grid g3" id="szLin">
+      <div class="card k"><span class="pill">e = 0</span><h4 style="margin-top:8px">Central load</h4><svg class="fig" viewBox="0 0 300 210" data-lin="0" role="img" aria-label="Uniform contact pressure under a central load"></svg><p class="center"><span class="formula">σ<sub>1</sub> = σ<sub>2</sub> = F / (B · 1)</span></p><p class="small">The distribution is uniform.</p></div>
+      <div class="card k"><span class="pill">e &lt; B/6</span><h4 style="margin-top:8px">Small eccentricity</h4><svg class="fig" viewBox="0 0 300 210" data-lin="1" role="img" aria-label="Trapezoidal contact pressure for a small eccentricity"></svg><p class="center"><span class="formula">σ<sub>1.2</sub> = F / (B · 1) · (1 ± 6e / B)</span></p><p class="small">The resultant acts within the middle third: the distribution is trapezoidal and the whole base is in compression.</p></div>
+      <div class="card k"><span class="pill">e ≥ B/6</span><h4 style="margin-top:8px">Large eccentricity</h4><svg class="fig" viewBox="0 0 300 210" data-lin="2" role="img" aria-label="Triangular contact pressure for a large eccentricity"></svg><p class="center"><span class="formula">σ<sub>1</sub> = 2F / (3c · 1), σ<sub>2</sub> = 0</span></p><p class="small">The ground cannot take tension: the distribution is triangular and the compressed length is 3c, where c is the distance of the force from the nearer edge.</p></div>
+    </div>
+    <div class="callout tip"><b>When is this approximation good?</b><p>The deviation from a uniform distribution is the smaller, the larger the extent of the footing, the smaller the load and the greater the foundation depth. In the lab above, the dashed line shows this simplified distribution next to the real one. When verifying bearing resistance, the same eccentricity is taken into account through the effective width <span class="nw">B′ = B − 2e</span> – this is covered in the <a href="https://sikalapok-teherbirasszamitasa.vercel.app/en#keplet" target="_blank" rel="noopener">bearing resistance module ↗</a>.</p></div>
+
+    <h3 id="hajlekony-alap">Flexible foundations: the stiffness of the raft and of the building</h3>
+    <div class="prose">
+      <p>If the horizontal dimensions of the foundation are many times larger than its depth – as with a raft – the contact pressure distribution also depends on the position and distribution of the loading: under the points that are pressed down more, i.e. under the columns and walls, extra pressure develops, while at mid-span the contact pressure is lower than average. How large this undulation is depends on the stiffness of the raft and of the structure built on it.</p>
+    </div>
+    <div class="grid g3" id="szStiff">
+      <figure class="card szfig"><canvas class="szmini" data-pl="3,0"></canvas><figcaption><b>a) Rigid raft</b>The raft does not bend: the contact pressure increases towards the edges and the position of the loads hardly shows</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-pl="0.3,0"></canvas><figcaption><b>b) Flexible raft, flexible building</b>Each wall presses down its own surroundings: peaks under the walls, uneven settlement</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-pl="0.3,1"></canvas><figcaption><b>c) Flexible raft, rigid building</b>The walls settle together and the load is redistributed to the outer ones; the raft undulates only locally</figcaption></figure>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <p>A rigid building – with shear walls or a basement working as a box – does not allow the columns to move relative to one another. The loads are therefore redistributed, the outer columns take more, and the average trend of the contact pressure resembles that of a rigid raft. A flexible building – for example a hall with separate columns – does not help: there the raft has to spread the loads on its own.</p>
+      <p>The design of flexible rafts is therefore far more complicated than that of strip and pad footings: the distribution of settlements depends on the distribution of contact pressures – and vice versa. This is <b>soil–structure interaction.</b> Today we increasingly use numerical methods and finite element modelling, which require geotechnical software capable of describing the behaviour of the ground as well.</p>
+    </div>
+    <div class="lab" id="lab-lemez2">
+      <header><h4>Raft lab: rigid or flexible?</h4><span class="sp"></span>
+        <div class="seg" id="plBld"><button type="button" data-v="0" class="on">Flexible building</button><button type="button" data-v="1">Rigid building</button></div>
+        <div class="seg szview" id="plView" data-lab="pl"><button type="button" data-v="3d">3D model</button><button type="button" data-v="2d" class="on">2D section</button></div>
+      </header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="pl3d" style="display:none" role="img" aria-label="Rotatable 3D model: raft with the walls and the body of contact pressure beneath it"><span class="hint">drag: rotate · wheel: zoom</span></div>
+          <div class="szstage" id="pl2dWrap"><canvas id="plCv" role="img" aria-label="Raft strip on elastic ground: deflection, contact pressure and bending moment"></canvas></div>
+          <div class="out">
+            <div class="row"><button class="pbtn solid" type="button" id="plPlay">▶ The raft gets thinner</button><span class="sp"></span><span class="verdict" id="plVerd"></span></div>
+            <div class="szks" id="plKs" role="img" aria-label="Position of the stiffness ratio on the five-step scale"></div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Loading</div>
+          <div class="chips" id="plLoad"><button type="button" data-v="q">Uniform</button><button type="button" data-v="p1">One wall</button><button type="button" data-v="p2">Two walls</button><button type="button" data-v="p5" class="on">Five walls</button></div>
+          <div class="grp">Raft</div>
+          <div class="rng"><label for="plH">Thickness h</label><output id="plHO"></output><input type="range" id="plH" min="0.2" max="3" step="0.02" value="0.3"></div>
+          <div class="rng"><label for="plL">Length L</label><output id="plLO"></output><input type="range" id="plL" min="6" max="30" step="0.5" value="20"></div>
+          <div class="grp">Soil</div>
+          <div class="rng"><label for="plE">Oedometer modulus E<sub>oed</sub></label><output id="plEO"></output><input type="range" id="plE" min="5" max="100" step="1" value="60"></div>
+          <div class="kpi" id="plKpi"></div>
+          <div class="leg" id="plLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="winkler">Winkler’s hypothesis and the spring model</h3>
+    <div class="prose">
+      <p>In everyday practice, soil–structure interaction – mainly in the design of rafts and of excavation support structures – is still most often taken into account with springs. The most common is the original <b>Winkler spring model.</b> According to <b>Winkler’s hypothesis</b>, the displacement at a point of the ground depends only on the pressure acting at that same point and is proportional to it:</p>
+    </div>
+    <div class="callout"><b>Winkler’s hypothesis</b><p class="center"><span class="formula">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub></span></p><p>where e<sub>i</sub> is the displacement of the point, σ<sub>i</sub> is the pressure acting at the point and c<sub>i</sub> is the modulus of subgrade reaction, i.e. the spring constant, in kN/m³. In the spring model the ground is replaced by a row of closely spaced, independent springs, and the raft can be analysed as a plate on an elastic foundation.</p></div>
+    <div class="prose">
+      <p>The model is simple and therefore popular – but the springs know nothing of one another. Beside the loaded area the “spring ground” does not settle, whereas real ground also bends down around the loading: a settlement trough forms. Under a uniform load the springs compress equally, while on real ground the middle settles more than the edges.</p>
+    </div>
+    <div class="lab" id="lab-winkler">
+      <header><h4>Springs or real ground?</h4></header>
+      <div class="body side">
+        <div>
+          <div class="szstage"><canvas id="wkCv" role="img" aria-label="Uniform load on a row of Winkler springs and on real ground"></canvas></div>
+        </div>
+        <div class="ctrl">
+          <div class="rng"><label for="wkQ">Pressure σ</label><output id="wkQO"></output><input type="range" id="wkQ" min="20" max="300" step="5" value="150"></div>
+          <div class="rng"><label for="wkC">Modulus of subgrade reaction c</label><output id="wkCO"></output><input type="range" id="wkC" min="2" max="40" step="0.5" value="10"></div>
+          <div class="rng"><label for="wkW">Width of the loaded strip</label><output id="wkWO"></output><input type="range" id="wkW" min="1" max="8" step="0.25" value="4"></div>
+          <div class="kpi" id="wkKpi"></div>
+          <p class="small just" id="wkNote" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="agyazasi">The modulus of subgrade reaction is not a soil constant</h3>
+    <div class="prose">
+      <p>The modulus of subgrade reaction, i.e. the spring constant, is not a constant value. It depends</p>
+      <ul>
+        <li>on the deformation parameters of the surrounding ground,</li>
+        <li>on the bending stiffness of the connected structure,</li>
+        <li>on the extent of the foundation and of the loading,</li>
+        <li>in special cases, on the duration of loading as well.</li>
+      </ul>
+      <p>A footing of small extent has little effect at depth, so there the modulus of subgrade reaction can be improved by improving or replacing the top zone. The effect of a raft of large extent, however, reaches much deeper: its influence depth is larger, and the deformation comes not only from the layers directly beneath the foundation but also from the compression of the deeper layers. On the same ground the modulus of subgrade reaction of a wide foundation is therefore much smaller than that of a narrow one.</p>
+    </div>
+    <div class="lab" id="lab-agyazas">
+      <header><h4>How large is the modulus of subgrade reaction?</h4><span class="sp"></span><label class="sw"><input type="checkbox" id="bdImp"> Soil replacement in the top 2 m</label></header>
+      <div class="body side">
+        <div>
+          <div class="szstage"><canvas id="bdCv" role="img" aria-label="The influence depth and the modulus of subgrade reaction as a function of the foundation width"></canvas></div>
+        </div>
+        <div class="ctrl">
+          <div class="rng"><label for="bdB">Footing width B</label><output id="bdBO"></output><input type="range" id="bdB" min="0" max="1" step="0.005" value="0.33"></div>
+          <div class="rng"><label for="bdQ">Contact pressure σ</label><output id="bdQO"></output><input type="range" id="bdQ" min="50" max="300" step="5" value="150"></div>
+          <div class="rng"><label for="bdE">Oedometer modulus E<sub>oed</sub></label><output id="bdEO"></output><input type="range" id="bdE" min="5" max="50" step="1" value="12"></div>
+          <div class="kpi" id="bdKpi"></div>
+          <p class="small just" id="bdNote" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="callout"><b>Continuous beam foundations</b><p>The design of continuous beam foundations rests on similar principles. In the transverse direction they can be designed like strip footings, but in the longitudinal direction – like rafts – they are flexible, and the contact pressure varies accordingly. Longitudinally they therefore have to be designed as beams on an elastic foundation.</p></div>
+
+    <h3 id="magassag">The depth of strip and pad footings</h3>
+    <div class="prose">
+      <p>The standard does not deal in detail with the depth design of strip and pad footings, so practice uses a simplified rule. The footing projects beyond the face of the wall or column by a length k as a cantilever. The cantilever is loaded from below by the contact pressure, and the critical section – in shear and bending – is at the face of the wall. For a strip footing <span class="nw">k = (B − b) / 2,</span> where B is the foundation width and b the thickness of the wall.</p>
+      <p>The depth h of the footing follows from the <b>k : h ratio</b>. The higher the contact pressure the ground allows, the larger the force bending the cantilever, so the same projection needs a deeper plain concrete footing. Reinforcement works the other way round: the tension is carried by the steel, so the footing can be flatter.</p>
+    </div>
+    <div class="tblw"><table class="tbl sztbl kh">
+      <thead><tr><th>Field of application</th><th>k : h</th><th>Footing depth</th></tr></thead>
+      <tbody>
+        <tr><td>Plain concrete footing on dense coarse (φ ≥ 36°) or stiff fine (c<sub>u</sub> ≥ 75 kPa) soil</td><td><span class="nw">1 : 2</span></td><td><span class="nw">h ≥ 2 · k</span></td></tr>
+        <tr><td>Plain concrete footing on coarse or firm fine (c<sub>u</sub> ≥ 40 kPa) soil</td><td><span class="nw">1 : 1.5</span></td><td><span class="nw">h ≥ 1.5 · k</span></td></tr>
+        <tr><td>Plain concrete footing on ground of low bearing resistance</td><td><span class="nw">1 : 1</span></td><td><span class="nw">h ≥ k</span></td></tr>
+        <tr><td>Lightly reinforced concrete footing, with reinforcement designed for the local bearing pressure</td><td>intermediate</td><td>between the values for the plain and the reinforced concrete footing</td></tr>
+        <tr><td>Reinforced concrete footing in bending</td><td><span class="nw">2 : 1</span> or flatter</td><td><span class="nw">h ≈ k / 2,</span> designed for bending and shear</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>Where does the rule come from?</b><p>The projecting part is a cantilever loaded from below: at the face of the wall the contact pressure causes a bending moment of <span class="nw">M = σ · k² / 2</span>, which puts the bottom of the footing in tension. Plain concrete has little tensile strength, so the footing has to be deep enough for the tensile stress not to exceed it. For plain concrete strip and pad footings Eurocode 2 also gives this as a formula:</p><p class="center"><span class="formula">0.85 · h / k ≥ √(3 · σ<sub>gd</sub> / f<sub>ctd,pl</sub>)</span></p><p>where σ<sub>gd</sub> is the design value of the contact pressure and f<sub>ctd,pl</sub> is the design tensile strength of plain concrete; as a simplification <span class="nw">h / k ≥ 2</span> may also be used. The formula shows why better ground – that is, a higher contact pressure – calls for a deeper footing, and why a shallower one is enough on weak ground.</p></div>
+    <div class="lab" id="lab-magassag">
+      <header><h4>Footing depth designer: strip footing</h4><span class="sp"></span><div class="seg szview" id="mgView" data-lab="mg"><button type="button" data-v="3d">3D model</button><button type="button" data-v="2d" class="on">2D section</button></div></header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="mg3d" style="display:none" role="img" aria-label="Rotatable 3D model: strip footing with the wall, the projection and the contact pressure"><span class="hint">drag: rotate · wheel: zoom</span></div>
+          <div class="stage" id="mg2dWrap"><svg class="fig" id="mgSvg" viewBox="0 0 720 440" role="img" aria-label="Cross-section of a strip footing with the projection k and the depth h"></svg></div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Footing and subsoil</div>
+          <div class="chips col" id="mgCase"></div>
+          <div class="rng"><label for="mgB">Footing width B</label><output id="mgBO"></output><input type="range" id="mgB" min="0.5" max="2.4" step="0.05" value="1.2"></div>
+          <div class="rng"><label for="mgb">Wall thickness b</label><output id="mgbO"></output><input type="range" id="mgb" min="0.25" max="0.6" step="0.01" value="0.38"></div>
+          <div class="kpi" id="mgKpi"></div>
+          <div class="verdict" id="mgVerd"></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout tip"><b>Concrete quality</b><p>Where the groundwater is not aggressive, a plain concrete footing should be made of concrete of at least strength class C12/15 and a reinforced concrete footing of at least C16/20. With aggressive groundwater the concrete has to be chosen according to the exposure class.</p></div>
+
+    <h3 id="ot-kerdes">Five questions – five answers</h3>
+    <div class="prose"><p>The essence of the chapter in five questions. Try to answer in your head first, and only then open the answer.</p></div>
+    <div class="szqa">
+      <details><summary>What is the difference between flexible and rigid foundations?</summary><p>The base of a rigid footing does not deform under load: the contact pressure distribution is governed by the position of the resultant. Concrete footings whose width and depth are of similar size are like this – strip and pad footings. A flexible foundation – a raft that is large compared with its thickness – bends: it is pressed down more under the loads and its contact pressure “undulates”, so for it the position and distribution of the loading matter. Which group a foundation belongs to is shown by the ratio of the stiffness of the foundation to that of the ground, the stiffness ratio K<sub>s</sub>: above 0.1 it is treated as rigid, below 0.01 as flexible.</p></details>
+      <details><summary>For a rigid footing, how does the contact pressure distribution change with the load, and what simplification do we use in practice?</summary><p>At small loads the distribution is saddle-shaped: about two thirds of the average in the middle, with peaks under the edges. As the load increases the ground yields under the edges, the peaks are cut off and the distribution evens out; close to failure the pressure moves towards the middle and the distribution becomes parabolic. In fine soil the saddle shape persists for a long time; in coarse soil at ground surface the pressure is zero at the edges and the peak is about twice the average. In practice we use a linear distribution: uniform for a central load, trapezoidal for a small eccentricity (e &lt; B/6) and triangular for a large eccentricity (e ≥ B/6).</p></details>
+      <details><summary>For flexible foundations, how do the stiffness of the raft and of the building affect the contact pressure?</summary><p>Under a rigid raft the contact pressure resembles that under rigid footings: it increases towards the edges and the position of the loads hardly shows. With a flexible raft and a flexible building, every column presses down its own surroundings: the contact pressure peaks under the columns and walls and is small at mid-span, and the settlement is uneven. If a rigid building stands on the flexible raft, the columns settle together, the loads are redistributed to the outer columns, the average trend of the contact pressure resembles that of a rigid raft, and the raft undulates only locally, between the columns.</p></details>
+      <details><summary>What is Winkler’s hypothesis, and what is the Winkler spring model?</summary><p>According to Winkler’s hypothesis, the displacement of a point of the ground depends only on the pressure acting at that same point and is proportional to it: <span class="nw">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>,</span> where c<sub>i</sub> is the modulus of subgrade reaction, i.e. the spring constant. In the spring model the ground is replaced by a row of independent springs, and the raft is analysed as a plate on an elastic foundation. The modulus of subgrade reaction is not a soil constant: it depends on the deformation parameters of the ground, on the bending stiffness of the structure, on the extent of the foundation and of the loading and, in special cases, on the duration of loading as well.</p></details>
+      <details><summary>How can the depth of strip and pad footings be determined in a simplified way?</summary><p>The footing projects beyond the face of the wall by <span class="nw">k = (B − b) / 2</span> as a cantilever; its depth follows from the k : h ratio. For a plain concrete footing on dense coarse or stiff fine soil <span class="nw">k : h = 1 : 2,</span> on coarse or firm fine soil <span class="nw">1 : 1.5,</span> on ground of low bearing resistance <span class="nw">1 : 1.</span> For a reinforced concrete footing in bending the ratio is <span class="nw">k : h = 2 : 1</span> or even flatter; a lightly reinforced footing lies between the two. Where the groundwater is not aggressive, plain concrete should be at least C12/15 and reinforced concrete at least C16/20.</p></details>
+    </div>
+    <div class="quiz" id="quiz7"></div>
+  </div>
+</section>
+
+<!-- ================= 08 ================= -->
 <section class="chap k7" id="onell">
   <div class="wrap">
-    <div class="chead"><div class="num">07</div><span class="kick">Station 7 · sorting game · 40 true/false · glossary</span><h2>Test and glossary</h2></div>
-    <div class="prose"><p class="lead">You have reached the end of shallow foundation design! Now check how much has stuck: first decide for thirteen situations whether a shallow or a deep foundation suits them, then for forty statements whether they are true – after each answer you get a short explanation. At the end a searchable glossary helps you revise.</p></div>
+    <div class="chead"><div class="num">08</div><span class="kick">Station 8 · sorting game · 50 true/false · glossary</span><h2>Test and glossary</h2></div>
+    <div class="prose"><p class="lead">You have reached the end of shallow foundation design! Now check how much has stuck: first decide for thirteen situations whether a shallow or a deep foundation suits them, then for fifty statements whether they are true – after each answer you get a short explanation. At the end a searchable glossary helps you revise.</p></div>
 
     <h3 id="rendezo">Shallow or deep foundation?</h3>
     <div class="prose"><p>We close the circle with the decision of the first station. Sort the situations according to whether they can be solved with a shallow foundation, or the load has to be taken deeper by a load-transferring element. Drag each card into the right box – or tap it, then the box.</p></div>
@@ -1414,7 +1696,7 @@ dl > div{text-align:center}
     </div>
 
     <h3 id="igazhamis">True or false?</h3>
-    <div class="prose"><p>Decide for each of the forty statements whether it is true. The statements follow the order of the chapters; the bar at the bottom keeps track of your score, and <b>Start again</b> lets you begin anew at any time.</p></div>
+    <div class="prose"><p>Decide for each of the fifty statements whether it is true. The statements follow the order of the chapters; the bar at the bottom keeps track of your score, and <b>Start again</b> lets you begin anew at any time.</p></div>
     <div class="tf2" id="tf"></div>
 
     <h3 id="eredmenyek">Your results on this page</h3>
@@ -1817,7 +2099,7 @@ const SCORE = {
   load() { try { this.data = JSON.parse(localStorage.getItem('sikt-score') || '{}') || {}; } catch (e) { this.data = {}; } },
   render() {
     const el = $('#scoreBoard'); if (!el) return;
-    const names = { q1: '01 Shallow or deep foundation?', q2: '02 Foundation types', g2: '02 Which foundation type? (game)', q3: '03 The design process', q4: '04 The foundation level', g4: '04 Foundation-level detective', q5: '05 Limit states', g5: '05 Which limit state? (game)', q6: '06 Bearing failure', s7: '07 Shallow or deep? (sorting)', tf: '07 True or false?' };
+    const names = { q1: '01 Shallow or deep foundation?', q2: '02 Foundation types', g2: '02 Which foundation type? (game)', q3: '03 The design process', q4: '04 The foundation level', g4: '04 Foundation-level detective', q5: '05 Limit states', g5: '05 Which limit state? (game)', q6: '06 Bearing failure', q7: '07 Structural design', s7: '08 Shallow or deep? (sorting)', tf: '08 True or false?' };
     el.innerHTML = '';
     let so = 0, sn = 0;
     for (const k in names) {
@@ -2332,6 +2614,15 @@ const QUIZ = {
     { q: 'What characterises punching shear failure?', o: ['At most a depression of the ground surface; there is no slip surface in the usual sense', 'Strong heave on both sides of the foundation', 'A sudden peak of the curve at small settlement', 'Rotation of the foundation'], a: 0, e: 'It occurs in loose granular and soft cohesive soils; this is also how piles are pushed into the ground.' },
     { q: 'In the same sand we place the foundation deeper (D/B* increases). Which way does the behaviour shift?', o: ['Towards punching', 'Towards general shear failure', 'It does not change', 'Towards uplift'], a: 0, e: 'On Vesić’s chart, a larger relative depth needs ever higher density for general shear failure.' },
     { q: 'At what relative settlement is the peak in general shear failure?', o: ['Approx. 0.05B', 'Approx. 0.15B', 'Approx. 0.5B', 'Approx. 0.005B'], a: 0, e: 'In local shear failure it is 0.07–0.15B, in punching 0.15–0.20B.' }
+  ]},
+  q7: { key: 'q7', title: 'Quiz – structural design of shallow foundations', items: [
+    { q: 'What governs the contact pressure distribution under a rigid footing?', o: ['The magnitude and position of the resultant', 'The arrangement of the loads over the footing', 'Only the self-weight of the footing', 'The concrete quality'], a: 0, e: 'The base of a rigid footing remains plane, so only the resultant matters; for a flexible foundation the position and distribution of the loading are important.' },
+    { q: 'What is the contact pressure like under a rigid footing, at a small load, on fine soil?', o: ['Saddle-shaped: smaller in the middle, with peaks under the edges', 'Parabolic: largest in the middle', 'Triangular', 'Exactly uniform everywhere'], a: 0, e: 'About two thirds of the average in the middle; the ground yields under the edges, so the peaks are finite.' },
+    { q: 'A rigid footing on coarse soil at ground surface (t = 0). How large is the contact pressure under the edges?', o: ['Zero', 'Twice the average', 'Equal to the average', 'Theoretically infinite'], a: 0, e: 'Nothing supports the grains under the edges; the distribution is parabolic and its peak is about twice the average.' },
+    { q: 'A strip footing is loaded with an eccentricity of e = B/4. What simplified contact pressure do we use?', o: ['A triangular one, because e ≥ B/6', 'A trapezoidal one, because e &lt; B/2', 'A uniform one', 'A saddle-shaped one'], a: 0, e: 'If the resultant leaves the middle third (e ≥ B/6), part of the foundation base does not work: σ<sub>1</sub> = 2F / (3c), and the compressed length is 3c.' },
+    { q: 'The stiffness ratio of a raft is K<sub>s</sub> = 0.004. How do we treat it?', o: ['We treat it as flexible', 'Certainly rigid', 'It may be taken as rigid', 'The ratio says nothing'], a: 0, e: 'Between 0.01 and 0.001 the foundation is to be treated as flexible, because a design on this basis can be more economical.' },
+    { q: 'What does Winkler’s hypothesis state?', o: ['The displacement of a point depends only on the pressure acting at that same point and is proportional to it', 'The contact pressure is always uniform', 'Settlement is independent of the width of the loaded area', 'The ground behaves as an elastic half-space'], a: 0, e: 'e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>, where c<sub>i</sub> is the modulus of subgrade reaction. The springs are independent of one another, so the model gives no settlement beside the load.' },
+    { q: 'Plain concrete strip footing on dense gravel: B = 1.20 m, the wall is 40 cm thick. What is the minimum footing depth?', o: ['80 cm', '40 cm', '60 cm', '120 cm'], a: 0, e: 'k = (B − b) / 2 = 40 cm; on dense coarse soil k : h = 1 : 2, so h ≥ 2 · 40 = 80 cm.' }
   ]}
 };
 
@@ -2395,11 +2686,21 @@ const TF_ITEMS = [
   { s: 'The risk of uplift (UPL) arises mainly for heavy structures above the groundwater.', a: false, e: 'For light structures reaching well below the groundwater.' },
   { s: 'The indirect method estimates the bearing resistance, for example, from penetration test results with an empirical formula.', a: true, e: 'Its advantage is less calculation.' },
   { s: 'In general shear failure the slip surface runs out to the surface and the ground heaves.', a: true, e: 'Typically on one side of the footing.' },
-  { s: 'In punching shear failure there is a distinct peak on the load–settlement curve.', a: false, e: 'There is no peak there; the curve continues ever more steeply.' }
+  { s: 'In punching shear failure there is a distinct peak on the load–settlement curve.', a: false, e: 'There is no peak there; the curve continues ever more steeply.' },
+  { s: 'The resultant of the contact pressures has to be in equilibrium with the external load.', a: true, e: 'The magnitude and position of the resultant are therefore given; only the shape of the distribution is in question.' },
+  { s: 'Under a rigid footing, the contact pressure distribution depends on how the load is distributed over the footing.', a: false, e: 'For a rigid footing only the position of the resultant matters; the arrangement of the loads is important for a flexible foundation.' },
+  { s: 'Under a rigid footing at small loads, the contact pressure increases towards the edges.', a: true, e: 'This is the saddle-shaped distribution; about two thirds of the average acts in the middle.' },
+  { s: 'As the load increases, the shape of the contact pressure distribution under a rigid footing does not change, only its magnitude.', a: false, e: 'The ground yields under the edges, the peaks are cut off, and close to failure the distribution becomes convex.' },
+  { s: 'If the resultant acts outside the middle third (e ≥ B/6), part of the foundation base does not work.', a: true, e: 'The ground cannot take tension: the simplified distribution is triangular and the compressed length is 3c.' },
+  { s: 'The same raft appears stiffer on soft ground than on dense ground.', a: true, e: 'The stiffness ratio contains the ratio of the moduli of concrete and ground: K<sub>s</sub> is larger for a smaller E<sub>oed</sub>.' },
+  { s: 'Under a flexible raft the contact pressure is largest at mid-span.', a: false, e: 'The other way round: extra pressure develops under the columns and walls, and at mid-span the contact pressure is lower than average.' },
+  { s: 'The modulus of subgrade reaction is a soil constant: a given soil has a single value.', a: false, e: 'It depends on the deformation parameters of the ground, the stiffness of the structure, the extent of the foundation and of the loading, and even on the duration of loading.' },
+  { s: 'In the Winkler spring model the ground does not settle beside the loaded area.', a: true, e: 'The springs are independent of one another; on real ground a settlement trough forms around the load.' },
+  { s: 'On ground of better bearing resistance, a shallower plain concrete footing is enough for the same projection.', a: false, e: 'The other way round: a higher contact pressure bends the cantilever more, so on dense ground k : h = 1 : 2, on ground of low bearing resistance 1 : 1.' }
 ];
 
 // fogalomtár: [fogalom, magyarázat, ugrási cél (azonosító), témakör]
-const GL_TOPICS = [['t1', 'Shallow or deep'], ['t2', 'Foundation types'], ['t3', 'Design process'], ['t4', 'Foundation level'], ['t5', 'Limit states'], ['t6', 'Bearing failure']];
+const GL_TOPICS = [['t1', 'Shallow or deep'], ['t2', 'Foundation types'], ['t3', 'Design process'], ['t4', 'Foundation level'], ['t5', 'Limit states'], ['t6', 'Bearing failure'], ['t7', 'Structural design']];
 const GLOSSARY = [
   ['Shallow foundation', 'A foundation that transfers the load directly to the near-surface bearing stratum (within 1–2 m).', 'mikor', 't1'],
   ['Deep foundation', 'A system founded on a deeper bearing stratum through a load-transferring element (pile, diaphragm wall, well or caisson foundation).', 'mikor', 't1'],
@@ -2454,7 +2755,19 @@ const GLOSSARY = [
   ['Density index (I<sub>D</sub>)', 'I<sub>D</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). The state of density of a granular soil.', 'lab-toro', 't6'],
   ['Load–settlement curve', 'In general shear failure it has a distinct peak; in local shear failure and punching there is no peak, and the curve gets steeper and steeper.', 'lab-toro', 't6'],
   ['Vesić’s chart', 'Which failure mode is to be expected as a function of the relative density and the relative depth (D/B*).', 'lab-toro', 't6'],
-  ['Prandtl mechanism', 'Active wedge, radial shear zone and passive wedge – the basis of the bearing resistance formula.', 'toro', 't6']
+  ['Prandtl mechanism', 'Active wedge, radial shear zone and passive wedge – the basis of the bearing resistance formula.', 'toro', 't6'],
+  ['Contact pressure', 'The stress acting on the foundation base; its resultant is in equilibrium with the external load.', 'szerk', 't7'],
+  ['Rigid footing', 'Its base does not bend under load; the contact pressure is governed by the position of the resultant.', 'merev-hajlekony', 't7'],
+  ['Flexible foundation', 'A foundation that is large compared with its thickness: it bends, and its contact pressure undulates, following the position of the loads.', 'merev-hajlekony', 't7'],
+  ['Stiffness ratio (K<sub>s</sub>)', 'The ratio of the stiffness of the foundation to that of the ground: K<sub>s</sub> = (1/12)·(E<sub>b</sub>·I<sub>ta</sub>)/(E<sub>oed</sub>·I<sub>sa</sub>). Rigid above 0.1, flexible below 0.01.', 'merev-hajlekony', 't7'],
+  ['Saddle-shaped contact pressure', 'Under a rigid footing at small loads: about two thirds of the average in the middle, peaks under the edges.', 'lab-talp', 't7'],
+  ['Simplified contact pressure', 'A linear distribution for design: uniform for a central load, trapezoidal for e < B/6, triangular for e ≥ B/6.', 'egyszerusites', 't7'],
+  ['Middle third (kern)', 'The middle third of the foundation base: if the resultant acts within it (e < B/6), the whole base is in compression.', 'egyszerusites', 't7'],
+  ['Soil–structure interaction', 'The distribution of settlements depends on the distribution of contact pressures, and vice versa; the stiffness of the raft and of the building also plays a part.', 'hajlekony-alap', 't7'],
+  ['Winkler’s hypothesis', 'The displacement of a point depends only on the pressure acting there and is proportional to it: e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>.', 'winkler', 't7'],
+  ['Modulus of subgrade reaction', 'The spring constant of the Winkler model (kN/m³): the ratio of contact pressure to settlement. It is not a soil constant; it also depends on the width of the foundation.', 'agyazasi', 't7'],
+  ['Beam on an elastic foundation', 'A beam supported on a row of springs: this is how a continuous beam foundation is designed in the longitudinal direction.', 'agyazasi', 't7'],
+  ['Projection (k)', 'The cantilever projection of the footing beyond the face of the wall: k = (B − b) / 2. The footing depth follows from the k : h ratio.', 'magassag', 't7']
 ];
 
 // rendező játék: síkalap (s) vagy mélyalap (m)?
@@ -4468,6 +4781,665 @@ onReady(() => renderQuiz($('#quiz6'), QUIZ.q6));
 
 </script>
 <script>
+/* ===== 07 – Szerkezeti méretezés: számítómag (talpfeszültség, merevség, ágyazás) =====
+   Síkbeli alakváltozás, 1 m hosszú sáv. A talaj rugalmas féltér (a felszín süllyedése a sávterhek hatásából),
+   a szélek alatt a talaj helyi teherbírása korlátoz (képlékeny megfolyás), húzás az alapsíkon nincs.
+   Mértékegységek: m, kN, kPa. */
+const SZ = (() => {
+  const NU = 0.3, EB = 30e6;                     // talaj Poisson-tényezője; beton rugalmassági modulusa (kPa)
+  const fromOed = Eo => Eo * (1 + NU) * (1 - 2 * NU) / (1 - NU);
+  // sűrű egyenletrendszer – Gauss-kiküszöbölés részleges főelemkiválasztással
+  function solve(A, b) {
+    const n = b.length;
+    for (let c = 0; c < n; c++) {
+      let p = c, mx = Math.abs(A[c][c]);
+      for (let r = c + 1; r < n; r++) { const v = Math.abs(A[r][c]); if (v > mx) { mx = v; p = r; } }
+      if (mx < 1e-14) return null;
+      if (p !== c) { const t = A[p]; A[p] = A[c]; A[c] = t; const tb = b[p]; b[p] = b[c]; b[c] = tb; }
+      const Ac = A[c], d = Ac[c];
+      for (let r = c + 1; r < n; r++) {
+        const Ar = A[r], f = Ar[c] / d; if (!f) continue;
+        for (let k = c; k < n; k++) Ar[k] -= f * Ac[k];
+        b[r] -= f * b[c];
+      }
+    }
+    const x = new Array(n);
+    for (let r = n - 1; r >= 0; r--) { let s = b[r]; const Ar = A[r]; for (let k = r + 1; k < n; k++) s -= Ar[k] * x[k]; x[r] = s / Ar[r]; }
+    return x;
+  }
+  const grid = (L, n) => { const dx = L / n, x = []; for (let i = 0; i < n; i++) x.push(-L / 2 + (i + 0.5) * dx); return { x, dx }; };
+  // a féltér hajlékonysági mátrixa: s_i = Σ F_ij·p_j (+ tetszőleges állandó)
+  function flexHalf(x, dx, E) {
+    const k = 2 * (1 - NU * NU) / (Math.PI * E), a = dx / 2, n = x.length;
+    const g = u => { const p = u + a, m = u - a; return -((p ? p * Math.log(Math.abs(p)) : 0) - (m ? m * Math.log(Math.abs(m)) : 0)); };
+    const F = [];
+    for (let i = 0; i < n; i++) { const r = new Array(n); for (let j = 0; j < n; j++) r[j] = k * g(x[i] - x[j]); F.push(r); }
+    return F;
+  }
+  // Winkler-ágyazás: s_i = p_i / c
+  function flexWinkler(n, c) { const F = []; for (let i = 0; i < n; i++) { const r = new Array(n).fill(0); r[i] = 1 / c; F.push(r); } return F; }
+  // szabad végű gerenda merevségi mátrixa (véges differencia): K·w = csomóponti erők
+  function beamK(n, dx, EI) {
+    const K = []; for (let i = 0; i < n; i++) K.push(new Array(n).fill(0));
+    const f = EI / (dx * dx * dx), s = [1, -2, 1];
+    for (let r = 0; r < n - 2; r++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) K[r + a][r + b] += f * s[a] * s[b];
+    return K;
+  }
+  const matVec = (M, v) => M.map(r => { let s = 0; for (let j = 0; j < v.length; j++) s += r[j] * v[j]; return s; });
+
+  /* ---- teherbírási tényezők és a talaj helyi teherbírása a merev sáv alatt ---- */
+  function Nfac(phiDeg) {
+    const ph = phiDeg * Math.PI / 180;
+    if (phiDeg < 0.01) return { Nq: 1, Nc: Math.PI + 2, Ng: 0 };
+    const Nq = Math.exp(Math.PI * Math.tan(ph)) * Math.pow(Math.tan(Math.PI / 4 + ph / 2), 2);
+    return { Nq, Nc: (Nq - 1) / Math.tan(ph), Ng: 2 * (Nq - 1) * Math.tan(ph) };
+  }
+  // p_lim(x) = c·N_c + q·N_q + (a szélességi tag harang alakban elosztva); a szélesség mentén összegezve éppen R.
+  // A szélességi tag a széleken zérus (ott semmi nem támasztja meg a szemcséket), középen az átlagának kétszerese.
+  const BELL = 2.4, BELLAVG = 0.4986;               // ∫₀¹ (1 − u²)^2,4 du
+  function plimOf(soil, B, t, x) {
+    const N = Nfac(soil.phi), q = soil.gamma * t, a = 0.5 * soil.gamma * B * N.Ng / BELLAVG;
+    return x.map(xi => soil.c * N.Nc + q * N.Nq + a * Math.pow(Math.max(0, 1 - Math.pow(2 * xi / B, 2)), BELL));
+  }
+  // a talaj hajlékonysága a merev sáv alatt: szemcsés talajban a merevség a megtámasztással (a helyi teherbírással) nő,
+  // ezért a szélek alatt lágyabb, középen merevebb; kötött talajban egyenletes
+  function flexSoil(x, dx, B, lim, granular) {
+    const k = 2 * (1 - NU * NU) / (Math.PI * 2e4), a = dx / 2, n = x.length;
+    const g = u => { const p = u + a, m = u - a; return -((p ? p * Math.log(Math.abs(p)) : 0) - (m ? m * Math.log(Math.abs(m)) : 0)); };
+    const gr = g(3 * B), mx = Math.max(...lim), kap = lim.map(v => granular ? Math.max(0.03, Math.sqrt(v / mx)) : 1), F = [];
+    for (let i = 0; i < n; i++) { const r = new Array(n); for (let j = 0; j < n; j++) r[j] = k * (g(x[i] - x[j]) - gr) / Math.sqrt(kap[i] * kap[j]); F.push(r); }
+    return F;
+  }
+  const Rcentral = (soil, B, t) => { const N = Nfac(soil.phi); return B * (soil.c * N.Nc + soil.gamma * t * N.Nq + 0.5 * soil.gamma * B * N.Ng); };
+
+  /* ---- merev sávalap: talpfeszültség adott V teherre és e külpontosságra ----
+     állapotok csomópontonként: 0 rugalmas érintkezés (p ismeretlen), 1 megfolyt (p = p_lim, többletsüllyedés ismeretlen),
+     2 elvált (p = 0, hézag ismeretlen) */
+  function rigid(o) {
+    const n = o.n || 61, { x, dx } = grid(o.B, n), F = o.F || flexHalf(x, dx, o.E || 2e4);
+    const lim = o.plim || x.map(() => Infinity), free = !!o.free;      // free: korlát nélküli (elméleti) megoldás
+    const st = new Array(n).fill(0);
+    let u = null, ok = false, it = 0;
+    for (; it < 90; it++) {
+      const N = n + 2, A = [], b = [];
+      for (let i = 0; i < n; i++) {
+        const r = new Array(N).fill(0); let rhs = 0;
+        for (let j = 0; j < n; j++) { if (st[j] === 0) r[j] += F[i][j]; else if (st[j] === 1) rhs -= F[i][j] * lim[j]; }
+        if (st[i] === 1) r[i] += 1; else if (st[i] === 2) r[i] -= 1;
+        r[n] = -1; r[n + 1] = -x[i];
+        A.push(r); b.push(rhs);
+      }
+      const r1 = new Array(N).fill(0), r2 = new Array(N).fill(0); let b1 = o.V, b2 = o.V * (o.e || 0);
+      for (let j = 0; j < n; j++) { if (st[j] === 0) { r1[j] = dx; r2[j] = dx * x[j]; } else if (st[j] === 1) { b1 -= lim[j] * dx; b2 -= lim[j] * dx * x[j]; } }
+      A.push(r1, r2); b.push(b1, b2);
+      // sorok skálázása (a hajlékonyság nagyságrendje ~1e-5)
+      const sc = 1 / Math.abs(F[0][0] || 1); for (let i = 0; i < n; i++) { for (let k = 0; k < N; k++) A[i][k] *= sc; b[i] *= sc; }
+      u = solve(A, b); if (!u) break;
+      if (free) { ok = true; break; }
+      let ch = 0;
+      for (let i = 0; i < n; i++) {
+        if (st[i] === 0) { if (u[i] > lim[i] * (1 + 1e-9) + 1e-9) { st[i] = 1; ch++; } else if (u[i] < -1e-9) { st[i] = 2; ch++; } }
+        else if (u[i] < -1e-10) { st[i] = 0; ch++; }
+      }
+      if (!ch) { ok = true; break; }
+    }
+    if (!u) return { ok: false, x, dx, p: lim.map(v => (isFinite(v) ? v : 0)), st };
+    const p = x.map((_, i) => st[i] === 0 ? u[i] : st[i] === 1 ? lim[i] : 0);
+    const nfree = st.filter(s => s === 0).length;
+    return { ok: ok && nfree >= 2, x, dx, p, st, a: u[n], b: u[n + 1], it };
+  }
+  // a legnagyobb teher, amelyet a helyi teherbírás az adott külpontossággal még egyensúlyoz (felezéssel)
+  function Rmax(soil, B, t, e, F, n) {
+    n = n || 61; const { x } = grid(B, n), lim = plimOf(soil, B, t, x);
+    let lo = 0, hi = Math.min(Rcentral(soil, B, t), lim.reduce((s, v) => s + v, 0) * B / n);
+    if (!e) return hi;
+    for (let k = 0; k < 22; k++) { const mid = (lo + hi) / 2, r = rigid({ B, n, F, plim: lim, V: mid, e }); if (r.ok) lo = mid; else hi = mid; }
+    return lo;
+  }
+  // egyszerűsített (lineáris) talpfeszültség: egyenletes, trapéz vagy háromszög
+  function linear(V, B, e) {
+    e = Math.abs(e || 0);
+    if (e < 1e-9) return { kind: 'egy', s1: V / B, s2: V / B, len: B };
+    if (e < B / 6 - 1e-9) return { kind: 'trap', s1: V / B * (1 + 6 * e / B), s2: V / B * (1 - 6 * e / B), len: B };
+    const c = B / 2 - e; return { kind: 'har', s1: 2 * V / (3 * c), s2: 0, len: Math.min(B, 3 * c) };
+  }
+
+  /* ---- hajlékony lemezsáv rugalmas ágyazáson ----
+     o: L, h, Eoed (féltér) vagy cW (Winkler, kN/m³), q (kN/m² egyenletes), P: [{x, P}] (kN/m),
+     rigidB: merev épület (a pillérpontok egy egyenesen süllyednek, a pillérerők átrendeződnek) */
+  function plate(o) {
+    const n = o.n || 81, { x, dx } = grid(o.L, n);
+    const F = o.cW ? flexWinkler(n, o.cW) : flexHalf(x, dx, fromOed(o.Eoed));
+    const EI = EB * Math.pow(o.h, 3) / 12, K = beamK(n, dx, EI);
+    const cols = (o.P || []).map(c => { const f = (c.x + o.L / 2) / dx - 0.5, i0 = clamp(Math.floor(f), 0, n - 2), t = clamp(f - i0, 0, 1); return { i0, t, P: c.P, x: c.x }; });
+    const m = o.rigidB ? cols.length : 0, N = n + (m ? m + 2 : 0);
+    const st = new Array(n).fill(0);              // 0 érintkezik, 1 megfolyt (p = cap), 2 elvált
+    const cap = o.cap || Infinity;
+    const KF = K.map(r => { const out = new Array(n).fill(0); for (let k = 0; k < n; k++) { const v = r[k]; if (!v) continue; const Fk = F[k]; for (let j = 0; j < n; j++) out[j] += v * Fk[j]; } return out; });
+    const sc = EI / (dx * dx * dx) * Math.abs(F[0][0]) + dx;
+    let u = null;
+    for (let it = 0; it < 40; it++) {
+      const A = [], b = [];
+      for (let i = 0; i < n; i++) {
+        const r = new Array(N).fill(0);
+        let rhs = (o.q || 0) * dx;
+        for (let j = 0; j < n; j++) {
+          if (st[j] === 0) r[j] = KF[i][j] + (i === j ? dx : 0);
+          else { r[j] = K[i][j]; if (st[j] === 1) rhs -= (KF[i][j] + (i === j ? dx : 0)) * cap; }
+        }
+        if (!m) cols.forEach(c => { if (i === c.i0) rhs += c.P * (1 - c.t); if (i === c.i0 + 1) rhs += c.P * c.t; });
+        else cols.forEach((c, k) => { if (i === c.i0) r[n + k] -= (1 - c.t); if (i === c.i0 + 1) r[n + k] -= c.t; });
+        A.push(r); b.push(rhs);
+      }
+      if (m) {
+        const Pt = cols.reduce((s, c) => s + c.P, 0), Mt = cols.reduce((s, c) => s + c.P * c.x, 0);
+        cols.forEach((c, k) => {                 // w(x_k) − a − b·x_k = 0
+          const r = new Array(N).fill(0);
+          let rhs = 0;
+          [[c.i0, 1 - c.t], [c.i0 + 1, c.t]].forEach(([i, wt]) => { for (let j = 0; j < n; j++) { if (st[j] === 0) r[j] += wt * F[i][j]; else { if (i === j) r[j] += wt; if (st[j] === 1) rhs -= wt * F[i][j] * cap; } } });
+          r[n + m] = -1; r[n + m + 1] = -c.x;
+          const s2 = sc / Math.abs(F[0][0]); for (let j = 0; j < N; j++) r[j] *= s2;
+          A.push(r); b.push(rhs * s2);
+        });
+        const r1 = new Array(N).fill(0), r2 = new Array(N).fill(0);
+        cols.forEach((c, k) => { r1[n + k] = 1; r2[n + k] = c.x; });
+        A.push(r1, r2); b.push(Pt, Mt);
+      }
+      u = solve(A, b); if (!u) return null;
+      let ch = 0;
+      for (let i = 0; i < n; i++) {
+        if (st[i] === 0) { if (u[i] < -1e-7) { st[i] = 2; ch++; } else if (u[i] > cap * (1 + 1e-9)) { st[i] = 1; ch++; } }
+        else if (u[i] < -1e-12) { st[i] = 0; ch++; }
+      }
+      if (!ch) break;
+    }
+    // megfolyt és elvált csomópontban az ismeretlen a lemez és a rugalmas talajfelszín közti különbség
+    const p = x.map((_, i) => st[i] === 0 ? u[i] : st[i] === 1 ? cap : 0), gap = x.map((_, i) => st[i] === 0 ? 0 : u[i]);
+    const w = matVec(F, p).map((v, i) => v + gap[i]);
+    const M = x.map((_, i) => (i === 0 || i === n - 1) ? 0 : -EI * (w[i - 1] - 2 * w[i] + w[i + 1]) / (dx * dx));
+    const Pc = m ? cols.map((c, k) => u[n + k]) : cols.map(c => c.P);
+    const tot = (o.q || 0) * o.L + cols.reduce((s, c) => s + c.P, 0);
+    return { x, dx, p, w, M, st, Pc, pavg: tot / o.L, EI };
+  }
+  // merevségi viszonyszám (DIN 4018): K_s = (1/12)·(E_b/E_oed)·(h/L)³
+  const Ks = (h, L, Eoed) => EB / Eoed * Math.pow(h / L, 3) / 12;
+  function KsClass(k) { return k > 0.5 ? 0 : k > 0.1 ? 1 : k > 0.01 ? 2 : k > 0.001 ? 3 : 4; }
+
+  /* ---- ágyazási tényező: c = q / s; a süllyedés a határmélységig (σ_z = 0,2·σ_0) összegezve, a sáv tengelyében ---- */
+  function bedding(o) {
+    const B = o.B, q = o.q, gam = o.gamma || 19, D = o.D || 1, dz = Math.min(0.05, B / 60);
+    const sz = z => { const a = 2 * Math.atan(B / (2 * z)); return q / Math.PI * (a + Math.sin(a)); };
+    let s = 0, m0 = 0; const prof = [];
+    for (let z = dz / 2; z < 80; z += dz) {
+      const v = sz(z), s0 = gam * (D + z);
+      if (v < 0.2 * s0) { m0 = z - dz / 2; break; }
+      const E = (o.impr && z < o.impr.depth) ? o.Eoed * o.impr.fac : o.Eoed;
+      s += v / E * dz; if (prof.length < 2000) prof.push([z, v, s0]);
+      m0 = z;
+    }
+    return { s, m0, c: q / s, prof, sz };
+  }
+  return { NU, EB, fromOed, solve, grid, flexSoil, flexHalf, flexWinkler, beamK, Nfac, plimOf, Rcentral, rigid, Rmax, linear, plate, Ks, KsClass, bedding };
+})();
+
+</script>
+<script>
+/* ===== 07 – Szerkezeti méretezés: laborok (2D rajzok, vezérlés); a 3D nézetek az s3d_szerk.js-ben ===== */
+const SZS = { rg: null, pl: null, mg: null };      // a laborok pillanatnyi állapota a 3D nézetekhez
+onReady(function szerkUI() {
+  const sec = $('#szerk'); if (!sec) return;
+  const emit = lab => window.dispatchEvent(new CustomEvent('szerk', { detail: { lab } }));
+  const setH = (el, html) => { if (!el || el.__h === html) return; el.__h = html; el.innerHTML = html; };
+  const setT = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  const dc = s => EN ? s.replace(/(\d),(\d)/g, '$1.$2') : s;
+  const C = () => ({ k: cssv('--k', sec), ks: cssv('--ks', sec), ink: cssv('--ink'), ink2: cssv('--ink-2'), ink3: cssv('--ink-3'), card: cssv('--card'), card2: cssv('--card-2'), line: cssv('--line'), ok: cssv('--ok'), bad: cssv('--bad'), warn: cssv('--warn'), lime: cssv('--lime-ink') || cssv('--lime'), water: cssv('--water') });
+  const F = (wgt, px, mono) => `${wgt} ${px}px ${mono ? '"IBM Plex Mono", monospace' : '"IBM Plex Sans", sans-serif'}`;
+  function prep(cv, ratio, minH, maxH) {
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const w = Math.max(200, Math.round(cv.clientWidth || cv.parentNode.clientWidth || 360)), h = Math.round(clamp(w * ratio, minH, maxH));
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  // szöveg valódi alsó indexszel („σ_1”, „p_{átl}”), világos udvarral; align: 'l' | 'r' | 'c'
+  function txt(ctx, str, x, y, col, align, noHalo) {
+    const parts = []; const re = /_(\{[^}]*\}|[A-Za-z0-9])/g; let last = 0, mm;
+    while ((mm = re.exec(str))) { if (mm.index > last) parts.push([str.slice(last, mm.index), 0]); parts.push([mm[1].replace(/[{}]/g, ''), 1]); last = re.lastIndex; }
+    if (last < str.length) parts.push([str.slice(last), 0]);
+    const base = ctx.font, px = parseFloat((base.match(/([\d.]+)px/) || [0, 12])[1]), small = base.replace(/[\d.]+px/, (px * 0.72).toFixed(1) + 'px');
+    let tw = 0; parts.forEach(q => { ctx.font = q[1] ? small : base; q[2] = ctx.measureText(q[0]).width; tw += q[2]; });
+    const x0 = align === 'r' ? x - tw : align === 'c' ? x - tw / 2 : x;
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.4; ctx.strokeStyle = cssv('--card');
+    for (let pass = noHalo ? 1 : 0; pass < 2; pass++) { let cx = x0; parts.forEach(q => { ctx.font = q[1] ? small : base; const yy = y + (q[1] ? px * 0.28 : 0); if (pass) { ctx.fillStyle = col; ctx.fillText(q[0], cx, yy); } else ctx.strokeText(q[0], cx, yy); cx += q[2]; }); }
+    ctx.restore(); ctx.font = base; return tw;
+  }
+  // talajkitöltés: finom, eljárásos mintázat (homok: pöttyök, agyag: hullámok)
+  const PAT = {};
+  function soilPat(ctx, kind) {
+    const dark = isDark(), key = kind + (dark ? 'd' : 'l'); if (PAT[key]) return PAT[key];
+    const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
+    const base = kind === 's' ? (dark ? '#5f4f30' : '#e6cf9a') : kind === 'k' ? (dark ? '#573f2c' : '#cfa57d') : (dark ? '#4a4338' : '#c9bda3');
+    const ink = kind === 's' ? (dark ? '#8f7a4c' : '#b49257') : kind === 'k' ? (dark ? '#7b5a3f' : '#a27a55') : (dark ? '#6c6252' : '#a2957a');
+    g.fillStyle = base; g.fillRect(0, 0, 48, 48); g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 1;
+    let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    if (kind === 'k') for (let y = 6; y < 48; y += 12) { g.beginPath(); for (let x = -6; x <= 54; x += 12) { g.moveTo(x + (y % 24 ? 6 : 0), y); g.quadraticCurveTo(x + 3 + (y % 24 ? 6 : 0), y - 2.2, x + 7 + (y % 24 ? 6 : 0), y); } g.globalAlpha = 0.55; g.stroke(); }
+    else for (let i = 0; i < 26; i++) { g.globalAlpha = 0.35 + 0.4 * r(); g.beginPath(); g.arc(r() * 48, r() * 48, 0.6 + r() * 0.9, 0, 7); g.fill(); }
+    return (PAT[key] = ctx.createPattern(c, 'repeat'));
+  }
+  function arrow(ctx, x1, y1, x2, y2, col, lw) {
+    const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(6, (lw || 2) * 3.2);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hl * 0.7, y2 - Math.sin(a) * hl * 0.7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - Math.cos(a - 0.42) * hl, y2 - Math.sin(a - 0.42) * hl); ctx.lineTo(x2 - Math.cos(a + 0.42) * hl, y2 - Math.sin(a + 0.42) * hl); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function dim(ctx, x1, y1, x2, y2, label, col, side) {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    [[x1, y1], [x2, y2]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x - 4, y + 4); ctx.lineTo(x + 4, y - 4); ctx.lineWidth = 1.4; ctx.stroke(); });
+    ctx.font = F(600, 11.5, 1); const vert = Math.abs(x2 - x1) < Math.abs(y2 - y1);
+    if (vert) txt(ctx, label, (x1 + x2) / 2 + (side < 0 ? -11 : 11), (y1 + y2) / 2 + 4, col, side < 0 ? 'r' : 'l'); else txt(ctx, label, (x1 + x2) / 2, (y1 + y2) / 2 + (side < 0 ? -6 : 15), col, 'c');
+    ctx.restore();
+  }
+  const concrete = ctx => { const d = isDark(); return { fill: d ? '#8d918c' : '#c3c5c0', edge: d ? '#d5d9d3' : '#4b524d' }; };
+  const brick = (ctx, x, y, w, h) => {              // falazat: téglasorok
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = isDark() ? '#8a4a36' : '#b9593f'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = isDark() ? '#c9b7a6' : '#ead9c8'; ctx.lineWidth = 1; const rh = 7;
+    for (let r = 0, yy = y + h; yy > y - rh; yy -= rh, r++) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); for (let xx = x + (r % 2 ? 8 : 0); xx < x + w; xx += 16) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy - rh); ctx.stroke(); } }
+    ctx.restore(); ctx.strokeStyle = cssv('--ink-2'); ctx.lineWidth = 1.2; ctx.strokeRect(x, y, w, h);
+  };
+
+  /* ================= merev sávalap ================= */
+  const SOIL = { k: { c: 80, phi: 0, gamma: 19 }, s: { c: 0, phi: 32, gamma: 19 } };
+  const RG = { soil: 'k', B: 2, t: 1, lam: 0.2, eB: 0, th: true, lin: true };
+  const cache = {};
+  function rigidState(P, n) {
+    n = n || 61; const soil = SOIL[P.soil], e = P.eB * P.B;
+    const g = SZ.grid(P.B, n), lim = SZ.plimOf(soil, P.B, P.t, g.x);
+    const fk = `F${P.soil}|${P.B}|${P.t}|${n}`, Fm = cache[fk] || (cache[fk] = SZ.flexSoil(g.x, g.dx, P.B, lim, P.soil === 's'));
+    const f0 = `F0|${P.B}|${n}`, F0 = cache[f0] || (cache[f0] = SZ.flexSoil(g.x, g.dx, P.B, lim, false));
+    const rk = `R${P.soil}|${P.B}|${P.t}|${P.eB}|${n}`; const R = cache[rk] || (cache[rk] = SZ.Rmax(soil, P.B, P.t, e, Fm, n));
+    const V = P.lam * R;
+    const res = SZ.rigid({ B: P.B, n, F: Fm, plim: lim, V, e });
+    const th = SZ.rigid({ B: P.B, n, F: F0, V, e, free: true });
+    return { P, soil, e, R, V, lim, res, th, lin: SZ.linear(V, P.B, e), x: g.x, dx: g.dx, pavg: V / P.B };
+  }
+  function drawRigid(cv, S, o) {
+    o = o || {}; const mini = !!o.mini, P = S.P, col = C();
+    const { ctx, w, h } = mini ? prep(cv, 0.72, 150, 210) : prep(cv, 0.6, 300, 460);
+    const pxm = (mini ? 0.62 : 0.52) * w / (mini ? P.B : 3), cx = w / 2, vs = Math.min(pxm, mini ? 30 : 44);
+    const yG = mini ? h * 0.2 : h * 0.19, yB = yG + P.t * vs, hf = 0.55 * vs, x0 = cx - P.B / 2 * pxm, x1 = cx + P.B / 2 * pxm;
+    const X = xx => cx + xx * pxm;
+    // talaj
+    ctx.fillStyle = soilPat(ctx, P.soil); ctx.fillRect(0, yG, w, h - yG);
+    ctx.fillStyle = col.card; ctx.globalAlpha = 0.55; ctx.fillRect(0, yB, w, h - yB); ctx.globalAlpha = 1;       // a diagram mögött halványabb
+    ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, yG); ctx.lineTo(x0 - 2, yG); ctx.moveTo(x1 + 2, yG); ctx.lineTo(w, yG); ctx.stroke();
+    // alaptest (téglalap, vízszintes tetővel) és fal
+    const cc = concrete(ctx), wallW = Math.max(10, 0.38 * pxm), top = yB - hf;
+    ctx.fillStyle = cc.fill; ctx.fillRect(x0, top, x1 - x0, hf); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.5; ctx.strokeRect(x0, top, x1 - x0, hf);
+    brick(ctx, cx - wallW / 2, mini ? 6 : 12, wallW, top - (mini ? 6 : 12));
+    // diagram
+    const dTop = yB + 1, dH = h - dTop - (mini ? 10 : 34), pS = dH / (Math.max(...S.lim) * 1.06), Yp = p => dTop + Math.min(p * pS, dH + 6);
+    // a talaj helyi teherbírása (burkoló)
+    if (!mini) { ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = col.ink3; ctx.lineWidth = 1.3; ctx.beginPath(); S.x.forEach((xx, i) => { const y = Yp(S.lim[i]); i ? ctx.lineTo(X(xx), y) : ctx.moveTo(X(xx), y); }); ctx.stroke(); ctx.restore(); }
+    // valódi (gyakorlati) eloszlás
+    const p = S.res.p, n = p.length, hw = S.dx / 2 * pxm;
+    ctx.beginPath(); ctx.moveTo(x0, dTop);
+    for (let i = 0; i < n; i++) { const y = Yp(p[i]); ctx.lineTo(X(S.x[i]) - (i ? 0 : hw), y); if (i === n - 1) ctx.lineTo(x1, y); }
+    ctx.lineTo(x1, dTop); ctx.closePath();
+    const gr = ctx.createLinearGradient(0, dTop, 0, dTop + dH); gr.addColorStop(0, col.k + '55'); gr.addColorStop(1, col.k + 'cc'); ctx.fillStyle = gr; ctx.fill();
+    ctx.strokeStyle = col.k; ctx.lineWidth = 2.2; ctx.stroke();
+    // feszültségnyilak a talp alatt
+    ctx.globalAlpha = 0.75; for (let i = 2; i < n - 1; i += mini ? 5 : 4) { const y = Yp(p[i]); if (y - dTop > 14) arrow(ctx, X(S.x[i]), y - 3, X(S.x[i]), dTop + 3, col.k, 1.3); } ctx.globalAlpha = 1;
+    // megfolyt és elvált szakaszok a talp vonalán
+    for (let i = 0; i < n; i++) { const st = S.res.st[i]; if (!st) continue; ctx.strokeStyle = st === 1 ? col.bad : col.ink3; ctx.lineWidth = st === 1 ? 4 : 2; if (st === 2) ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(S.x[i]) - hw, dTop + 1); ctx.lineTo(X(S.x[i]) + hw, dTop + 1); ctx.stroke(); ctx.setLineDash([]); }
+    // elméleti (rugalmas) eloszlás
+    if (P.th && !mini || o.th) {
+      ctx.save(); ctx.beginPath(); ctx.rect(x0 - 2, dTop, x1 - x0 + 4, dH + 8); ctx.clip(); ctx.setLineDash([6, 4]); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.5; ctx.beginPath();
+      S.th.p.forEach((v, i) => { const y = dTop + Math.max(0, v) * pS; i ? ctx.lineTo(X(S.x[i]), y) : ctx.moveTo(X(S.x[i]), y); }); ctx.stroke(); ctx.restore();
+    }
+    // egyszerűsített, lineáris eloszlás
+    if (P.lin && !mini) {
+      const L = S.lin, sgn = S.e >= 0 ? 1 : -1; ctx.save(); ctx.setLineDash([9, 5]); ctx.strokeStyle = col.lime; ctx.lineWidth = 2.2; ctx.beginPath();
+      const xa = sgn > 0 ? x1 : x0, xb = sgn > 0 ? x1 - L.len * pxm : x0 + L.len * pxm;   // σ1 a teher felőli szélen
+      ctx.moveTo(xa, dTop); ctx.lineTo(xa, Yp(L.s1)); ctx.lineTo(xb, Yp(L.s2)); ctx.lineTo(xb, dTop); ctx.stroke(); ctx.restore();
+      ctx.font = F(600, 11.5, 1);
+      txt(ctx, `σ_1 = ${fmt(L.s1, 0)} kPa`, xa + (sgn > 0 ? 8 : -8), Math.min(Yp(L.s1), dTop + dH) + 4, col.lime, sgn > 0 ? 'l' : 'r');
+      if (L.kind !== 'egy') txt(ctx, L.s2 > 0.5 ? `σ_2 = ${fmt(L.s2, 0)} kPa` : 'σ_2 = 0', xb + (sgn > 0 ? -8 : 8), Math.max(Yp(L.s2), dTop + 12) + 4, col.lime, sgn > 0 ? 'r' : 'l');
+    }
+    if (mini) return;
+    // teher
+    const xe = X(S.e), aTop = 4, vLen = clamp(24 + 46 * P.lam, 26, 70);
+    arrow(ctx, xe, aTop, xe, aTop + vLen, col.bad, 3.2);
+    ctx.font = F(700, 13, 1); txt(ctx, `V = ${fmt(S.V, 0)} kN/m`, xe + (S.e > 0.02 ? 10 : wallW / 2 + 10), aTop + 14, col.bad, 'l');
+    if (S.e > 0.004) { ctx.strokeStyle = col.ink3; ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, aTop + 2); ctx.lineTo(cx, top); ctx.stroke(); ctx.setLineDash([]); dim(ctx, cx, aTop + vLen + 10, xe, aTop + vLen + 10, `e = ${fmt(S.e, 2)} m`, col.ink2, -1); }
+    // méretek
+    dim(ctx, x0, h - 12, x1, h - 12, `B = ${fmt(P.B, 2)} m`, col.ink2, -1);
+    if (P.t > 0.04) dim(ctx, x1 + 26, yG, x1 + 26, yB, `t = ${fmt(P.t, 2)} m`, col.ink2, 1);
+    ctx.font = F(500, 11, 0); txt(ctx, P.soil === 'k' ? 'cohesive soil' : 'coarse soil', 10, yG + 16, col.ink2, 'l');
+    txt(ctx, 'local bearing resistance of the ground', w - 10, Yp(S.lim[0]) < dTop + 20 ? dTop + dH - 4 : Yp(S.lim[0]) - 6, col.ink3, 'r');
+  }
+  function rgCaption(S) {
+    const p = S.res.p, n = p.length, mid = p[(n - 1) / 2] / S.pavg, yl = S.res.st.filter(v => v === 1).length / n, lift = S.res.st.filter(v => v === 2).length / n;
+    const edge = Math.max(p[0], p[n - 1]) / S.pavg, lam = S.P.lam;
+    let ph, cls, t;
+    if (S.P.eB > 0.004 && lift > 0.02) { ph = 'part of the base has lifted off'; cls = 'warn'; t = `Because of the large eccentricity, ${fmt(lift * 100, 0)} % of the foundation base does not work: there the ground cannot take tension.`; }
+    else if (S.P.soil === 's' && S.P.t < 0.06) { ph = lam > 0.8 ? 'close to failure: parabola' : 'parabolic shape'; cls = lam > 0.8 ? 'bad' : 'ok'; t = `At ground surface nothing supports the grains under the edges: the pressure there is zero. The peak is in the middle, ${fmt(Math.max(...p) / S.pavg, 2)} times the average.`; }
+    else if (yl < 0.12 && edge > 1.3) { ph = 'small load: saddle shape'; cls = 'ok'; t = `In the middle the pressure is ${fmt(mid, 2)} times the average and it increases towards the edges. Under the edges the ground has already yielded (red section), so the peak is finite.`; }
+    else if (lam < 0.8) { ph = 'increasing load: evening out'; cls = 'warn'; t = `The ground has yielded under ${fmt(yl * 100, 0)} % of the base: the peaks flatten and the load is redistributed inwards. In the middle the pressure is already ${fmt(mid, 2)} times the average.`; }
+    else { ph = 'close to failure'; cls = 'bad'; t = S.P.soil === 'k' ? 'The ground has yielded under almost the full width of the base: the distribution is nearly uniform and the only reserve left is in the middle.' : `The pressure has moved towards the middle: the distribution is convex and the peak is ${fmt(Math.max(...p) / S.pavg, 2)} times the average.`; }
+    return { ph, cls, t };
+  }
+  function rgOut() {
+    const S = rigidState(RG); SZS.rg = S;
+    setT($('#rgLamO'), `${fmt(RG.lam * 100, 0)} %`); setT($('#rgEO'), RG.eB < 0.0025 ? '0 (central)' : `${fmt(RG.eB, 3)} · ${RG.eB < 1 / 6 ? 'e < B/6' : 'e ≥ B/6'}`);
+    setT($('#rgBO'), `${fmt(RG.B, 2)} m`); setT($('#rgTO'), `${fmt(RG.t, 2)} m`);
+    const L = S.lin, cap = rgCaption(S), pv = $('#rgPhase'); const cn = 'verdict ' + cap.cls; if (pv.className !== cn) pv.className = cn; setT(pv, cap.ph); setH($('#rgCap'), cap.t);
+    const kind = { egy: 'uniform', trap: 'trapezoidal', har: 'triangular' }[L.kind];
+    setH($('#rgKpi'), `<div><small>Load and resistance</small><b>${fmt(S.V, 0)} / ${fmt(S.R, 0)} kN/m</b></div><div><small>Average contact pressure</small><b>${fmt(S.pavg, 0)} kPa</b></div><div><small>Largest real value</small><b>${fmt(Math.max(...S.res.p), 0)} kPa</b></div><div><small>Simplified: ${kind}</small><b>${fmt(L.s1, 0)} / ${fmt(L.s2, 0)} kPa</b></div>`);
+    if ($('#rgCv').offsetParent) drawRigid($('#rgCv'), S); emit('rg');
+  }
+  (function rgInit() {
+    if (!$('#rgCv')) return;
+    const c = C();
+    $('#rgLeg').innerHTML = `<span><i style="background:${'var(--k)'}"></i>real contact pressure</span><span><i style="background:var(--bad)"></i>yielded ground under the base</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink-2) 0 5px,transparent 5px 8px)"></i>theoretical (elastic)</span><span><i style="background:repeating-linear-gradient(90deg,var(--lime-ink,var(--lime)) 0 6px,transparent 6px 9px)"></i>simplified</span>`;
+    bindSeg($('#rgSoil'), v => { RG.soil = v; rgOut(); });
+    const bind = (id, key, f) => { const el = $(id); el.addEventListener('input', () => { RG[key] = f ? f(el) : +el.value; rangeFill(el); stop(); rgOut(); }); };
+    bind('#rgLam', 'lam'); bind('#rgE', 'eB'); bind('#rgB', 'B'); bind('#rgT', 't');
+    $('#rgTh').addEventListener('change', e => { RG.th = e.target.checked; rgOut(); });
+    $('#rgLin').addEventListener('change', e => { RG.lin = e.target.checked; rgOut(); });
+    let raf = 0, t0 = 0; const btn = $('#rgPlay');
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; setT(btn, '▶ Load up to failure'); } }
+    function step(now) { if (!t0) t0 = now; const u = (now - t0) / 16000; RG.lam = 0.05 + 0.93 * Math.min(1, u); const el = $('#rgLam'); el.value = RG.lam; rangeFill(el); rgOut(); if (u >= 1) { raf = 0; setT(btn, '▶ Load up to failure'); return; } raf = requestAnimationFrame(step); }
+    btn.addEventListener('click', () => { if (raf) { stop(); return; } t0 = 0; if (RG.lam > 0.95) RG.lam = 0.05; else t0 = performance.now() - (RG.lam - 0.05) / 0.93 * 16000; setT(btn, '❚❚ Pause'); raf = requestAnimationFrame(step); });
+    $('#rgReset').addEventListener('click', () => { stop(); RG.lam = 0.05; const el = $('#rgLam'); el.value = 0.05; rangeFill(el); rgOut(); });
+    onVisible($('#lab-talp'), rgOut, '600px');
+    window.addEventListener('themechange', () => { if (SZS.rg) rgOut(); });
+  })();
+
+  /* ================= hajlékony lemezsáv ================= */
+  const PL = { load: 'p5', h: 0.3, L: 20, Eoed: 60, rigidB: false };
+  const QAVG = 100;                                   // az átlagos talpfeszültség minden teheresetben 100 kPa
+  function plateLoads(P) {
+    const tot = QAVG * P.L, L = P.L;
+    if (P.load === 'q') return { q: QAVG, P: [] };
+    if (P.load === 'p1') return { P: [{ x: 0, P: tot }] };
+    if (P.load === 'p2') return { P: [{ x: -L / 4, P: tot / 2 }, { x: L / 4, P: tot / 2 }] };
+    return { P: [-0.4, -0.2, 0, 0.2, 0.4].map((f, i) => ({ x: f * L, P: tot * [0.15, 0.225, 0.25, 0.225, 0.15][i] })) };
+  }
+  function plateState(P, n) {
+    const ld = plateLoads(P), rb = P.rigidB && ld.P.length > 1;
+    const res = SZ.plate({ L: P.L, h: P.h, Eoed: P.Eoed * 1000, q: ld.q, P: ld.P, rigidB: rb, cap: 2.5 * QAVG, n: n || 81 });
+    const Ks = SZ.Ks(P.h, P.L, P.Eoed * 1000);
+    return { P, ld, rb, res, Ks, cls: SZ.KsClass(Ks), tot: QAVG * P.L };
+  }
+  function drawPlate(cv, S, o) {
+    o = o || {}; const mini = !!o.mini, P = S.P, R = S.res, col = C();
+    const { ctx, w, h } = mini ? prep(cv, 0.7, 150, 220) : prep(cv, 0.72, 340, 520);
+    const mL = mini ? 10 : 16, pw = w - 2 * mL, pxm = pw / P.L, X = xx => w / 2 + xx * pxm, n = R.x.length;
+    const yG = mini ? h * 0.36 : h * 0.26, th = clamp(P.h * (mini ? 9 : 14), 4, mini ? 26 : 44);
+    // lehajlás (nagyítva): a legkisebb süllyedéshez képest
+    const wmin = Math.min(...R.w), dwm = Math.max(...R.w) - wmin, kk = (mini ? 16 : 26) / Math.max(dwm, 0.025), dy = R.w.map(v => (v - wmin) * kk);
+    // talaj a lemez alatt, a lemez alakját követve
+    const yBase = i => yG + th + dy[i];
+    ctx.beginPath(); ctx.moveTo(0, yG + th * 0.5); ctx.lineTo(X(R.x[0]) - R.dx / 2 * pxm, yG + th * 0.5);
+    for (let i = 0; i < n; i++) ctx.lineTo(X(R.x[i]), yBase(i));
+    ctx.lineTo(X(R.x[n - 1]) + R.dx / 2 * pxm, yG + th * 0.5); ctx.lineTo(w, yG + th * 0.5); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = soilPat(ctx, 'k'); ctx.fill();
+    ctx.fillStyle = col.card; ctx.globalAlpha = 0.62; ctx.fillRect(0, yG + th + Math.max(...dy) + 6, w, h); ctx.globalAlpha = 1;   // a diagramok mögött halványabb
+    // lemez
+    const cc = concrete(ctx); ctx.beginPath();
+    for (let i = 0; i < n; i++) { const x = X(R.x[i]) + (i === 0 ? -R.dx / 2 * pxm : i === n - 1 ? R.dx / 2 * pxm : 0); i ? ctx.lineTo(x, yBase(i)) : ctx.moveTo(x, yBase(i)); }
+    for (let i = n - 1; i >= 0; i--) { const x = X(R.x[i]) + (i === 0 ? -R.dx / 2 * pxm : i === n - 1 ? R.dx / 2 * pxm : 0); ctx.lineTo(x, yBase(i) - th); }
+    ctx.closePath(); ctx.fillStyle = cc.fill; ctx.fill(); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.4; ctx.stroke();
+    const yTopAt = xx => { const f = (xx + P.L / 2) / R.dx - 0.5, i0 = clamp(Math.floor(f), 0, n - 2), t = clamp(f - i0, 0, 1); return yBase(i0) * (1 - t) + yBase(i0 + 1) * t - th; };
+    // terhek, falak, épület
+    const cols = S.ld.P, aTop = mini ? 4 : 8;
+    if (S.ld.q) { ctx.fillStyle = col.bad + '33'; ctx.strokeStyle = col.bad; ctx.lineWidth = 1.2; const y0 = yG - (mini ? 26 : 44); ctx.fillRect(X(-P.L / 2), y0, pw, 8); ctx.strokeRect(X(-P.L / 2), y0, pw, 8); for (let k = 0; k <= 12; k++) { const xx = -P.L / 2 + P.L * k / 12; arrow(ctx, X(xx), y0 + 8, X(xx), yTopAt(clamp(xx, -P.L / 2 + 0.01, P.L / 2 - 0.01)) - 2, col.bad, 1.4); } if (!mini) { ctx.font = F(700, 12, 1); txt(ctx, `q = ${fmt(QAVG, 0)} kPa`, w / 2, y0 - 6, col.bad, 'c'); } }
+    else {
+      const wallW = Math.max(6, 0.35 * pxm), yRoof = aTop + (mini ? 12 : 30);
+      if (S.rb) {                                     // merev épület: egybefüggő, merevített doboz
+        const xa = X(cols[0].x) - wallW / 2, xb = X(cols[cols.length - 1].x) + wallW / 2, yb = Math.min(...cols.map(c => yTopAt(c.x)));
+        ctx.fillStyle = col.k + '22'; ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.fillRect(xa, yRoof, xb - xa, yb - yRoof - 2); ctx.strokeRect(xa, yRoof, xb - xa, yb - yRoof - 2);
+        ctx.save(); ctx.beginPath(); ctx.rect(xa, yRoof, xb - xa, yb - yRoof - 2); ctx.clip(); ctx.strokeStyle = col.k + '66'; ctx.lineWidth = 1; for (let xx = xa - 200; xx < xb; xx += 14) { ctx.beginPath(); ctx.moveTo(xx, yb); ctx.lineTo(xx + (yb - yRoof), yRoof); ctx.stroke(); } ctx.restore();
+        if (!mini) { ctx.font = F(600, 12, 0); txt(ctx, 'rigid building', (xa + xb) / 2, yRoof + 16, col.k, 'c'); }
+      }
+      cols.forEach((c, i) => { const xw = X(c.x), yb = yTopAt(c.x); if (!S.rb) { brick(ctx, xw - wallW / 2, yRoof + 8, wallW, yb - yRoof - 8); } else { ctx.fillStyle = col.k; ctx.fillRect(xw - wallW / 2, yb - 8, wallW, 8); }
+        const Pv = R.Pc[i], len = clamp(10 + 30 * Pv / (S.tot / cols.length), 8, mini ? 20 : 44); if (Pv > 1) arrow(ctx, xw, yRoof - len + 6, xw, yRoof + 6, col.bad, clamp(1.2 + 2.2 * Pv / (S.tot / cols.length), 1.4, 4.6));
+        if (!mini) { ctx.font = F(600, 10.5, 1); txt(ctx, `${fmt(Pv, 0)} kN/m`, clamp(xw, mL + 30, w - mL - 30), aTop + 2, col.bad, 'c'); } });
+    }
+    // talpfeszültség-sáv
+    const b2 = yG + th + (mini ? 22 : 34), band2 = mini ? h - b2 - 8 : (h - b2) * 0.5 - 16, pS = band2 / (2.6 * QAVG);
+    ctx.beginPath(); ctx.moveTo(X(-P.L / 2), b2); for (let i = 0; i < n; i++) ctx.lineTo(X(R.x[i]) + (i === 0 ? -R.dx / 2 * pxm : i === n - 1 ? R.dx / 2 * pxm : 0), b2 + R.p[i] * pS); ctx.lineTo(X(P.L / 2), b2); ctx.closePath();
+    const gr = ctx.createLinearGradient(0, b2, 0, b2 + band2); gr.addColorStop(0, col.k + '55'); gr.addColorStop(1, col.k + 'cc'); ctx.fillStyle = gr; ctx.fill(); ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.stroke();
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(-P.L / 2), b2 + QAVG * pS); ctx.lineTo(X(P.L / 2), b2 + QAVG * pS); ctx.stroke(); ctx.setLineDash([]);
+    if (mini) return;
+    ctx.font = F(600, 11.5, 0); txt(ctx, 'contact pressure', mL, b2 - 6, col.k, 'l');
+    ctx.font = F(600, 11, 1); txt(ctx, `p_{avg} = ${QAVG} kPa`, w - mL, b2 + QAVG * pS - 5, col.ink2, 'r');
+    const im = R.p.indexOf(Math.max(...R.p)); txt(ctx, `${fmt(R.p[im], 0)} kPa`, clamp(X(R.x[im]), mL + 30, w - mL - 30), b2 + R.p[im] * pS + 14, col.k, 'c');
+    // nyomatéki ábra (a húzott oldalra rajzolva: pozitív nyomaték alul húz)
+    const b3 = b2 + band2 + 40, band3 = h - b3 - 12, Mref = 0.11 * S.tot * P.L, mS = band3 / Mref;
+    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-P.L / 2), b3); ctx.lineTo(X(P.L / 2), b3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(R.x[0]), b3); for (let i = 0; i < n; i++) ctx.lineTo(X(R.x[i]), b3 + clamp(R.M[i] * mS, -18, band3)); ctx.lineTo(X(R.x[n - 1]), b3); ctx.closePath();
+    ctx.fillStyle = col.warn + '44'; ctx.fill(); ctx.strokeStyle = col.warn; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = F(600, 11.5, 0); txt(ctx, 'bending moment in the raft', mL, b3 - 8, col.warn, 'l');
+    const iM = R.M.indexOf(Math.max(...R.M)); ctx.font = F(600, 11, 1); txt(ctx, `M_{max} = ${fmt(R.M[iM], 0)} kNm/m`, clamp(X(R.x[iM]), mL + 70, w - mL - 70), b3 + clamp(R.M[iM] * mS, 0, band3) + 14 > h - 4 ? h - 6 : b3 + R.M[iM] * mS + 14, col.warn, 'c');
+  }
+  const KSN = ['certainly rigid', 'taken as rigid', 'transitional', 'to be treated as flexible', 'certainly flexible'];
+  function plOut() {
+    const S = plateState(PL); SZS.pl = S;
+    setT($('#plHO'), `${fmt(PL.h, 2)} m`); setT($('#plLO'), `${fmt(PL.L, 1)} m`); setT($('#plEO'), `${fmt(PL.Eoed, 0)} MPa`);
+    const R = S.res, dw = (Math.max(...R.w) - Math.min(...R.w)) * 1000, pm = Math.max(...R.p), pn = Math.min(...R.p);
+    const kv = S.Ks >= 0.01 ? fmt(S.Ks, S.Ks >= 1 ? 1 : 3) : fmt(S.Ks, 4);
+    setH($('#plKpi'), `<div><small>Stiffness ratio</small><b>K<sub>s</sub> = ${kv}</b></div><div><small>Contact pressure (smallest–largest)</small><b>${fmt(pn, 0)}–${fmt(pm, 0)} kPa</b></div><div><small>Differential settlement of the raft</small><b>${fmt(dw, 1)} mm</b></div><div><small>Largest moment</small><b>${fmt(Math.max(...R.M), 0)} kNm/m</b></div>`);
+    const v = $('#plVerd'), cn = 'verdict ' + (S.cls <= 1 ? 'ok' : S.cls === 2 ? 'warn' : 'bad'); if (v.className !== cn) v.className = cn; setT(v, KSN[S.cls]);
+    // skála: 10⁻⁴ … 10 (logaritmikus)
+    const pos = clamp((Math.log10(S.Ks) + 4) / 5, 0, 1) * 100; const ptr = $('#plKs .ptr'); if (ptr && ptr.__p !== pos) { ptr.__p = pos; ptr.style.left = pos.toFixed(2) + '%'; }
+    $$('#plKs .z').forEach((z, i) => z.classList.toggle('on', 4 - i === S.cls));
+    const bld = $('#plBld'); const dis = S.ld.P.length < 2; $$('button', bld).forEach(b => { if (b.disabled !== dis) b.disabled = dis; });
+    if ($('#plCv').offsetParent) drawPlate($('#plCv'), S); emit('pl');
+  }
+  (function plInit() {
+    if (!$('#plCv')) return;
+    const ks = $('#plKs');
+    ks.innerHTML = '<div class="bar">' + [['&lt; 0,001', 'certainly flexible'], ['0.001–0.01', 'flexible'], ['0.01–0.1', 'transitional'], ['0.1–0.5', 'taken as rigid'], ['&gt; 0,5', 'certainly rigid']].map((z, i) => `<span class="z z${i}" style="flex:${[1, 1, 1, 0.699, 1.301][i]}"><b>${dc(z[0]).replace('–', '–</span><span>').replace(/^/, '<span>') + '</span>'}</b><small>${z[1]}</small></span>`).join('') + '<i class="ptr"></i></div>';
+    $('#plLeg').innerHTML = '<span><i style="background:var(--k)"></i>contact pressure</span><span><i style="background:var(--warn)"></i>bending moment</span><span><i style="background:var(--bad)"></i>load</span>';
+    bindSeg($('#plBld'), v => { PL.rigidB = v === '1'; stop(); plOut(); });
+    bindSeg($('#plLoad'), v => { PL.load = v; stop(); plOut(); });
+    const bind = (id, key) => { const el = $(id); el.addEventListener('input', () => { PL[key] = +el.value; rangeFill(el); stop(); plOut(); }); };
+    bind('#plH', 'h'); bind('#plL', 'L'); bind('#plE', 'Eoed');
+    let raf = 0, t0 = 0; const btn = $('#plPlay');
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; setT(btn, '▶ The raft gets thinner'); } }
+    function step(now) { if (!t0) t0 = now; const u = Math.min(1, (now - t0) / 14000); PL.h = Math.round(3 * Math.pow(0.2 / 3, smooth(u)) * 50) / 50; const el = $('#plH'); el.value = PL.h; rangeFill(el); plOut(); if (u >= 1) { raf = 0; setT(btn, '▶ The raft gets thinner'); return; } raf = requestAnimationFrame(step); }
+    btn.addEventListener('click', () => { if (raf) { stop(); return; } t0 = 0; setT(btn, '❚❚ Pause'); raf = requestAnimationFrame(step); });
+    onVisible($('#lab-lemez2'), plOut, '600px');
+    window.addEventListener('themechange', () => { if (SZS.pl) plOut(); });
+  })();
+
+  /* ================= kis ábrák (ábrasorozatok) ================= */
+  function mini1(cv) {
+      if (!cv.clientWidth) return; cv.__on = 1;
+      if (cv.id === 'szMiniR') return drawPlate(cv, plateState({ load: 'p2', h: 2.6, L: 12, Eoed: 20, rigidB: false }, 61), { mini: 1 });
+      if (cv.id === 'szMiniF') return drawPlate(cv, plateState({ load: 'p2', h: 0.25, L: 12, Eoed: 60, rigidB: false }, 61), { mini: 1 });
+      if (cv.dataset.rig) { const a = cv.dataset.rig.split(','); return drawRigid(cv, rigidState({ soil: a[0], B: 2, t: +a[1], lam: +a[2], eB: 0, th: false, lin: false }, 41), { mini: 1, th: a[0] === 'k' && +a[2] < 0.5 }); }
+      if (cv.dataset.pl) { const a = cv.dataset.pl.split(','); return drawPlate(cv, plateState({ load: 'p5', h: +a[0], L: 20, Eoed: 80, rigidB: a[1] === '1' }, 61), { mini: 1 }); }
+  }
+  const minis = () => $$('canvas.szmini', sec).forEach(cv => { if (cv.__on) mini1(cv); });
+  $$('canvas.szmini', sec).forEach(cv => onVisible(cv, () => mini1(cv), '500px'));
+  window.addEventListener('themechange', minis);
+
+  /* ================= egyszerűsített eloszlások (három eset) ================= */
+  $$('#szLin svg[data-lin]').forEach(svg => {
+    const kind = +svg.dataset.lin, { f } = soilDefs(svg), g = S('g', {}, svg), x0 = 60, x1 = 240, B = x1 - x0, cx = 150, yT = 74, yB = 104;
+    S('rect', { x: 0, y: 60, width: 300, height: 150, fill: f(kind === 0 ? 'homok' : 'agyag'), opacity: 0.4 }, g);
+    S('rect', { x: x0, y: yT, width: B, height: yB - yT, fill: f('beton'), style: 'stroke:var(--ink);stroke-width:1.5' }, g);
+    S('rect', { x: cx - 16, y: 30, width: 32, height: yT - 30, fill: f('tegla'), style: 'stroke:var(--ink-2);stroke-width:1.2' }, g);
+    const e = [0, B * 0.1, B * 0.27][kind], xe = cx + e, c = x1 - xe, s1 = [34, 54, 78][kind], s2 = [34, 14, 0][kind], len = kind === 2 ? 3 * c : B, xb = x1 - len;
+    S('path', { d: `M${x1} ${yB}V${yB + s1}L${xb} ${yB + s2}V${yB}Z`, style: 'fill:color-mix(in srgb,var(--k) 38%,transparent);stroke:var(--k);stroke-width:2' }, g);
+    for (let k = 0; k < 7; k++) { const xx = x1 - 6 - (len - 12) * k / 6, hh = s1 + (s2 - s1) * (x1 - xx) / len; if (hh > 12) S('line', { x1: xx, y1: yB + hh - 3, x2: xx, y2: yB + 5, style: 'stroke:var(--k);stroke-width:1.3', 'marker-end': f('arrk') }, g); }
+    S('line', { x1: xe, y1: 6, x2: xe, y2: yT - 34 + 26, style: 'stroke:var(--bad);stroke-width:3', 'marker-end': f('arrbad') }, g);
+    S('text', { x: xe + 8, y: 18, class: 't-b t-m', style: 'fill:var(--bad)', text: 'F' }, g);
+    if (kind) { S('line', { x1: cx, y1: 10, x2: cx, y2: yB, style: 'stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3' }, g); dimLine(g, cx, 26, xe, 26, 'e', { dy: -5 }); }
+    S('text', { x: x1 + 6, y: yB + s1, class: 't-s t-m t-halo t-hb', style: 'fill:var(--k)' }, g).innerHTML = 'σ<tspan dy="3" font-size="8">1</tspan>';
+    S('text', { x: xb - 6, y: yB + Math.max(s2, 10), 'text-anchor': 'end', class: 't-s t-m t-halo t-hb', style: 'fill:var(--k)' }, g).innerHTML = kind === 2 ? 'σ<tspan dy="3" font-size="8">2</tspan><tspan dy="-3"> = 0</tspan>' : 'σ<tspan dy="3" font-size="8">2</tspan>';
+    dimLine(g, x0, 196, x1, 196, 'B', { dy: -5 });
+    if (kind === 2) { dimLine(g, xb, 176, x1, 176, '3c', { dy: -5 }); dimLine(g, xe, 52, x1, 52, 'c', { dy: -5 }); }
+  });
+
+  /* ================= Winkler-rugók és valódi talaj ================= */
+  const WK = { q: 150, c: 10, b: 4 };
+  function wkOut() {
+    setT($('#wkQO'), `${fmt(WK.q, 0)} kPa`); setT($('#wkCO'), `${fmt(WK.c, 1)} MN/m³`); setT($('#wkWO'), `${fmt(WK.b, 2)} m`);
+    const e = WK.q / (WK.c * 1000), col = C(), cv = $('#wkCv'), { ctx, w, h } = prep(cv, 0.74, (cv.clientWidth || 600) < 460 ? 400 : 340, 520), nar = w < 460;
+    const view = nar ? 12 : 16, pxm = w / view, X = xx => w / 2 + xx * pxm, a = WK.b / 2;
+    // a féltér felszínének süllyedése egyenletes sávteherre; középen a rugómodellel egyező értékre skálázva
+    const g = x => -((x + a) * Math.log(Math.abs(x + a) || 1e-9) - (x - a) * Math.log(Math.abs(x - a) || 1e-9)), gr = g(13), sHS = x => e * (g(x) - gr) / (g(0) - gr);
+    const ex = Math.min(46, 46 * e / 0.03) / Math.max(e, 1e-9);     // px/m nagyítás: 30 mm → 46 px
+    const out1 = sHS(a + 1) * 1000;
+    const panel = (y0, ph, title, mode) => {
+      const yS = y0 + (nar ? 96 : 78), yBase = y0 + ph - 12;
+      ctx.font = F(700, 13, 0); txt(ctx, title, 12, y0 + 16, col.ink, 'l', 1);
+      const sAt = x => mode ? sHS(x) : (Math.abs(x) <= a ? e : 0);
+      if (mode) { ctx.beginPath(); ctx.moveTo(0, yS + sAt(-view / 2) * ex); for (let i = 0; i <= 160; i++) { const x = -view / 2 + view * i / 160; ctx.lineTo(X(x), yS + sAt(x) * ex); } ctx.lineTo(w, yBase + 12); ctx.lineTo(0, yBase + 12); ctx.closePath(); ctx.fillStyle = soilPat(ctx, 'k'); ctx.fill(); ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 2.5; ctx.beginPath(); for (let i = 0; i <= 160; i++) { const x = -view / 2 + view * i / 160; i ? ctx.lineTo(X(x), yS + sAt(x) * ex) : ctx.moveTo(X(x), yS + sAt(x) * ex); } ctx.stroke(); }
+      else {
+        ctx.fillStyle = col.ink3; ctx.fillRect(0, yBase, w, 4);
+        const ns = Math.round(view / 0.55); for (let k = 0; k < ns; k++) { const x = -view / 2 + (k + 0.5) * view / ns, yt = yS + sAt(x) * ex, on = Math.abs(x) <= a; ctx.strokeStyle = on ? col.k : col.ink3; ctx.lineWidth = on ? 1.8 : 1.3; ctx.beginPath(); ctx.moveTo(X(x), yt); const m = 9, zz = (yBase - yt - 8) / m; ctx.lineTo(X(x), yt + 4); for (let j = 0; j < m; j++) ctx.lineTo(X(x) + (j % 2 ? -5 : 5), yt + 4 + zz * (j + 0.5)); ctx.lineTo(X(x), yBase - 4); ctx.lineTo(X(x), yBase); ctx.stroke(); ctx.fillStyle = on ? col.k : col.ink3; ctx.fillRect(X(x) - view / ns * pxm * 0.42, yt - 3, view / ns * pxm * 0.84, 3); }
+      }
+      // eredeti felszín, teher
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, yS); ctx.lineTo(w, yS); ctx.stroke(); ctx.setLineDash([]);
+      const yq = yS + e * ex - (mode ? 0 : 3), hq = 14; ctx.fillStyle = col.bad + '33'; ctx.strokeStyle = col.bad; ctx.lineWidth = 1.2;
+      if (mode) { ctx.beginPath(); for (let i = 0; i <= 40; i++) { const x = -a + WK.b * i / 40; i ? ctx.lineTo(X(x), yS + sAt(x) * ex) : ctx.moveTo(X(x), yS + sAt(x) * ex); } for (let i = 40; i >= 0; i--) { const x = -a + WK.b * i / 40; ctx.lineTo(X(x), yS + sAt(x) * ex - hq); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      else { ctx.fillRect(X(-a), yq - hq, WK.b * pxm, hq); ctx.strokeRect(X(-a), yq - hq, WK.b * pxm, hq); }
+      for (let k = 0; k <= 6; k++) { const x = -a + WK.b * k / 6, yt = yS + sAt(x * 0.999) * ex - hq - (mode ? 0 : 3); arrow(ctx, X(x), y0 + (nar ? 48 : 30), X(x), yt - 1, col.bad, 1.5); }
+      ctx.font = F(700, 12, 1); txt(ctx, `σ = ${fmt(WK.q, 0)} kPa`, X(0), y0 + (nar ? 42 : 26), col.bad, 'c');
+      // süllyedés méretvonala középen és a sávon kívül
+      ctx.font = F(600, 11.5, 1);
+      const pill = (t, x, y, c) => { if (!mode) { const tw = ctx.measureText(t).width + 12; ctx.fillStyle = col.card; ctx.globalAlpha = 0.93; ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 12, tw, 17, 6); ctx.fill(); ctx.globalAlpha = 1; } txt(ctx, t, x, y, c, 'c'); };
+      pill(`e = ${fmt(e * 1000, 1)} mm`, X(0), yS + e * ex + 20, col.k);
+      const xo = a + 1; if (X(xo) < w - 40) pill(mode ? `${fmt(out1, 1)} mm` : '0 mm', X(xo), yS + sAt(xo) * ex + 20, col.ink2);
+    };
+    const ph = (h - 8) / 2; panel(0, ph, 'Winkler spring model', 0);
+    ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, ph + 4); ctx.lineTo(w, ph + 4); ctx.stroke();
+    panel(ph + 8, ph, 'Real ground (elastic half-space)', 1);
+    setH($('#wkKpi'), `<div><small>Settlement under the load</small><b>e = σ / c = ${fmt(e * 1000, 1)} mm</b></div><div><small>1 m beside the strip: springs</small><b>0 mm</b></div><div><small>1 m beside the strip: real ground</small><b>${fmt(out1, 1)} mm</b></div>`);
+    setH($('#wkNote'), 'The springs compress only under the load; beside the strip the surface stays where it was. Real ground also bends down beside the load, and the middle of the strip settles more than its edge. The settlement in the middle is the same in both pictures: the spring constant has been matched to it.');
+  }
+  (function wkInit() {
+    if (!$('#wkCv')) return;
+    [['#wkQ', 'q'], ['#wkC', 'c'], ['#wkW', 'b']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { WK[key] = +el.value; rangeFill(el); wkOut(); }); });
+    onVisible($('#lab-winkler'), wkOut, '600px'); window.addEventListener('themechange', () => { if ($('#wkCv').width > 300 || $('#wkKpi').__h) wkOut(); });
+  })();
+
+  /* ================= ágyazási tényező ================= */
+  const BD = { u: 0.33, q: 150, Eoed: 12, imp: false };
+  const Bof = u => Math.round(0.5 * Math.pow(60, u) * 20) / 20, Bsm = u => 0.5 * Math.pow(60, u);
+  function bdOut() {
+    const B = Bof(BD.u), o = { B, q: BD.q, Eoed: BD.Eoed * 1000 }, r0 = SZ.bedding(o), r = BD.imp ? SZ.bedding(Object.assign({ impr: { depth: 2, fac: 4 } }, o)) : r0, col = C();
+    setT($('#bdBO'), `${fmt(B, 2)} m`); setT($('#bdQO'), `${fmt(BD.q, 0)} kPa`); setT($('#bdEO'), `${fmt(BD.Eoed, 0)} MPa`);
+    const cv = $('#bdCv'), nar = (cv.clientWidth || 600) < 460, { ctx, w, h } = prep(cv, nar ? 1.6 : 0.66, nar ? 470 : 330, nar ? 600 : 500), hS = nar ? Math.round(h * 0.56) : h;
+    // bal: metszet a határmélységgel és a feszültségek mélység szerinti ábrájával
+    const sw = nar ? w : w * 0.6, D = 1, zMax = Math.max(8, r.m0 * 1.22 + D), Wv = Math.max(8, 2.3 * B), sc = Math.min((sw - 24) / Wv, (hS - 44) / zMax), cx = sw * 0.42, yG = 30, Y = z => yG + (D + z) * sc;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, hS); ctx.clip();
+    ctx.fillStyle = soilPat(ctx, 'k'); ctx.fillRect(0, yG, sw, hS - yG); ctx.fillStyle = col.card; ctx.globalAlpha = 0.45; ctx.fillRect(0, yG, sw, hS - yG); ctx.globalAlpha = 1;
+    if (BD.imp) { ctx.fillStyle = soilPat(ctx, 's'); const xa = cx - B / 2 * sc - 0.6 * sc, xb = cx + B / 2 * sc + 0.6 * sc; ctx.fillRect(xa, Y(0), xb - xa, 2 * sc); ctx.strokeStyle = col.ok; ctx.lineWidth = 1.5; ctx.strokeRect(xa, Y(0), xb - xa, 2 * sc); }
+    // az összenyomódó zóna a határmélységig
+    ctx.fillStyle = col.k + '2e'; ctx.fillRect(cx - B / 2 * sc, Y(0), B * sc, r.m0 * sc);
+    ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, yG); ctx.lineTo(sw, yG); ctx.stroke();
+    const cc = concrete(ctx), hf = Math.max(5, 0.5 * sc); ctx.fillStyle = cc.fill; ctx.fillRect(cx - B / 2 * sc, Y(0) - hf, B * sc, hf); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.4; ctx.strokeRect(cx - B / 2 * sc, Y(0) - hf, B * sc, hf);
+    for (let k = 0; k <= 4; k++) { const xx = cx - B / 2 * sc + B * sc * k / 4; arrow(ctx, xx, 6, xx, Y(0) - hf - 1, col.bad, 1.4); }
+    // határmélység
+    ctx.setLineDash([8, 5]); ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(6, Y(r.m0)); ctx.lineTo(sw - 6, Y(r.m0)); ctx.stroke(); ctx.setLineDash([]);
+    // feszültségek a tengelyben: Δσ_z (teher) és 0,2·σ_0 (az önsúlyfeszültség ötöde)
+    const xs = cx + B / 2 * sc + 14, sS = Math.min(sw - xs - 10, 150) / BD.q;
+    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xs, Y(0)); ctx.lineTo(xs, Y(zMax - D)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xs, Y(0)); ctx.lineTo(xs + BD.q * sS, Y(0)); for (let z = 0.05; z < zMax; z += 0.1) ctx.lineTo(xs + r.sz(z) * sS, Y(z)); ctx.lineTo(xs, Y(zMax)); ctx.closePath(); ctx.fillStyle = col.bad + '26'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(xs + BD.q * sS, Y(0)); for (let z = 0.05; z < zMax; z += 0.1) ctx.lineTo(xs + r.sz(z) * sS, Y(z)); ctx.strokeStyle = col.bad; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xs + 0.2 * 19 * D * sS, Y(0)); ctx.lineTo(xs + 0.2 * 19 * zMax * sS, Y(zMax - D)); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(xs + r.sz(r.m0) * sS, Y(r.m0), 4.5, 0, 7); ctx.fillStyle = col.k; ctx.fill();
+    ctx.restore();
+    ctx.font = F(600, 11.5, 1); txt(ctx, `influence depth: m_0 = ${fmt(r.m0, 1)} m`, 10, Y(r.m0) - 7, col.k, 'l');
+    txt(ctx, 'Δσ_z', Math.min(xs + BD.q * sS + 6, sw - 36), Y(0) + 14, col.bad, 'l'); txt(ctx, dc('0.2·σ_0'), Math.min(xs + 0.2 * 19 * zMax * sS + 4, sw - 50), Y(zMax - D) - 6, col.ink2, 'l');
+    ctx.font = F(600, 11.5, 1); txt(ctx, `B = ${fmt(B, 2)} m`, clamp(cx, 46, sw - 46), Y(0) + 16, col.ink, 'c');
+    // jobb: c az alapszélesség függvényében (logaritmikus B-tengely)
+    const gx0 = nar ? 46 : sw + 46, gx1 = w - 12, gy0 = nar ? hS + 34 : 26, gy1 = h - 34, cu = u => { const bb = Bsm(u), o2 = { B: bb, q: BD.q, Eoed: BD.Eoed * 1000 }; return [SZ.bedding(o2).c / 1000, SZ.bedding(Object.assign({ impr: { depth: 2, fac: 4 } }, o2)).c / 1000]; };
+    const key = `${BD.q}|${BD.Eoed}`; if (bdOut.key !== key) { bdOut.key = key; bdOut.curve = []; for (let i = 0; i <= 40; i++) bdOut.curve.push(cu(i / 40)); }
+    const cmax = Math.max(...bdOut.curve.map(v => BD.imp ? v[1] : v[0])) * 1.08, GX = u => gx0 + (gx1 - gx0) * u, GY = c => gy1 - (gy1 - gy0) * Math.min(1, c / cmax);
+    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+    ctx.font = F(500, 10.5, 1); [0.5, 1, 2, 5, 10, 30].forEach(bb => { const u = Math.log(bb / 0.5) / Math.log(60); ctx.strokeStyle = col.line; ctx.beginPath(); ctx.moveTo(GX(u), gy1); ctx.lineTo(GX(u), gy1 + 4); ctx.stroke(); txt(ctx, String(bb).replace('.', EN ? '.' : ','), GX(u), gy1 + 16, col.ink3, 'c', 1); });
+    [0, 0.5, 1].forEach(fr => { const cvv = cmax * fr / 1.08; txt(ctx, fmt(cvv, cvv < 10 ? 1 : 0), gx0 - 6, GY(cvv) + 4, col.ink3, 'r', 1); });
+    const line = (ix, c2, dash) => { ctx.beginPath(); bdOut.curve.forEach((v, i) => { i ? ctx.lineTo(GX(i / 40), GY(v[ix])) : ctx.moveTo(GX(i / 40), GY(v[ix])); }); ctx.strokeStyle = c2; ctx.lineWidth = 2.2; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+    if (BD.imp) { line(0, col.ink3, [5, 4]); line(1, col.ok); } else line(0, col.k);
+    ctx.beginPath(); ctx.arc(GX(BD.u), GY(r.c / 1000), 6, 0, 7); ctx.fillStyle = BD.imp ? col.ok : col.k; ctx.fill(); ctx.strokeStyle = col.card; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = F(600, 11.5, 0); txt(ctx, 'c, MN/m³', gx0 - 34, gy0 - 10, col.ink2, 'l'); txt(ctx, 'B, m →', gx1, gy1 + 30, col.ink2, 'r');
+    ctx.font = F(700, 12, 1); txt(ctx, `${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)}`, clamp(GX(BD.u) + 10, gx0 + 20, gx1 - 30), GY(r.c / 1000) - 10, BD.imp ? col.ok : col.k, 'l');
+    setH($('#bdKpi'), `<div><small>Influence depth</small><b>m<sub>0</sub> = ${fmt(r.m0, 1)} m</b></div><div><small>Settlement</small><b>s = ${fmt(r.s * 1000, 0)} mm</b></div><div><small>Modulus of subgrade reaction</small><b>c = σ / s = ${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)} MN/m³</b></div>`);
+    setH($('#bdNote'), BD.imp ? `Replacing the top 2 m multiplies the modulus of subgrade reaction by ${fmt(r.c / r0.c, 2)}. ${r.c / r0.c > 1.5 ? 'Under a narrow foundation most of the influence depth falls within the improved zone, so it matters a lot.' : 'Under a wide foundation most of the settlement comes from the deeper, untouched layers, so it hardly matters.'}` : 'The influence depth is where the stress Δσ<sub>z</sub> caused by the load falls to one fifth of the overburden stress. The settlement is summed down to this depth; the modulus of subgrade reaction is the ratio of the contact pressure to the settlement.');
+  }
+  (function bdInit() {
+    if (!$('#bdCv')) return;
+    [['#bdB', 'u'], ['#bdQ', 'q'], ['#bdE', 'Eoed']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { BD[key] = +el.value; rangeFill(el); bdOut(); }); });
+    $('#bdImp').addEventListener('change', e => { BD.imp = e.target.checked; bdOut(); });
+    onVisible($('#lab-agyazas'), bdOut, '600px'); window.addEventListener('themechange', () => { if ($('#bdKpi').__h) bdOut(); });
+  })();
+
+  /* ================= magasságtervező ================= */
+  const MGC = [
+    { v: 'a', t: 'Plain concrete, dense coarse or stiff fine soil', r: 2, kh: '1 : 2', soil: 'kavics', rc: 0 },
+    { v: 'b', t: 'Plain concrete, coarse or firm fine soil', r: 1.5, kh: '1 : 1.5', soil: 'homok', rc: 0 },
+    { v: 'c', t: 'Plain concrete, ground of low bearing resistance', r: 1, kh: '1 : 1', soil: 'iszap', rc: 0 },
+    { v: 'd', t: 'Lightly reinforced concrete, reinforced for local bearing', r: 0.75, kh: 'intermediate', soil: 'homok', rc: 1 },
+    { v: 'e', t: 'Reinforced concrete footing in bending', r: 0.5, kh: '2 : 1', soil: 'homok', rc: 2 }
+  ];
+  const MG = { c: 'a', B: 1.2, b: 0.38 };
+  function mgOut() {
+    const K = MGC.find(x => x.v === MG.c), k = Math.max(0, (MG.B - MG.b) / 2), up5 = v => Math.ceil(v * 20 - 1e-9) / 20;
+    let hh = up5(K.r * k), note = ''; const minH = K.rc === 2 ? Math.max(0.3, up5(MG.B / 10)) : 0.5;
+    if (hh < minH) { hh = minH; note = K.rc === 2 ? 'here the minimum detailing depth governs' : 'here the minimum footing depth (50 cm) governs'; }
+    SZS.mg = { K, k, h: hh, B: MG.B, b: MG.b };
+    setT($('#mgBO'), `${fmt(MG.B * 100, 0)} cm`); setT($('#mgbO'), `${fmt(MG.b * 100, 0)} cm`);
+    setH($('#mgKpi'), `<div><small>Projection</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Ratio</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Footing depth</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Concrete</small><b>at least ${K.rc ? 'C16/20' : 'C12/15'}</b></div>`);
+    const v = $('#mgVerd'), cn = 'verdict ' + (K.rc ? 'warn' : 'ok'); if (v.className !== cn) v.className = cn;
+    setH(v, `<span>${K.rc === 2 ? 'Starting value: the final depth and the reinforcement have to be designed for bending and shear.' : K.rc === 1 ? 'A depth between that of the plain and the reinforced concrete footing; the reinforcement follows from the local bearing pressure.' : `Plain concrete: h = ${fmt(K.r, K.r % 1 ? 1 : 0)} · k.`}${note ? ' Note: ' + note + '.' : ''}</span>`);
+    // rajz
+    const svg = $('#mgSvg'); svg.innerHTML = ''; const { f } = soilDefs(svg), g = S('g', {}, svg), W = 720, cx = 330, yG = 120;
+    const sc = Math.min(230, 520 / MG.B, 230 / hh), Bp = MG.B * sc, bp = MG.b * sc, hp = hh * sc, kp = k * sc, yT = yG + 26, yB = yT + hp, x0 = cx - Bp / 2, x1 = cx + Bp / 2;
+    S('rect', { x: 0, y: yG, width: W, height: 440 - yG, fill: f(K.soil), opacity: 0.5 }, g);
+    S('line', { x1: 0, y1: yG, x2: W, y2: yG, stroke: '#3d5a1f', 'stroke-width': 3 }, g);
+    S('rect', { x: cx - bp / 2, y: 30, width: bp, height: yT - 30, fill: f('tegla'), style: 'stroke:var(--ink);stroke-width:1.5' }, g);
+    S('rect', { x: x0, y: yT, width: Bp, height: hp, fill: f('beton'), style: 'stroke:var(--ink);stroke-width:2' }, g);
+    if (K.rc) { for (let i = 0; i < Math.max(4, Math.round(Bp / 34)); i++) S('circle', { cx: x0 + 14 + (Bp - 28) * i / (Math.max(4, Math.round(Bp / 34)) - 1), cy: yB - 12, r: 3.2, style: 'fill:var(--ink)' }, g); S('line', { x1: x0 + 8, y1: yB - 18, x2: x1 - 8, y2: yB - 18, style: 'stroke:var(--ink);stroke-width:2.4' }, g); }
+    // mértékadó keresztmetszet a fal síkjában
+    S('line', { x1: cx + bp / 2, y1: yT - 16, x2: cx + bp / 2, y2: yB + 16, style: 'stroke:var(--bad);stroke-width:1.6;stroke-dasharray:7 4' }, g);
+    S('text', { x: cx + bp / 2 + 8, y: yT + 18, class: 't-s t-halo t-hb', style: 'fill:var(--bad)', text: 'critical section' }, g);
+    // talpfeszültség alulról
+    const nA = Math.max(5, Math.round(Bp / 46)); for (let i = 0; i < nA; i++) { const xx = x0 + 10 + (Bp - 20) * i / (nA - 1); S('line', { x1: xx, y1: yB + 44, x2: xx, y2: yB + 6, style: 'stroke:var(--k);stroke-width:1.6', 'marker-end': f('arrk') }, g); }
+    S('line', { x1: x0, y1: yB + 44, x2: x1, y2: yB + 44, style: 'stroke:var(--k);stroke-width:1.6' }, g);
+    S('text', { x: x0 - 8, y: yB + 34, 'text-anchor': 'end', class: 't-s t-halo t-hb', style: 'fill:var(--k)', text: 'contact pressure' }, g);
+    dimLine(g, x0, yB + 70, x1, yB + 70, `B = ${fmt(MG.B * 100, 0)} cm`, { dy: 16 });
+    if (kp > 26) dimLine(g, cx + bp / 2, yT - 40, x1, yT - 40, `k = ${fmt(k * 100, 0)} cm`, { dy: -6 });
+    dimLine(g, cx - bp / 2, 20, cx + bp / 2, 20, `b = ${fmt(MG.b * 100, 0)} cm`, { dy: -6 });
+    dimLine(g, x1 + 30, yT, x1 + 30, yB, `h = ${fmt(hh * 100, 0)} cm`, { dx: 9 });
+    emit('mg');
+  }
+  (function mgInit() {
+    if (!$('#mgSvg')) return;
+    const box = $('#mgCase'); MGC.forEach(c => { const b = H('button', { type: 'button', text: c.t }, box); b.dataset.v = c.v; if (c.v === MG.c) b.classList.add('on'); });
+    bindSeg(box, v => { MG.c = v; mgOut(); });
+    [['#mgB', 'B'], ['#mgb', 'b']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { MG[key] = +el.value; rangeFill(el); mgOut(); }); });
+    mgOut();
+  })();
+
+  // nézetváltó: 3D modell vagy 2D metszet (a 3D nézetet az s3d_szerk.js kapcsolja be, ha a WebGL elérhető)
+  function setView(lab, v) {
+    const d3 = $('#' + lab + '3d'), d2 = $('#' + lab + '2dWrap'); if (!d3 || !d2) return;
+    d3.style.display = v === '3d' ? '' : 'none'; d2.style.display = v === '2d' ? '' : 'none'; setSeg($('#' + lab + 'View'), v);
+    if (v === '2d') ({ rg: rgOut, pl: plOut, mg: mgOut })[lab](); else emit(lab);
+  }
+  window.SZVIEW = setView;
+  $$('.szview', sec).forEach(seg => bindSeg(seg, v => setView(seg.dataset.lab, v)));
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (SZS.rg) rgOut(); if (SZS.pl) plOut(); if ($('#wkKpi').__h) wkOut(); if ($('#bdKpi').__h) bdOut(); minis(); }, 150); });
+});
+onReady(() => renderQuiz($('#quiz7'), QUIZ.q7));
+
+</script>
+<script>
 /* ===== 07 – Teszt és fogalomtár: rendező játék, 40 igaz/hamis állítás, fogalomtár ===== */
 const shuffleArr = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -5630,6 +6602,141 @@ function initToro3D(container) {
     const x = document.getElementById('tmXray');
     if (x) { x.addEventListener('change', () => T.setX(x.checked)); T.setX(x.checked); }
   });
+})();
+
+/* ===== 3D: szerkezeti méretezés – talpfeszültség-test a merev sávalap és a lemez alatt, magassági méretezés ===== */
+(function szerk3D() {
+  if (typeof SZS === 'undefined') return;
+  const sec = document.getElementById('szerk'); if (!sec) return;
+  const KCOL = () => new THREE.Color(cssv('--k', sec) || '#8b46b3');
+  // hasáb két törtvonal (felső és alsó) között, a z irányban kihúzva; col: csúcsonkénti szín (0..1 érték a magasság szerint)
+  function prism(xs, yTop, yBot, z0, z1, mat, shade) {
+    const n = xs.length, pos = [], colr = [], idx = [], c0 = new THREE.Color(), base = shade ? shade.base : null;
+    const push = (x, y, z, t) => { pos.push(x, y, z); if (base) { c0.copy(base).lerp(shade.to, t); colr.push(c0.r, c0.g, c0.b); } };
+    const tOf = i => shade ? clamp((yTop[i] - yBot[i]) / shade.max, 0, 1) : 0;
+    for (let i = 0; i < n; i++) { push(xs[i], yTop[i], z0, 0.15); push(xs[i], yBot[i], z0, tOf(i)); push(xs[i], yTop[i], z1, 0.15); push(xs[i], yBot[i], z1, tOf(i)); }
+    for (let i = 0; i < n - 1; i++) { const a = i * 4, b = a + 4;
+      idx.push(a, a + 1, b + 1, a, b + 1, b);             // elöl
+      idx.push(a + 2, b + 3, a + 3, a + 2, b + 2, b + 3); // hátul
+      idx.push(a + 1, a + 3, b + 3, a + 1, b + 3, b + 1); // alul
+      idx.push(a, b + 2, a + 2, a, b, b + 2);             // felül
+    }
+    idx.push(0, 2, 3, 0, 3, 1); const e = (n - 1) * 4; idx.push(e, e + 1, e + 3, e, e + 3, e + 2);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); if (base) g.setAttribute('color', new THREE.Float32BufferAttribute(colr, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.castShadow = false; m.receiveShadow = false; return m;
+  }
+  const outline = (xs, ys, z, color, dashed) => { const pts = xs.map((x, i) => new THREE.Vector3(x, ys[i], z)); const g = new THREE.BufferGeometry().setFromPoints(pts); const l = new THREE.Line(g, dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.12, gapSize: 0.09 }) : new THREE.LineBasicMaterial({ color })); if (dashed) l.computeLineDistances(); return l; };
+  const pressMat = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.05, transparent: true, opacity: 0.93, side: THREE.DoubleSide, emissive: KCOL(), emissiveIntensity: 0.12 });
+  const shadeOf = max => { const k = KCOL(); return { base: k.clone().lerp(new THREE.Color(0xffffff), 0.55), to: k.clone().multiplyScalar(0.85), max }; };
+  const concMat = (rx, ry) => stdMat(0xffffff, { map: matTex('beton', [rx || 2, ry || 1]) });
+  const brickMat = (rx, ry) => stdMat(0xffffff, { map: matTex('tegla', [Math.max(1, Math.round(rx)), Math.max(1, Math.round(ry))]) });
+
+  function mount(lab, opt, buildStatic, buildDyn, keyOf) {
+    const el = document.getElementById(lab + '3d'), host = document.getElementById('lab-' + opt.host); if (!el || !host) return;
+    let st = null, stat = null, dyn = null, key = '', raf = 0, dead = false;
+    function ensure() {
+      if (st || dead) return !!st;
+      try { el.style.display = ''; st = makeStage(el, Object.assign({ shadows: false, minDist: 2, maxDist: 60, maxPolar: Math.PI * 0.6, fitAspect: 1.35 }, opt.stage)); }
+      catch (e) { dead = true; el.style.display = 'none'; return false; }
+      stat = new THREE.Group(); dyn = new THREE.Group(); st.scene.add(stat, dyn); st.L = {};
+      if (typeof window.SZVIEW === 'function') window.SZVIEW(lab, '3d');
+      return true;
+    }
+    function build() {
+      raf = 0; const S = SZS[lab]; if (!S || !st || el.style.display === 'none') return;
+      const k = keyOf(S) + '|' + (isDark() ? 'd' : 'l');
+      if (k !== key) { key = k; disposeGroup(stat); buildStatic(S, stat, st); }
+      disposeGroup(dyn); buildDyn(S, dyn, st); st.kick(); st.renderer.render(st.scene, st.camera);
+    }
+    const req = () => { if (!raf) raf = requestAnimationFrame(build); };
+    onVisible(host, () => { if (ensure()) req(); }, '500px');
+    window.addEventListener('szerk', e => { if (e.detail && e.detail.lab === lab && st) req(); });
+    window.addEventListener('themechange', () => { if (st) req(); });
+  }
+  const lbl = (st, id, text, cls, x, y, z) => { const L = st.L[id] || (st.L[id] = st.label(text, cls, [x, y, z])); L.set(text); L.pos.set(x, y, z); L.show = true; return L; };
+  const hide = (st, ids) => ids.forEach(id => { if (st.L[id]) st.L[id].show = false; });
+
+  /* ---- merev sávalap ---- */
+  mount('rg', { host: 'talp', stage: { pos: [5.6, 2.3, 8.2], target: [0, -1.1, -1.6] } },
+    (S, g) => {
+      const P = S.P, W = 3.4, Hd = 3.3, Lz = 3.6, kind = P.soil === 'k' ? 'agyag' : 'homok';
+      g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], -W, W, -Lz, 0, { opacity: 0.5 }));
+      const hf = 0.5, yB = -P.t, fb = boxAt(P.B, hf, Lz + 0.04, 0, yB + hf / 2, -Lz / 2, concMat(2, 1)); edges(fb, 0x1b221e, 0.4); g.add(fb);
+      const wh = 1.25 - (yB + hf), wl = boxAt(0.38, wh, Lz + 0.04, 0, yB + hf + wh / 2, -Lz / 2, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
+    },
+    (S, g, st) => {
+      const P = S.P, Lz = 3.6, yB = -P.t, ks = 1.9 / Math.max(...S.lim), n = S.x.length, hw = S.dx / 2;
+      const xs = [-P.B / 2], pp = [S.res.p[0]]; for (let i = 0; i < n; i++) { xs.push(S.x[i]); pp.push(S.res.p[i]); } xs.push(P.B / 2); pp.push(S.res.p[n - 1]);
+      const top = xs.map(() => yB - 0.004), bot = pp.map(v => yB - 0.004 - v * ks);
+      g.add(prism(xs, top, bot, 0.02, -Lz, pressMat(), shadeOf(1.9)));
+      g.add(outline(xs, bot, 0.03, 0x1b221e));
+      g.add(outline(S.x, S.lim.map(v => yB - Math.min(v * ks, 2.3)), 0.035, isDark() ? 0xd0d6d0 : 0x47524b, true));
+      // megfolyt szakaszok a talp élén
+      const red = new THREE.MeshBasicMaterial({ color: 0xd23f2a });
+      for (let i = 0; i < n; i++) if (S.res.st[i] === 1) { const m = new THREE.Mesh(new THREE.BoxGeometry(S.dx, 0.05, 0.08), red); m.position.set(S.x[i], yB - 0.02, 0.06); g.add(m); }
+      const len = 0.6 + 0.9 * P.lam, ar = arrow3(len, 0xd23f2a, 0.07); ar.position.set(S.e, 1.3, -Lz / 2); g.add(ar);
+      lbl(st, 'v', `V = ${fmt(S.V, 0)} kN/m`, 'bad', S.e + 0.9, 1.45 + len * 0.5, -Lz / 2);
+      const im = S.res.p.indexOf(Math.max(...S.res.p));
+      lbl(st, 'p', `contact pressure: at most ${fmt(S.res.p[im], 0)} kPa`, 'k', S.x[im], yB - S.res.p[im] * ks - 0.25, 0.1);
+    },
+    S => `${S.P.soil}|${S.P.B}|${S.P.t}`);
+
+  /* ---- hajlékony lemez ---- */
+  mount('pl', { host: 'lemez2', stage: { pos: [8.5, 5.2, 14.5], target: [0, -0.9, -2.6], fitAspect: 1.5 } },
+    (S, g) => { g.add(soilBlock([{ kind: 'agyag', top: -0.02, bot: -4.6, topColor: 1 }], -7.6, 7.6, -5.2, 0, { opacity: 0.5 })); },
+    (S, g, st) => {
+      const P = S.P, R = S.res, sc = 12.4 / P.L, Lz = 5.2, n = R.x.length, th = Math.max(0.08, P.h * sc);
+      const wmin = Math.min(...R.w), dwm = Math.max(...R.w) - wmin, kk = 0.55 / Math.max(dwm, 0.025);
+      const xs = [], yb = [];
+      for (let i = 0; i < n; i++) { const x = (R.x[i] + (i === 0 ? -R.dx / 2 : i === n - 1 ? R.dx / 2 : 0)) * sc; xs.push(x); yb.push(-0.02 - (R.w[i] - wmin) * kk); }
+      const slab = prism(xs, yb.map(v => v + th), yb, 0.03, -Lz - 0.03, concMat(6, 2)); g.add(slab);
+      g.add(outline(xs, yb.map(v => v + th), 0.04, 0x1b221e)); g.add(outline(xs, yb, 0.04, 0x1b221e));
+      const kp = 1.7 / 260, bot = yb.map((v, i) => v - 0.006 - R.p[i] * kp);
+      g.add(prism(xs, yb.map(v => v - 0.006), bot, 0.02, -Lz, pressMat(), shadeOf(1.7)));
+      g.add(outline(xs, bot, 0.03, 0x1b221e));
+      g.add(outline([xs[0], xs[n - 1]], [yb[0] - 0.006 - 100 * kp, yb[n - 1] - 0.006 - 100 * kp], 0.05, isDark() ? 0xd0d6d0 : 0x47524b, true));
+      const yAt = xx => { const f = (xx + P.L / 2) / R.dx - 0.5, i0 = clamp(Math.floor(f), 0, n - 2), t = clamp(f - i0, 0, 1); return yb[i0] * (1 - t) + yb[i0 + 1] * t + th; };
+      const cols = S.ld.P, wh = 2.3;
+      if (S.ld.q) { const m = new THREE.Mesh(new THREE.BoxGeometry(P.L * sc, 0.16, Lz), new THREE.MeshStandardMaterial({ color: 0xd23f2a, transparent: true, opacity: 0.35 })); m.position.set(0, th + 0.75, -Lz / 2); g.add(m); for (let k = 0; k <= 8; k++) { const a = arrow3(0.62, 0xd23f2a, 0.04); a.position.set((-0.5 + k / 8) * P.L * sc * 0.96, th + 0.03, -0.25); g.add(a); } }
+      cols.forEach((c, i) => { const x = c.x * sc, y0 = yAt(c.x), wl = boxAt(0.3, wh, Lz, x, y0 + wh / 2, -Lz / 2, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.3); g.add(wl);
+        const Pv = R.Pc[i], len = clamp(0.5 + 1.0 * Pv / (S.tot / cols.length), 0.35, 2.4); if (Pv > 1) { const a = arrow3(len, 0xd23f2a, 0.06 + 0.03 * Pv / (S.tot / cols.length)); a.position.set(x, y0 + wh + (S.rb ? 0.36 : 0.05), -Lz / 2); g.add(a); } });
+      if (S.rb && cols.length > 1) {                    // merev épület: födémek és véglapok kötik össze a falakat
+        const xa = cols[0].x * sc - 0.15, xb = cols[cols.length - 1].x * sc + 0.15, y0 = Math.max(...cols.map(c => yAt(c.x))), cm = stdMat(KCOL().getHex(), { transparent: true, opacity: 0.42, roughness: 0.6 });
+        [wh, wh * 0.5].forEach(yy => { const f = boxAt(xb - xa, 0.14, Lz, (xa + xb) / 2, y0 + yy, -Lz / 2, stdMat(KCOL().getHex(), { roughness: 0.6 })); g.add(f); });
+        const back = boxAt(xb - xa, wh, 0.1, (xa + xb) / 2, y0 + wh / 2, -Lz + 0.05, cm); g.add(back);
+        lbl(st, 'b', 'rigid building', 'k', 0, y0 + wh + 0.55, -Lz / 2 - 1.2);
+      } else hide(st, ['b']);
+      const im = R.p.indexOf(Math.max(...R.p));
+      lbl(st, 'p', `contact pressure: ${fmt(Math.min(...R.p), 0)}–${fmt(R.p[im], 0)} kPa`, 'k', xs[Math.round(n * 0.3)], bot[Math.round(n * 0.3)] - 0.3, 0.1);
+    },
+    S => 'pl');
+
+  /* ---- magassági méretezés ---- */
+  mount('mg', { host: 'magassag', stage: { pos: [4.6, 2.5, 6.4], target: [0, -0.35, -1.2], fitAspect: 1.3 } },
+    (S, g, st) => {
+      const z = 2.2, B = S.B * z, b = S.b * z, h = S.h * z, k = S.k * z, Lz = 3.2, W = Math.max(2.6, B / 2 + 1.1), yT = -0.12, yB = yT - h, Hd = h + 1.5;
+      const kind = { kavics: 'kavics', homok: 'homok', iszap: 'iszap' }[S.K.soil] || 'homok';
+      // talaj két oldalt és az alap alatt (az alaptest helye kimarad, hogy a metszet tiszta legyen)
+      g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], -W, -B / 2, -Lz, 0)); g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], B / 2, W, -Lz, 0));
+      g.add(soilBlock([{ kind, top: yB, bot: -Hd }], -B / 2, B / 2, -Lz, 0));
+      const fb = boxAt(B, h, Lz + 0.06, 0, yT - h / 2, -Lz / 2 + 0.03, concMat(2, 1)); edges(fb, 0x1b221e, 0.45); g.add(fb);
+      const wh = 2.0, wl = boxAt(b, wh, Lz + 0.06, 0, yT + wh / 2, -Lz / 2 + 0.03, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
+      if (S.K.rc) { const steel = new THREE.MeshStandardMaterial({ color: 0x2a2f2c, metalness: 0.6, roughness: 0.4 }); const nb = Math.max(4, Math.round(B / 0.35)); for (let i = 0; i < nb; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 12), steel); r.rotation.x = Math.PI / 2; r.position.set(-B / 2 + 0.14 + (B - 0.28) * i / (nb - 1), yB + 0.12, 0.075); g.add(r); } const bar = boxAt(B - 0.2, 0.035, 0.03, 0, yB + 0.17, 0.075, steel); g.add(bar); }
+      // mértékadó keresztmetszet a fal síkjában
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(Lz * 0.9, h + 0.5), new THREE.MeshBasicMaterial({ color: 0xd23f2a, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })); pl.rotation.y = Math.PI / 2; pl.position.set(b / 2 + 0.004, yT - h / 2, -Lz * 0.45 + 0.1); g.add(pl);
+      // talpfeszültség alulról (a metszet síkja előtt)
+      const kc = KCOL().getHex(), na = Math.max(5, Math.round(B / 0.42)); for (let i = 0; i < na; i++) { const a = arrow3(0.62, kc, 0.035); a.rotation.z = Math.PI; a.position.set(-B / 2 + 0.1 + (B - 0.2) * i / (na - 1), yB - 0.02, 0.12); g.add(a); }
+      const bar2 = boxAt(B, 0.03, 0.03, 0, yB - 0.66, 0.12, new THREE.MeshBasicMaterial({ color: kc })); g.add(bar2);
+      lbl(st, 'k', `k = ${fmt(S.k * 100, 0)} cm`, 'bad', (b / 2 + B / 2) / 2, yT + 0.22, 0.1);
+      lbl(st, 'h', `h = ${fmt(S.h * 100, 0)} cm`, '', B / 2 + 0.35, yT - h / 2, 0.1);
+      lbl(st, 'B', `B = ${fmt(S.B * 100, 0)} cm`, '', 0, yB - 0.95, 0.15);
+      lbl(st, 'b', `b = ${fmt(S.b * 100, 0)} cm`, '', 0, yT + wh + 0.2, 0.1);
+      lbl(st, 's', 'contact pressure', 'k', -B / 2 - 0.5, yB - 0.4, 0.15);
+      lbl(st, 'm', 'critical section', 'bad', b / 2 + 0.05, yT - h - 0.38, -Lz * 0.55);
+    },
+    () => {},
+    S => `${S.K.v}|${S.B}|${S.b}|${S.h}`);
 })();
 
 </script>

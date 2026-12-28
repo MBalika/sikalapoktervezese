@@ -53,3 +53,13 @@ ad0a60d!	${found.size} / ${HS.length} found
 a9d541a	 m a.s.l.
 4aaf181!	
 0f3c464!	Prandtl mechanism
+5724a70	parabolic shape
+6adeb8a	small load: saddle shape
+1d9e3e4	uniform
+975274c	certainly rigid
+ed1da55!	Winkler’s hypothesis
+36d2bb5	Exactly uniform everywhere
+83aa557	A uniform one
+e1c797e	Certainly rigid
+aeb39ae	08 True or false?
+c2fdda4	Plain concrete: h = ${fmt(K.r, K.r % 1 ? 1 : 0)} · k.

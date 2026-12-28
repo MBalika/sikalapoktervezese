@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Síkalapok tervezése</title>
-<meta name="description" content="Interaktív tananyag: síkalap vagy mélyalap, a hét síkalaptípus 3D-ben, az alapsík felvétele (fagyhatár, talajvíz, szomszéd), határállapotok és a talajtörés három mechanizmusa – BME Alapozás.">
+<meta name="description" content="Interaktív tananyag: síkalap vagy mélyalap, a hét síkalaptípus 3D-ben, az alapsík felvétele (fagyhatár, talajvíz, szomszéd), határállapotok, a talajtörés három mechanizmusa és az alaptest szerkezeti méretezése – BME Alapozás.">
 <meta name="theme-color" content="#18201c">
 <meta property="og:title" content="Síkalapok tervezése">
-<meta property="og:description" content="BME Alapozás – interaktív tananyag 3D modellekkel, csúszkás laborokkal, kvízekkel és 40 igaz/hamis állítással.">
+<meta property="og:description" content="BME Alapozás – interaktív tananyag 3D modellekkel, csúszkás laborokkal, kvízekkel és 50 igaz/hamis állítással.">
 <link rel="alternate" hreflang="hu" href="https://sikalapoktervezese.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://sikalapoktervezese.vercel.app/en">
 <link rel="alternate" hreflang="x-default" href="https://sikalapoktervezese.vercel.app/">
@@ -63,8 +63,8 @@ Hyphenopoly.config({
   --lime:#86b51c; --lime-ink:#4a6c05; --lime-soft:#e7f1cf;
   --ok:#2f8f4e; --ok-soft:#dcefdf; --bad:#d23f2a; --bad-soft:#f9dfd9; --warn:#c98a06; --warn-soft:#f8ecd0;
   --frost:#1595b5; --water:#2f6fd0; --water-soft:#d7e5fa;
-  --c1:#2b8a5c; --c2:#d0602a; --c3:#5555d0; --c4:#1590b0; --c5:#c13a6a; --c6:#a87604; --c7:#55626c;
-  --c1s:#dbefe4; --c2s:#f8e2d6; --c3s:#e2e2f8; --c4s:#d6eef5; --c5s:#f6dce6; --c6s:#f3e8cc; --c7s:#e3e7ea;
+  --c1:#2b8a5c; --c2:#d0602a; --c3:#5555d0; --c4:#1590b0; --c5:#c13a6a; --c6:#a87604; --c7:#55626c; --c8:#8b46b3;
+  --c1s:#dbefe4; --c2s:#f8e2d6; --c3s:#e2e2f8; --c4s:#d6eef5; --c5s:#f6dce6; --c6s:#f3e8cc; --c7s:#e3e7ea; --c8s:#efe1f7;
   --shadow:0 1px 2px rgba(20,30,24,.06),0 6px 22px rgba(20,30,24,.07);
   --r:14px; --r-s:9px;
   --wrap:1180px;
@@ -77,8 +77,8 @@ Hyphenopoly.config({
   --lime:#b4e24c; --lime-ink:#c5ec6b; --lime-soft:#2a3517;
   --ok:#58c97a; --ok-soft:#173222; --bad:#ff6b55; --bad-soft:#3b1a15; --warn:#f0b43a; --warn-soft:#3a2c0f;
   --frost:#4cc9ea; --water:#6aa2ff; --water-soft:#18263d;
-  --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8;
-  --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30;
+  --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8; --c8:#c992ee;
+  --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30; --c8s:#2c1a3a;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme:dark){
@@ -90,8 +90,8 @@ Hyphenopoly.config({
     --lime:#b4e24c; --lime-ink:#c5ec6b; --lime-soft:#2a3517;
     --ok:#58c97a; --ok-soft:#173222; --bad:#ff6b55; --bad-soft:#3b1a15; --warn:#f0b43a; --warn-soft:#3a2c0f;
     --frost:#4cc9ea; --water:#6aa2ff; --water-soft:#18263d;
-    --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8;
-    --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30;
+    --c1:#4fd19a; --c2:#ff8a55; --c3:#9d9dff; --c4:#4cc9ea; --c5:#ff6fa0; --c6:#e8b53a; --c7:#a2afb8; --c8:#c992ee;
+    --c1s:#14301f; --c2s:#3a2014; --c3s:#1f1f3c; --c4s:#0f2e38; --c5s:#3a1525; --c6s:#352a0c; --c7s:#222a30; --c8s:#2c1a3a;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
   }
 }
@@ -157,7 +157,7 @@ main p, main li, main dd, main figcaption, main .note, .eq .w > div, .fb, footer
 .metro{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .metro .wrap{position:relative;overflow-x:auto;scrollbar-width:none}
 .metro .wrap::-webkit-scrollbar{display:none}
-.mline{position:relative;display:flex;justify-content:space-between;min-width:820px;padding:10px 4px 8px}
+.mline{position:relative;display:flex;justify-content:space-between;min-width:930px;padding:10px 4px 8px}
 .mline::before{content:"";position:absolute;left:18px;right:18px;top:21px;height:4px;border-radius:4px;background:var(--line)}
 .mline .fill{position:absolute;left:18px;top:21px;height:4px;border-radius:4px;background:var(--lime);width:0;transition:width .25s}
 .st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--ink-3);font-size:.74rem;font-weight:600;width:110px;text-align:center;line-height:1.2}
@@ -196,7 +196,7 @@ main p, main li, main dd, main figcaption, main .note, .eq .w > div, .fb, footer
 /* ============ Fejezetek ============ */
 .chap{padding:64px 0 30px;border-top:1px solid var(--line);--k:var(--c1);--ks:var(--c1s)}
 .chap.k1{--k:var(--c1);--ks:var(--c1s)} .chap.k2{--k:var(--c2);--ks:var(--c2s)} .chap.k3{--k:var(--c3);--ks:var(--c3s)}
-.chap.k4{--k:var(--c4);--ks:var(--c4s)} .chap.k5{--k:var(--c5);--ks:var(--c5s)} .chap.k6{--k:var(--c6);--ks:var(--c6s)} .chap.k7{--k:var(--c7);--ks:var(--c7s)}
+.chap.k4{--k:var(--c4);--ks:var(--c4s)} .chap.k5{--k:var(--c5);--ks:var(--c5s)} .chap.k6{--k:var(--c6);--ks:var(--c6s)} .chap.k7{--k:var(--c7);--ks:var(--c7s)} .chap.k8{--k:var(--c8);--ks:var(--c8s)}
 .chead{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:26px}
 .chead .num{grid-row:span 2;font:800 clamp(4rem,9vw,7rem)/.82 var(--f-head);color:transparent;-webkit-text-stroke:2px var(--k);letter-spacing:-.04em}
 .chead .kick{color:var(--k)}
@@ -679,6 +679,46 @@ dl > div{text-align:center}
 :root[data-theme="dark"] .tf2-score{border:1px solid var(--line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tf2-score{border:1px solid var(--line)}}
 
+/* ===== 07 – szerkezeti méretezés ===== */
+.szmini{display:block;width:100%;margin:8px 0 6px;border-radius:10px;background:var(--card)}
+.szstage{position:relative;background:var(--card)}
+.szstage canvas{display:block;width:100%}
+figure.szfig{margin:0;padding:12px 14px 14px;display:flex;flex-direction:column}
+figure.szfig figcaption{font-size:.86rem;color:var(--ink-2);text-align:center;margin-top:4px}
+figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-head);font-size:.96rem;margin-bottom:2px}
+.szcap{margin:10px 0 0;min-height:2.9em}
+.sztbl td:first-child{font-weight:500}
+.sztbl td{text-align:left}
+.sztbl:not(.kh) td:first-child{white-space:nowrap}
+@media(min-width:700px){.sztbl th:first-child,.sztbl.kh th:nth-child(2),.sztbl.kh td:nth-child(2){white-space:nowrap}}
+@media(max-width:560px){.sztbl th,.sztbl td{padding:8px 8px;font-size:.86rem}}
+.chips.col{flex-direction:column;align-items:stretch}
+.chips.col button{white-space:normal;text-align:left;border-radius:10px;line-height:1.3;padding:7px 12px}
+.szks{margin-top:12px}
+.szks .bar{position:relative;display:flex;gap:3px;padding-top:14px}
+.szks .z{min-width:0;border-radius:8px;padding:6px 4px;text-align:center;background:var(--card);border:1px solid var(--line);color:var(--ink-3);line-height:1.2;transition:background .2s,color .2s}
+.szks .z b{display:block;font:600 .74rem var(--f-mono);white-space:nowrap}
+.szks .z small{display:block;font-size:.68rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.szks .z.on{background:var(--k);border-color:var(--k);color:#fff}
+.szks .ptr{position:absolute;top:0;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:11px solid var(--ink);transition:left .15s}
+@media (max-width:560px){.szks .z small{display:none}.szks .z b{font-size:.66rem;white-space:normal}.szks .z b span{display:block}.szks .z{display:flex;align-items:center;justify-content:center}}
+.szqa{display:grid;gap:10px;margin:14px 0 6px}
+.szqa details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:var(--r-s);box-shadow:var(--shadow)}
+.szqa summary{cursor:pointer;padding:13px 18px;font-family:var(--f-head);font-weight:600;font-size:1.02rem;list-style:none;display:flex;gap:12px;align-items:center}
+.szqa summary::-webkit-details-marker{display:none}
+.szqa summary::before{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ks);color:var(--k);font:700 1.05rem/1 var(--f-mono)}
+.szqa details[open] summary::before{content:"–"}
+.szqa details p{margin:0;padding:0 18px 16px 56px}
+@media (max-width:560px){.szqa details p{padding-left:18px}}
+.gl-i[data-t=t7]{border-top-color:var(--c8)}.gl-i[data-t=t7] .gl-tp{color:var(--c8)}
+#scoreBoard .kpi.total{grid-column:1 / -1}
+#lab-magassag .stage{padding:8px}
+@media (min-width:980px){
+  #lab-talp .body.side > div:first-child, #lab-lemez2 .body.side > div:first-child, #lab-magassag .body.side > div:first-child, #lab-winkler .body.side > div:first-child, #lab-agyazas .body.side > div:first-child{display:flex;flex-direction:column;min-width:0}
+  #szerk .lab .body.side .stage3d{flex:1;height:auto;min-height:clamp(340px,40vw,540px)}
+  #szerk .lab .body.side .szstage, #szerk .lab .body.side .stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+}
+
 </style>
 <style id="bxt-css">
 /* Dobozcímek középre – formázás skill */
@@ -812,7 +852,8 @@ dl > div{text-align:center}
       <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Az alapsík</span></a>
       <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Határállapotok</span></a>
       <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Talajtörés</span></a>
-      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Teszt és fogalomtár</span></a>
+      <a class="st" data-sec="szerk" href="#szerk" style="--k:var(--c8)"><i></i><span>07 Méretezés</span></a>
+      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>08 Teszt és fogalomtár</span></a>
       <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/" target="_blank" rel="noopener"><i></i><span>Teherbírás ↗</span></a>
     </div>
   </div>
@@ -824,8 +865,8 @@ dl > div{text-align:center}
     <div>
       <span class="kick">Alapozás · síkalapok, 1. rész</span>
       <h1>Síkalapok <em>tervezése</em></h1>
-      <p class="lead">Mielőtt bármit kiszámolnánk, el kell dönteni, milyen alap kell, milyen mélyre kerüljön, és milyen határállapotokra kell igazolni. Ez a tananyag ezt az utat járja végig: a síkalap és a mélyalap határától a hét alaptípuson és az alapsík felvételén át a talajtörés három mechanizmusáig. Innen indul majd a teherbírásszámítás.</p>
-      <div class="stats"><span><b>7</b> alaptípus 3D-ben</span><span><b>6</b> szempont az alapsíkhoz</span><span><b>3</b> törési mechanizmus</span><span><b>40</b> igaz/hamis állítás</span></div>
+      <p class="lead">Mielőtt bármit kiszámolnánk, el kell dönteni, milyen alap kell, milyen mélyre kerüljön, és milyen határállapotokra kell igazolni. Ez a tananyag ezt az utat járja végig: a síkalap és a mélyalap határától a hét alaptípuson, az alapsík felvételén és a talajtörés három mechanizmusán át az alaptest szerkezeti méretezéséig. A talajtörés fejezetéből indul majd a teherbírásszámítás.</p>
+      <div class="stats"><span><b>7</b> alaptípus 3D-ben</span><span><b>6</b> szempont az alapsíkhoz</span><span><b>3</b> törési mechanizmus</span><span><b>50</b> igaz/hamis állítás</span></div>
       <div class="ctas"><a class="btn" href="#mikor">Indulás az első állomásról</a><a class="btn ghost" href="#toro">Ugrás a törési mechanizmusokhoz</a></div>
     </div>
     <div>
@@ -961,7 +1002,7 @@ dl > div{text-align:center}
             <div class="grp">Altalaj</div>
             <div class="chips" id="sKh" style="margin-top:8px"><button type="button" data-v="2" class="on">1 : 2</button><button type="button" data-v="1.5">1 : 1,5</button><button type="button" data-v="1">1 : 1</button></div>
             <div class="small" id="sKhD" style="margin-top:8px;text-align:left;line-height:1.45"></div>
-            <p class="small" style="color:var(--ink-3);margin:8px 0 0">Egyszerűsített szabály: k a kinyúlás (a rajzon c), h az alapmagasság (m). Részletesen lásd majd a síkalapok magasságtervezésénél.</p>
+            <p class="small" style="color:var(--ink-3);margin:8px 0 0">Egyszerűsített szabály: k a kinyúlás (a rajzon c), h az alapmagasság (m). Részletesen a <a href="#magassag">szerkezeti méretezés</a> fejezetében.</p>
           </div>
           <ul class="checks" id="savChecks"></ul>
           <button class="pbtn solid" type="button" id="sFix">Méretezd át a szabályok szerint</button>
@@ -1094,7 +1135,7 @@ dl > div{text-align:center}
           <li><b>Az alaptípus kiválasztása</b> – a felszerkezet elrendezése, terhei, érzékenysége és a várható süllyedések alapján, a szomszédos építmények figyelembevételével.</li>
           <li><b>Az alapsík felvétele</b> – a teherbíró réteg, a talajvízszint, a fagy- és térfogatváltozási határ, a várható alapmagasság, a szomszédos alapsíkok, valamint az aláüregelődés, a kimosódás és a földkiemelés figyelembevételével.</li>
           <li><b>Az alapszélesség meghatározása</b> – a talajtörés elleni biztonság és a süllyedési kritériumok ellenőrző számításával.</li>
-          <li><b>Az alapszerkezet méretezése</b> – az anyag, a magasság és a vasalás meghatározása a talpfeszültségből, tartószerkezeti méretezéssel.</li>
+          <li><b>Az alapszerkezet méretezése</b> – az anyag, a magasság és a vasalás meghatározása a talpfeszültségből, tartószerkezeti méretezéssel (<a href="#szerk">7. állomás</a>).</li>
           <li><b>Az állékonyság és a felúszás ellenőrzése</b> – a merev testnek tekinthető alap, illetve építmény egyensúlyának vizsgálatával.</li>
         </ol>
       </div>
@@ -1401,11 +1442,252 @@ dl > div{text-align:center}
   </div>
 </section>
 
-<!-- ================= 07 ================= -->
+<!-- ================= 07 – szerkezeti méretezés ================= -->
+<section class="chap k8" id="szerk">
+  <div class="wrap">
+    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · a szélességből magasság</span><h2>A síkalapok szerkezeti méretezése</h2></div>
+    <div class="prose">
+      <p class="lead">A teherbírás és a süllyedés vizsgálatából megvan az alap szélessége. A tervezés következő lépése az alapszerkezet méretezése: milyen anyagból, milyen magasra, milyen vasalással készüljön. Ehhez azt kell tudni, hogyan oszlik el az alapsíkon a talaj ellenhatása, vagyis a talpfeszültség.</p>
+      <p>Ez már nem a talaj, hanem az alaptest tönkremenetelének vizsgálata: az <b>STR határállapot</b>. Az alaptestet felülről a fal vagy a pillér terheli, alulról a talpfeszültség; a kettő között az alaptest hajlik és nyíródik. A méretezés tehát a talpfeszültség eloszlásával kezdődik.</p>
+    </div>
+    <div class="callout"><b>A talpfeszültség</b><p>A talpfeszültség az alapsíkon működő feszültség: az a nyomás, amellyel az alaptest a talajra, a talaj pedig az alaptestre hat. Az eredőjének egyensúlyt kell tartania a terhekkel: ugyanakkora, és ugyanott hat, mint a külső terhek eredője. Az eredő nagysága és helye tehát adott; az eloszlás alakja viszont az alaptesttől, a talajtól és a terheléstől függ.</p></div>
+    <div class="grid g3">
+      <div class="card k"><h4>Az alaptest</h4><p class="small">Az alaptest merevsége, alakja és szélessége, a ráépülő építmény merevsége, valamint az alapsík mélysége.</p></div>
+      <div class="card k"><h4>A talaj</h4><p class="small">A talaj fajtája – szemcsés vagy kötött – és az, hogy a szélek alatt mekkora feszültséget bír el megfolyás nélkül.</p></div>
+      <div class="card k"><h4>A terhelés</h4><p class="small">A terhelés nagysága, eloszlásának módja és a támadáspontja, vagyis a külpontosság.</p></div>
+    </div>
+
+    <h3 id="merev-hajlekony">Merev vagy hajlékony alaptest?</h3>
+    <div class="prose">
+      <p>Az első kérdés mindig az, hogy az alaptest a talajhoz képest merev-e. Ettől függ, hogy a talpfeszültséget az eredő helye határozza-e meg, vagy a terhek elrendezése is beleszól.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card k"><span class="pill">merev</span><h4 style="margin-top:8px">Merev alaptest</h4>
+        <canvas class="szmini" id="szMiniR" role="img" aria-label="Merev alaptest: sík marad, a talpfeszültség a szélek felé nő"></canvas>
+        <p class="small">Alsó síkja a terhelés hatására sem görbül meg: sík marad, legfeljebb egyenletesen süllyed vagy elfordul. A talpfeszültség eloszlását az <b>eredő helye</b> szabja meg; az, hogy a teher az alaptesten hogyan oszlik el, közömbös. Ilyenek a közel azonos szélességű és magasságú betonalapok: a sáv- és a pilléralapok.</p></div>
+      <div class="card k"><span class="pill">hajlékony</span><h4 style="margin-top:8px">Hajlékony alaptest</h4>
+        <canvas class="szmini" id="szMiniF" role="img" aria-label="Hajlékony alaptest: a terhek alatt jobban benyomódik, a talpfeszültség hullámzik"></canvas>
+        <p class="small">Vízszintes méretei sokszorosan nagyobbak a magasságánál: ilyen a lemezalap és hosszirányban a szalagalap. A terhek alatt jobban benyomódik, közöttük kevésbé, ezért alsó síkja meggörbül, a talpfeszültség pedig „hullámzik”. Itt a <b>terhelés helye és eloszlása</b> a lényeges.</p></div>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <p>A merevség nem az alaptest saját tulajdonsága: ugyanaz a lemez puha agyagon merevnek, tömör kavicson hajlékonynak mutatkozhat. Az alap és a talaj merevségének arányát a német DIN 4018 szerinti <b>merevségi viszonyszám</b> fejezi ki:</p>
+    </div>
+    <div class="callout"><b>A merevségi viszonyszám</b><p class="center"><span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> · I<sub>ta</sub>) / (E<sub>oed</sub> · I<sub>sa</sub>)</span></p><p>ahol E<sub>b</sub> a beton rugalmassági modulusa, E<sub>oed</sub> a talaj (átlagos) ödométeres modulusa, I<sub>ta</sub> az alapszerkezet inercianyomatéka, I<sub>sa</sub> pedig az alaptest és a talaj érintkezési felületének inercianyomatéka. Téglalap keresztmetszetű, h vastag és L hosszú lemezsávra ez egyszerűbb alakot ölt:</p><p class="center"><span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> / E<sub>oed</sub>) · (h / L)<sup>3</sup></span></p><p>Például 20 MPa összenyomódási modulusú talajon egy 1,2 m széles, 60 cm magas beton sávalapra keresztirányban K<sub>s</sub> ≈ 16 adódik, egy 20 m hosszú, 50 cm vastag vasbeton lemezre viszont csak K<sub>s</sub> ≈ 0,002. Az első biztosan merev, a második hajlékony.</p></div>
+    <div class="tblw"><table class="tbl sztbl">
+      <thead><tr><th>Merevségi viszonyszám</th><th>Megítélés</th></tr></thead>
+      <tbody>
+        <tr><td><span class="nw">K<sub>s</sub> &gt; 0,5</span></td><td><b>Biztosan mereven viselkedik,</b> a meggörbülése elhanyagolható.</td></tr>
+        <tr><td><span class="nw">0,5 &gt; K<sub>s</sub> &gt; 0,1</span></td><td><b>Merevnek vehető,</b> mert így is gazdaságosan méretezhető.</td></tr>
+        <tr><td><span class="nw">0,1 &gt; K<sub>s</sub> &gt; 0,01</span></td><td><b>Átmeneti:</b> a viselkedését a felszerkezeti terhek eloszlása is befolyásolja, ezért pusztán K<sub>s</sub> alapján nem lehet általános érvényű kijelentést tenni.</td></tr>
+        <tr><td><span class="nw">0,01 &gt; K<sub>s</sub> &gt; 0,001</span></td><td><b>Hajlékonynak tekintendő,</b> mert e feltevés alapján méretezve a terv gazdaságosabb lehet.</td></tr>
+        <tr><td><span class="nw">K<sub>s</sub> &lt; 0,001</span></td><td><b>Bizonyosan hajlékonyan viselkedik,</b> ennek megfelelően kell tervezni.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="merev-alap">Merev alapok: a talpfeszültség és a teher</h3>
+    <div class="prose">
+      <p>Merev alaptest alatt a rugalmasságtan szerint a talpfeszültség <b>nyereg alakú:</b> középen az átlagnak csak mintegy kétharmada, a szélek felé nő, a széleken pedig elméletileg végtelen nagy lenne. Végtelen nagy feszültséget a talaj nem bír el: a szélek alatt megfolyik, a csúcsok letörnek, a teher egy része pedig befelé rendeződik át. Ez a gyakorlati eloszlás.</p>
+      <p>Minél nagyobb a teher, annál szélesebb sávban folyik meg a talaj, ezért az eloszlás alakja <b>a terheléssel változik:</b></p>
+      <ul>
+        <li><b>kis tehernél</b> – amikor az alap a talajtöréssel szemben jelentős biztonsággal rendelkezik – nyereg alakú, a szélek alatt csúcsokkal;</li>
+        <li><b>növekvő tehernél</b> a csúcsok ellaposodnak, az eloszlás kiegyenlítődik;</li>
+        <li><b>a törés közelében</b> a feszültség a közép felé húzódik, az eloszlás domború, parabola alakú lesz.</li>
+      </ul>
+      <p>A talaj fajtája és az alapozási mélység is beleszól. <b>Kötött talajban</b> a kohézió miatt a szélek alatt is nagy feszültség alakulhat ki, ezért a nyereg alak sokáig megmarad. <b>Szemcsés talajban, a térszínen</b> a szélek alatt semmi nem támasztja meg a szemcséket: ott a feszültség zérus, az eloszlás parabola alakú, a csúcsa az átlag mintegy kétszerese. <b>Mélyebb alapsíknál</b> a szélek mellett a takarás megtámasztja a talajt, így a szélek alatt is ébred feszültség, és erre ül rá a parabola.</p>
+    </div>
+    <div class="grid g4" id="szSeries">
+      <figure class="card szfig"><canvas class="szmini" data-rig="k,1,0.15"></canvas><figcaption><b>Kötött talaj, kis teher</b>Nyereg alak: középen az átlag kétharmada, a széleken csúcs</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="k,1,0.995"></canvas><figcaption><b>Kötött talaj, törés előtt</b>A csúcsok letörtek, az eloszlás közel egyenletes</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="s,0,0.55"></canvas><figcaption><b>Szemcsés talaj, t = 0</b>A széleken zérus, középen az átlag közel kétszerese</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="s,1,0.55"></canvas><figcaption><b>Szemcsés talaj, t = 1 m</b>A takarás miatt a szélek alatt is van feszültség</figcaption></figure>
+    </div>
+
+    <div class="lab" id="lab-talp">
+      <header><h4>Talpfeszültség-labor: merev sávalap</h4><span class="sp"></span>
+        <div class="seg" id="rgSoil"><button type="button" data-v="k" class="on">Kötött talaj</button><button type="button" data-v="s">Szemcsés talaj</button></div>
+        <div class="seg szview" id="rgView" data-lab="rg"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div>
+      </header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="rg3d" style="display:none" role="img" aria-label="Forgatható 3D modell: sávalap és alatta a talpfeszültség teste"><span class="hint">húzd: forgatás · görgő: nagyítás</span></div>
+          <div class="szstage" id="rg2dWrap"><canvas id="rgCv" role="img" aria-label="Merev sávalap talpfeszültség-eloszlása a teher és a talaj függvényében"></canvas></div>
+          <div class="out">
+            <div class="row"><button class="pbtn solid" type="button" id="rgPlay">▶ Terhelés a törésig</button><button class="pbtn" type="button" id="rgReset">Elölről</button><span class="sp"></span><span class="verdict" id="rgPhase"></span></div>
+            <p class="small szcap" id="rgCap"></p>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Terhelés</div>
+          <div class="rng"><label for="rgLam">Teherszint V/R</label><output id="rgLamO"></output><input type="range" id="rgLam" min="0.05" max="0.98" step="0.005" value="0.2"></div>
+          <div class="rng"><label for="rgE">Külpontosság e/B</label><output id="rgEO"></output><input type="range" id="rgE" min="0" max="0.3" step="0.005" value="0"></div>
+          <div class="grp">Alaptest és talaj</div>
+          <div class="rng"><label for="rgB">Alapszélesség B</label><output id="rgBO"></output><input type="range" id="rgB" min="0.8" max="3" step="0.05" value="2"></div>
+          <div class="rng"><label for="rgT">Alapozási mélység t</label><output id="rgTO"></output><input type="range" id="rgT" min="0" max="2" step="0.05" value="1"></div>
+          <label class="sw"><input type="checkbox" id="rgTh" checked> Elméleti (rugalmas) eloszlás</label>
+          <label class="sw"><input type="checkbox" id="rgLin" checked> Egyszerűsített, lineáris eloszlás</label>
+          <div class="kpi" id="rgKpi"></div>
+          <div class="leg" id="rgLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="egyszerusites">Egyszerűsítés a gyakorlatban</h3>
+    <div class="prose">
+      <p>A sáv- és pilléralapok méretezéséhez nem a valódi, görbe eloszlással számolunk. Mivel a merev alaptest síkja sík marad, a talpfeszültséget <b>lineárisnak</b> vesszük fel úgy, hogy az eredője egyensúlyt tartson a teherrel. Az eloszlást ekkor egyedül a teher nagysága és külpontossága adja meg:</p>
+    </div>
+    <div class="grid g3" id="szLin">
+      <div class="card k"><span class="pill">e = 0</span><h4 style="margin-top:8px">Központos teher</h4><svg class="fig" viewBox="0 0 300 210" data-lin="0" role="img" aria-label="Egyenletes talpfeszültség központos teher alatt"></svg><p class="center"><span class="formula">σ<sub>1</sub> = σ<sub>2</sub> = F / (B · 1)</span></p><p class="small">Az eloszlás egyenletes.</p></div>
+      <div class="card k"><span class="pill">e &lt; B/6</span><h4 style="margin-top:8px">Kis külpontosság</h4><svg class="fig" viewBox="0 0 300 210" data-lin="1" role="img" aria-label="Trapéz alakú talpfeszültség kis külpontosságnál"></svg><p class="center"><span class="formula">σ<sub>1,2</sub> = F / (B · 1) · (1 ± 6e / B)</span></p><p class="small">Az eredő a belső magban hat: az eloszlás trapéz alakú, az egész alapsík nyomott.</p></div>
+      <div class="card k"><span class="pill">e ≥ B/6</span><h4 style="margin-top:8px">Nagy külpontosság</h4><svg class="fig" viewBox="0 0 300 210" data-lin="2" role="img" aria-label="Háromszög alakú talpfeszültség nagy külpontosságnál"></svg><p class="center"><span class="formula">σ<sub>1</sub> = 2F / (3c · 1), σ<sub>2</sub> = 0</span></p><p class="small">A talaj húzást nem vesz fel: az eloszlás háromszög, a nyomott hossz 3c, ahol c az erő távolsága a közelebbi széltől.</p></div>
+    </div>
+    <div class="callout tip"><b>Mikor jó ez a közelítés?</b><p>Az egyenletes eloszlástól való eltérés annál kisebb, minél nagyobb kiterjedésű az alaptest, minél kisebb a teher, és minél nagyobb az alapozási mélység. A fenti laborban a szaggatott vonal ezt az egyszerűsített eloszlást mutatja a valódi mellett. A talajtörés igazolásánál ugyanezt a külpontosságot a dolgozó szélességgel, <span class="nw">B′ = B − 2e</span> értékkel vesszük figyelembe – erről a <a href="https://sikalapok-teherbirasszamitasa.vercel.app/#keplet" target="_blank" rel="noopener">teherbírásszámítás tananyaga ↗</a> szól.</p></div>
+
+    <h3 id="hajlekony-alap">Hajlékony alapok: a lemez és az épület merevsége</h3>
+    <div class="prose">
+      <p>Ha az alaptest vízszintes méretei sokszorosan nagyobbak a magasságánál – ilyen a lemezalap –, a talpfeszültség eloszlása a terhelés helyétől és eloszlásától is függ: az erősebben benyomódó pontok, vagyis a pillérek és a falak alatt feszültségtöbblet ébred, a nyílások közepén viszont az átlagosnál kisebb talpfeszültség keletkezik. Hogy ez a hullámzás mekkora, az a lemez és a rá épülő szerkezet merevségén múlik.</p>
+    </div>
+    <div class="grid g3" id="szStiff">
+      <figure class="card szfig"><canvas class="szmini" data-pl="3,0"></canvas><figcaption><b>a) Merev alaplemez</b>A lemez nem görbül: a talpfeszültség a szélek felé nő, a terhek helye alig látszik rajta</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-pl="0.3,0"></canvas><figcaption><b>b) Hajlékony lemez, hajlékony épület</b>Minden fal a saját környezetét nyomja be: csúcs a falak alatt, a süllyedés egyenlőtlen</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-pl="0.3,1"></canvas><figcaption><b>c) Hajlékony lemez, merev épület</b>A falak együtt süllyednek, a teher a szélsőkre rendeződik át; a lemez csak helyileg hullámzik</figcaption></figure>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <p>A merev épület – merevítő falakkal, dobozként működő pinceszinttel – nem engedi, hogy a pillérek egymáshoz képest elmozduljanak. A terhek ezért átrendeződnek, a szélső pillérekre több jut, és a talpfeszültség átlagos menete a merev lemezéhez hasonlít. A hajlékony épület – például egy csarnok különálló pillérekkel – nem segít: ott a lemeznek egyedül kell elosztania a terheket.</p>
+      <p>A hajlékony lemezalapok méretezése ezért jóval bonyolultabb, mint a sáv- és pilléralapoké: a süllyedések eloszlása függ a talpfeszültségek eloszlásától – és fordítva. Ez a <b>talaj–szerkezet kölcsönhatás.</b> Ma egyre inkább numerikus eljárásokat, végeselemes modellezést használunk, amelyhez a talaj viselkedését is leírni képes geotechnikai szoftver kell.</p>
+    </div>
+    <div class="lab" id="lab-lemez2">
+      <header><h4>Lemez-labor: merev vagy hajlékony?</h4><span class="sp"></span>
+        <div class="seg" id="plBld"><button type="button" data-v="0" class="on">Hajlékony épület</button><button type="button" data-v="1">Merev épület</button></div>
+        <div class="seg szview" id="plView" data-lab="pl"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div>
+      </header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="pl3d" style="display:none" role="img" aria-label="Forgatható 3D modell: lemezalap a falakkal, alatta a talpfeszültség teste"><span class="hint">húzd: forgatás · görgő: nagyítás</span></div>
+          <div class="szstage" id="pl2dWrap"><canvas id="plCv" role="img" aria-label="Lemezsáv rugalmas talajon: lehajlás, talpfeszültség és hajlítónyomaték"></canvas></div>
+          <div class="out">
+            <div class="row"><button class="pbtn solid" type="button" id="plPlay">▶ A lemez elvékonyodik</button><span class="sp"></span><span class="verdict" id="plVerd"></span></div>
+            <div class="szks" id="plKs" role="img" aria-label="A merevségi viszonyszám helye az ötfokú skálán"></div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Terhelés</div>
+          <div class="chips" id="plLoad"><button type="button" data-v="q">Egyenletes</button><button type="button" data-v="p1">Egy fal</button><button type="button" data-v="p2">Két fal</button><button type="button" data-v="p5" class="on">Öt fal</button></div>
+          <div class="grp">Lemez</div>
+          <div class="rng"><label for="plH">Vastagság h</label><output id="plHO"></output><input type="range" id="plH" min="0.2" max="3" step="0.02" value="0.3"></div>
+          <div class="rng"><label for="plL">Hossz L</label><output id="plLO"></output><input type="range" id="plL" min="6" max="30" step="0.5" value="20"></div>
+          <div class="grp">Talaj</div>
+          <div class="rng"><label for="plE">Összenyomódási modulus E<sub>oed</sub></label><output id="plEO"></output><input type="range" id="plE" min="5" max="100" step="1" value="60"></div>
+          <div class="kpi" id="plKpi"></div>
+          <div class="leg" id="plLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="winkler">A Winkler-elv és a rugómodell</h3>
+    <div class="prose">
+      <p>A mindennapos gyakorlatban a talaj–szerkezet kölcsönhatást – elsősorban lemezalapok és munkatérhatároló szerkezetek méretezésénél – legtöbbször még rugókkal vesszük számításba. A leggyakoribb az eredeti <b>Winkler-féle rugómodell.</b> A <b>Winkler-elv</b> szerint a talaj egy pontjában kialakuló elmozdulás csak az ugyanott működő feszültségtől függ, és azzal arányos:</p>
+    </div>
+    <div class="callout"><b>A Winkler-elv</b><p class="center"><span class="formula">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub></span></p><p>ahol e<sub>i</sub> az adott pont elmozdulása, σ<sub>i</sub> az adott pontban fellépő feszültség, c<sub>i</sub> pedig az ágyazási tényező, vagyis a rugóállandó; mértékegysége kN/m³. A rugómodellben a talajt egymástól független, sűrűn elhelyezett rugók sora helyettesíti, az alaplemez pedig rugalmas ágyazású lemezként számítható.</p></div>
+    <div class="prose">
+      <p>A modell egyszerű, ezért kedvelt – de a rugók nem tudnak egymásról. A terhelt felület mellett a „rugótalaj” nem süllyed, a valódi talaj viszont a terhelés körül is lehajlik: süllyedési teknő alakul ki. Egyenletes teher alatt a rugók egyformán nyomódnak össze, a valódi talajon a közép jobban süllyed, mint a szélek.</p>
+    </div>
+    <div class="lab" id="lab-winkler">
+      <header><h4>Rugók vagy valódi talaj?</h4></header>
+      <div class="body side">
+        <div>
+          <div class="szstage"><canvas id="wkCv" role="img" aria-label="Egyenletes teher a Winkler-féle rugósoron és a valódi talajon"></canvas></div>
+        </div>
+        <div class="ctrl">
+          <div class="rng"><label for="wkQ">Terhelés σ</label><output id="wkQO"></output><input type="range" id="wkQ" min="20" max="300" step="5" value="150"></div>
+          <div class="rng"><label for="wkC">Ágyazási tényező c</label><output id="wkCO"></output><input type="range" id="wkC" min="2" max="40" step="0.5" value="10"></div>
+          <div class="rng"><label for="wkW">A terhelt sáv szélessége</label><output id="wkWO"></output><input type="range" id="wkW" min="1" max="8" step="0.25" value="4"></div>
+          <div class="kpi" id="wkKpi"></div>
+          <p class="small just" id="wkNote" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="agyazasi">Az ágyazási tényező nem talajállandó</h3>
+    <div class="prose">
+      <p>Az ágyazási tényező, vagyis a rugóállandó nem állandó érték. Függ</p>
+      <ul>
+        <li>a környező talaj alakváltozási paramétereitől,</li>
+        <li>a kapcsolódó szerkezet hajlítási merevségétől,</li>
+        <li>az alap és a terhelés kiterjedésétől,</li>
+        <li>különös esetben a terhelés időtartamától is.</li>
+      </ul>
+      <p>A kis kiterjedésű alaptest mélységi hatása csekély, ezért ott a felső zóna javításával vagy cseréjével az ágyazási tényező is javítható. A nagy kiterjedésű lemezalap hatása viszont sokkal mélyebbre ér: a határmélysége nagyobb, az alakváltozást pedig nemcsak a közvetlenül az alap alatti rétegek adják, hanem a mélyebb rétegek összenyomódása is. Ugyanazon a talajon ezért a széles alap ágyazási tényezője sokkal kisebb, mint a keskenyé.</p>
+    </div>
+    <div class="lab" id="lab-agyazas">
+      <header><h4>Mennyi az ágyazási tényező?</h4><span class="sp"></span><label class="sw"><input type="checkbox" id="bdImp"> Talajcsere a felső 2 m-en</label></header>
+      <div class="body side">
+        <div>
+          <div class="szstage"><canvas id="bdCv" role="img" aria-label="A határmélység és az ágyazási tényező az alapszélesség függvényében"></canvas></div>
+        </div>
+        <div class="ctrl">
+          <div class="rng"><label for="bdB">Alapszélesség B</label><output id="bdBO"></output><input type="range" id="bdB" min="0" max="1" step="0.005" value="0.33"></div>
+          <div class="rng"><label for="bdQ">Talpfeszültség σ</label><output id="bdQO"></output><input type="range" id="bdQ" min="50" max="300" step="5" value="150"></div>
+          <div class="rng"><label for="bdE">Összenyomódási modulus E<sub>oed</sub></label><output id="bdEO"></output><input type="range" id="bdE" min="5" max="50" step="1" value="12"></div>
+          <div class="kpi" id="bdKpi"></div>
+          <p class="small just" id="bdNote" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="callout"><b>Szalagalapok, talpgerendák</b><p>A szalagalapok méretezése hasonló elveken alapul. Keresztirányban a sávalapokéhoz hasonlóan méretezhetők, hosszirányban azonban – a lemezekhez hasonlóan – hajlékonyak, és a talpfeszültség is ennek megfelelően változik. Hosszirányban ezért a rugalmas ágyazású gerendák számítási elvei szerint méretezendők.</p></div>
+
+    <h3 id="magassag">A sáv- és pilléralapok magassága</h3>
+    <div class="prose">
+      <p>A szabvány nem tér ki részletesen a sáv- és a pilléralapok magassági méretezésére, ezért a gyakorlat egyszerűsített szabályt használ. Az alaptest a fal vagy a pillér síkján túl k hosszon konzolosan kinyúlik. A konzolt alulról a talpfeszültség terheli, a mértékadó – nyírt és hajlított – keresztmetszet pedig a fal síkjában van. Sávalapnál <span class="nw">k = (B − b) / 2,</span> ahol B az alapszélesség, b a fal vastagsága.</p>
+      <p>Az alaptest h magasságát a <b>k : h arány</b> adja meg. Minél nagyobb talpfeszültséget enged meg a talaj, annál nagyobb erő hajlítja a konzolt, ezért ugyanahhoz a kinyúláshoz annál magasabb vasalatlan alaptest kell. A vasalás éppen fordítva hat: a húzást a betonacél veszi fel, így az alaptest laposabb lehet.</p>
+    </div>
+    <div class="tblw"><table class="tbl sztbl kh">
+      <thead><tr><th>Alkalmazási terület</th><th>k : h</th><th>Az alapmagasság</th></tr></thead>
+      <tbody>
+        <tr><td>Beton alaptest, tömör szemcsés (φ ≥ 36°) vagy kemény kötött (c<sub>u</sub> ≥ 75 kPa) talajon</td><td><span class="nw">1 : 2</span></td><td><span class="nw">h ≥ 2 · k</span></td></tr>
+        <tr><td>Beton alaptest, szemcsés vagy gyúrható kötött (c<sub>u</sub> ≥ 40 kPa) talajon</td><td><span class="nw">1 : 1,5</span></td><td><span class="nw">h ≥ 1,5 · k</span></td></tr>
+        <tr><td>Beton alaptest, kis teherbírású talajon</td><td><span class="nw">1 : 1</span></td><td><span class="nw">h ≥ k</span></td></tr>
+        <tr><td>Vasalt beton alaptest, pecsétnyomásra méretezett vasalással</td><td>közbenső</td><td>a beton és a hajlított vasbeton alap értéke között</td></tr>
+        <tr><td>Hajlított vasbeton alaptest</td><td><span class="nw">2 : 1</span> vagy laposabb</td><td><span class="nw">h ≈ k / 2,</span> hajlításra és nyírásra méretezve</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>Honnan jön a szabály?</b><p>A kinyúló rész alulról terhelt konzol: a fal síkjában a talpfeszültségből <span class="nw">M = σ · k² / 2</span> hajlítónyomaték ébred, amely az alaptest alsó szélét húzza. A vasalatlan beton húzószilárdsága kicsi, ezért az alaptestnek elég magasnak kell lennie ahhoz, hogy a húzófeszültség ezt ne lépje túl. Az Eurocode 2 a vasalatlan sáv- és pilléralapokra ezt képlettel is megadja:</p><p class="center"><span class="formula">0,85 · h / k ≥ √(3 · σ<sub>gd</sub> / f<sub>ctd,pl</sub>)</span></p><p>ahol σ<sub>gd</sub> a talpfeszültség tervezési értéke, f<sub>ctd,pl</sub> pedig a vasalatlan beton húzószilárdságának tervezési értéke; egyszerűsítésként <span class="nw">h / k ≥ 2</span> is alkalmazható. A képletből látszik, miért kell jobb talajon – vagyis nagyobb talpfeszültségnél – magasabb alaptest, és miért elég gyenge talajon az alacsonyabb.</p></div>
+    <div class="lab" id="lab-magassag">
+      <header><h4>Magasságtervező: sávalap</h4><span class="sp"></span><div class="seg szview" id="mgView" data-lab="mg"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div></header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="mg3d" style="display:none" role="img" aria-label="Forgatható 3D modell: sávalap a fallal, a kinyúlással és a talpfeszültséggel"><span class="hint">húzd: forgatás · görgő: nagyítás</span></div>
+          <div class="stage" id="mg2dWrap"><svg class="fig" id="mgSvg" viewBox="0 0 720 440" role="img" aria-label="Sávalap keresztmetszete a k kinyúlással és a h magassággal"></svg></div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Alaptest és altalaj</div>
+          <div class="chips col" id="mgCase"></div>
+          <div class="rng"><label for="mgB">Alapszélesség B</label><output id="mgBO"></output><input type="range" id="mgB" min="0.5" max="2.4" step="0.05" value="1.2"></div>
+          <div class="rng"><label for="mgb">Falvastagság b</label><output id="mgbO"></output><input type="range" id="mgb" min="0.25" max="0.6" step="0.01" value="0.38"></div>
+          <div class="kpi" id="mgKpi"></div>
+          <div class="verdict" id="mgVerd"></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout tip"><b>A beton minősége</b><p>Nem agresszív talajvíz esetén a beton alaptest legalább C12/15, a vasbeton alaptest legalább C16/20 szilárdsági osztályú betonból készüljön. Agresszív talajvíznél a környezeti osztály szerint kell betont választani.</p></div>
+
+    <h3 id="ot-kerdes">Öt kérdés – öt válasz</h3>
+    <div class="prose"><p>A fejezet lényege öt kérdésben. Előbb próbálj magadban válaszolni, csak utána nyisd le a választ.</p></div>
+    <div class="szqa">
+      <details><summary>Mi a különbség a hajlékony és a merev alaptestek között?</summary><p>A merev alaptest alsó síkja a terhelés hatására sem deformálódik: a talpfeszültség eloszlását az eredő helye szabja meg. Ilyenek a közel azonos szélességű és magasságú betonalapok, a sáv- és a pilléralapok. A hajlékony alaptest – a magasságához képest nagy kiterjedésű lemezalap – meggörbül: a terhek alatt jobban benyomódik, a talpfeszültsége „hullámzik”, ezért nála a terhelés helye és eloszlása a lényeges. Hogy egy alap melyik csoportba tartozik, azt az alap és a talaj merevségének aránya, a K<sub>s</sub> merevségi viszonyszám mutatja meg: 0,1 felett merevnek, 0,01 alatt hajlékonynak tekintjük.</p></details>
+      <details><summary>Merev alaptestnél hogyan változik a talpfeszültség eloszlása a terheléssel, és mivel egyszerűsítünk a gyakorlatban?</summary><p>Kis tehernél az eloszlás nyereg alakú: középen az átlag mintegy kétharmada, a szélek alatt csúcs. A teher növelésével a szélek alatt a talaj megfolyik, a csúcsok letörnek, az eloszlás kiegyenlítődik, a törés közelében pedig a feszültség a közép felé húzódik, és az eloszlás parabola alakú lesz. Kötött talajban a nyereg alak sokáig megmarad; szemcsés talajban, a térszínen a széleken zérus a feszültség, a csúcs az átlag mintegy kétszerese. A gyakorlatban lineáris eloszlással számolunk: központos tehernél egyenletes, kis külpontosságnál (e &lt; B/6) trapéz, nagy külpontosságnál (e ≥ B/6) háromszög alakú a talpfeszültség.</p></details>
+      <details><summary>Hajlékony alapoknál hogyan befolyásolja a talpfeszültséget az alaplemez és az épület merevsége?</summary><p>Merev alaplemez alatt a talpfeszültség a merev alapokéhoz hasonló: a szélek felé nő, a terhek helye alig látszik rajta. Hajlékony lemez és hajlékony épület esetén minden pillér a saját környezetét nyomja be: a talpfeszültség a pillérek, falak alatt csúcsos, a nyílások közepén kicsi, a süllyedés egyenlőtlen. Ha a hajlékony lemezre merev épület kerül, a pillérek együtt süllyednek, a terhek a szélső pillérekre rendeződnek át, a talpfeszültség átlagos menete a merev lemezéhez hasonlít, és a lemez csak a pillérek között, helyileg hullámzik.</p></details>
+      <details><summary>Mit nevezünk Winkler-elvnek, és mi a Winkler-féle rugómodell?</summary><p>A Winkler-elv szerint a talaj egy pontjának elmozdulása csak az ugyanott működő feszültségtől függ, és azzal arányos: <span class="nw">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>,</span> ahol c<sub>i</sub> az ágyazási tényező, vagyis a rugóállandó. A rugómodellben a talajt egymástól független rugók sora helyettesíti, az alaplemezt pedig rugalmas ágyazású lemezként számítjuk. Az ágyazási tényező nem talajállandó: függ a talaj alakváltozási paramétereitől, a szerkezet hajlítási merevségétől, az alap és a terhelés kiterjedésétől, különös esetben a terhelés időtartamától is.</p></details>
+      <details><summary>Hogyan számítható egyszerűsítve a sáv- és a pilléralapok magassága?</summary><p>Az alaptest a fal síkján túl <span class="nw">k = (B − b) / 2</span> hosszon konzolosan kinyúlik; a magasságot a k : h arány adja meg. Beton alaptestnél tömör szemcsés vagy kemény kötött talajon <span class="nw">k : h = 1 : 2,</span> szemcsés vagy gyúrható kötött talajon <span class="nw">1 : 1,5,</span> kis teherbírású talajon <span class="nw">1 : 1.</span> A hajlított vasbeton alaptestnél <span class="nw">k : h = 2 : 1</span> vagy ennél is laposabb arány adódik, a pecsétnyomásra vasalt beton alaptest a kettő között van. Nem agresszív talajvíznél a beton legalább C12/15, a vasbeton legalább C16/20.</p></details>
+    </div>
+    <div class="quiz" id="quiz7"></div>
+  </div>
+</section>
+
+<!-- ================= 08 ================= -->
 <section class="chap k7" id="onell">
   <div class="wrap">
-    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · rendező játék · 40 igaz/hamis · fogalomtár</span><h2>Teszt és fogalomtár</h2></div>
-    <div class="prose"><p class="lead">Végigértél a síkalapok tervezésén! Most ellenőrizd, mennyi maradt meg: előbb döntsd el tizenhárom helyzetről, hogy síkalap vagy mélyalap illik-e hozzá, aztán negyven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén egy kereshető fogalomtár segít az ismétlésben.</p></div>
+    <div class="chead"><div class="num">08</div><span class="kick">8. állomás · rendező játék · 50 igaz/hamis · fogalomtár</span><h2>Teszt és fogalomtár</h2></div>
+    <div class="prose"><p class="lead">Végigértél a síkalapok tervezésén! Most ellenőrizd, mennyi maradt meg: előbb döntsd el tizenhárom helyzetről, hogy síkalap vagy mélyalap illik-e hozzá, aztán ötven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén egy kereshető fogalomtár segít az ismétlésben.</p></div>
 
     <h3 id="rendezo">Síkalap vagy mélyalap?</h3>
     <div class="prose"><p>Az első állomás döntésével zárjuk a kört. Sorold be a helyzeteket aszerint, hogy síkalappal megoldhatók-e, vagy a terhet teherközvetítő elemmel mélyebbre kell vinni. Húzd a kártyát a megfelelő dobozba – vagy koppints rá, majd a dobozra.</p></div>
@@ -1415,7 +1697,7 @@ dl > div{text-align:center}
     </div>
 
     <h3 id="igazhamis">Igaz vagy hamis?</h3>
-    <div class="prose"><p>Döntsd el mind a negyven állításról, hogy igaz-e. Az állítások a fejezetek sorrendjét követik; az eredményt az alsó sáv folyamatosan mutatja, az <b>Újrakezdés</b> gombbal bármikor elölről indulhatsz.</p></div>
+    <div class="prose"><p>Döntsd el mind az ötven állításról, hogy igaz-e. Az állítások a fejezetek sorrendjét követik; az eredményt az alsó sáv folyamatosan mutatja, az <b>Újrakezdés</b> gombbal bármikor elölről indulhatsz.</p></div>
     <div class="tf2" id="tf"></div>
 
     <h3 id="eredmenyek">Eredményeid ezen az oldalon</h3>
@@ -1818,7 +2100,7 @@ const SCORE = {
   load() { try { this.data = JSON.parse(localStorage.getItem('sikt-score') || '{}') || {}; } catch (e) { this.data = {}; } },
   render() {
     const el = $('#scoreBoard'); if (!el) return;
-    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', s7: '07 Síkalap vagy mélyalap? (rendező)', tf: '07 Igaz vagy hamis?' };
+    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', q7: '07 Szerkezeti méretezés', s7: '08 Síkalap vagy mélyalap? (rendező)', tf: '08 Igaz vagy hamis?' };
     el.innerHTML = '';
     let so = 0, sn = 0;
     for (const k in names) {
@@ -2333,6 +2615,15 @@ const QUIZ = {
     { q: 'Mi jellemzi a benyomódást (befúródást)?', o: ['Esetleg csak a térszín süppedése; csúszólap a szokásos értelemben nincs', 'Erős felpúposodás az alap mindkét oldalán', 'A görbe hirtelen csúcsa kis süllyedésnél', 'Az alap elfordulása'], a: 0, e: 'Laza szemcsés és puha kötött talajban fordul elő; így nyomódnak a talajba a cölöpök is.' },
     { q: 'Ugyanabban a homokban mélyebbre tesszük az alapot (nő a D/B*). Merre tolódik a viselkedés?', o: ['A benyomódás felé', 'Az általános nyírási törés felé', 'Nem változik', 'A felúszás felé'], a: 0, e: 'Vesić térképén a nagyobb relatív mélységhez egyre nagyobb tömörség kell az általános nyírási töréshez.' },
     { q: 'Mekkora relatív süllyedésnél van a csúcs általános nyírási törésnél?', o: ['Kb. 0,05B', 'Kb. 0,15B', 'Kb. 0,5B', 'Kb. 0,005B'], a: 0, e: 'Helyi nyírási törésnél ez 0,07–0,15B, benyomódásnál 0,15–0,20B.' }
+  ]},
+  q7: { key: 'q7', title: 'Kvíz – a síkalapok szerkezeti méretezése', items: [
+    { q: 'Mi szabja meg a talpfeszültség eloszlását merev alaptest alatt?', o: ['Az eredő nagysága és helye', 'A terhek elrendezése az alaptesten belül', 'Csak az alaptest önsúlya', 'A betonminőség'], a: 0, e: 'A merev alaptest síkja sík marad, ezért csak az eredő számít; a hajlékony alapnál a terhelés helye és eloszlása a lényeges.' },
+    { q: 'Milyen a talpfeszültség merev alaptest alatt, kis tehernél, kötött talajon?', o: ['Nyereg alakú: középen kisebb, a szélek alatt csúcsos', 'Parabola alakú: középen a legnagyobb', 'Háromszög alakú', 'Mindenhol pontosan egyenletes'], a: 0, e: 'Középen az átlag mintegy kétharmada; a szélek alatt a talaj megfolyik, ezért a csúcsok végesek.' },
+    { q: 'Merev alap szemcsés talajon, a térszínen (t = 0). Mekkora a talpfeszültség a szélek alatt?', o: ['Zérus', 'Az átlag kétszerese', 'Az átlaggal egyenlő', 'Elméletileg végtelen'], a: 0, e: 'A szélek alatt semmi nem támasztja meg a szemcséket; az eloszlás parabola, a csúcsa az átlag mintegy kétszerese.' },
+    { q: 'A sávalapot e = B/4 külpontossággal terheljük. Milyen egyszerűsített talpfeszültséggel számolunk?', o: ['Háromszög alakúval, mert e ≥ B/6', 'Trapéz alakúval, mert e &lt; B/2', 'Egyenletessel', 'Nyereg alakúval'], a: 0, e: 'Ha az eredő kilép a belső magból (e ≥ B/6), az alapsík egy része nem dolgozik: σ<sub>1</sub> = 2F / (3c), a nyomott hossz 3c.' },
+    { q: 'Egy lemezalap merevségi viszonyszáma K<sub>s</sub> = 0,004. Hogyan kezeljük?', o: ['Hajlékonynak tekintjük', 'Biztosan merev', 'Merevnek vehető', 'A viszonyszám semmit nem mond'], a: 0, e: '0,01 és 0,001 között az alap hajlékonynak tekintendő, mert így méretezve a terv gazdaságosabb lehet.' },
+    { q: 'Mit állít a Winkler-elv?', o: ['Egy pont elmozdulása csak az ugyanott ható feszültségtől függ, és azzal arányos', 'A talpfeszültség mindig egyenletes', 'A süllyedés a terhelt felület szélességétől független', 'A talaj rugalmas féltérként viselkedik'], a: 0, e: 'e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>, ahol c<sub>i</sub> az ágyazási tényező. A rugók egymástól függetlenek, ezért a teher mellett a modell nem ad süllyedést.' },
+    { q: 'Beton sávalap tömör kavicson: B = 1,20 m, a fal 40 cm vastag. Mekkora legyen legalább az alapmagasság?', o: ['80 cm', '40 cm', '60 cm', '120 cm'], a: 0, e: 'k = (B − b) / 2 = 40 cm; tömör szemcsés talajon k : h = 1 : 2, tehát h ≥ 2 · 40 = 80 cm.' }
   ]}
 };
 
@@ -2396,11 +2687,21 @@ const TF_ITEMS = [
   { s: 'A felúszás (UPL) veszélye főleg nehéz, talajvíz feletti szerkezeteknél lép fel.', a: false, e: 'Könnyű, mélyen a talajvíz alá nyúló szerkezeteknél.' },
   { s: 'A közvetett tervezési eljárás például szondázási eredményekből, tapasztalati képlettel becsli a talajtörési ellenállást.', a: true, e: 'Előnye a kisebb számítási terjedelem.' },
   { s: 'Általános nyírási törésnél a csúszólap kifut a felszínig, és a talaj felpúposodik.', a: true, e: 'Tipikusan az alaptest mellett egyik irányban.' },
-  { s: 'Benyomódásos törésnél határozott csúcs van a teher–süllyedés görbén.', a: false, e: 'Ott nincs csúcs; a görbe folyamatosan, egyre meredekebben halad.' }
+  { s: 'Benyomódásos törésnél határozott csúcs van a teher–süllyedés görbén.', a: false, e: 'Ott nincs csúcs; a görbe folyamatosan, egyre meredekebben halad.' },
+  { s: 'A talpfeszültségek eredőjének egyensúlyt kell tartania a külső teherrel.', a: true, e: 'Az eredő nagysága és helye ezért adott; csak az eloszlás alakja kérdés.' },
+  { s: 'Merev alaptest alatt a talpfeszültség eloszlása attól függ, hogy a teher az alaptesten belül hogyan oszlik el.', a: false, e: 'A merev alapnál csak az eredő helye számít; a terhek elrendezése a hajlékony alapnál lényeges.' },
+  { s: 'Merev alap alatt, kis tehernél a talpfeszültség a szélek felé nő.', a: true, e: 'Ez a nyereg alakú eloszlás; középen az átlag mintegy kétharmada hat.' },
+  { s: 'A teher növelésével a merev alap alatti talpfeszültség-eloszlás alakja nem változik, csak a nagysága.', a: false, e: 'A szélek alatt a talaj megfolyik, a csúcsok letörnek, a törés közelében az eloszlás domború lesz.' },
+  { s: 'Ha az eredő a belső magon kívül hat (e ≥ B/6), az alapsík egy része nem dolgozik.', a: true, e: 'A talaj húzást nem vesz fel: az egyszerűsített eloszlás háromszög, a nyomott hossz 3c.' },
+  { s: 'Ugyanaz a lemez puha talajon merevebbnek mutatkozik, mint tömör talajon.', a: true, e: 'A merevségi viszonyszámban a beton és a talaj modulusának aránya szerepel: K<sub>s</sub> a kisebb E<sub>oed</sub> mellett nagyobb.' },
+  { s: 'Hajlékony lemez alatt a talpfeszültség a nyílások közepén a legnagyobb.', a: false, e: 'Fordítva: a pillérek és a falak alatt ébred feszültségtöbblet, a nyílások közepén az átlagosnál kisebb a talpfeszültség.' },
+  { s: 'Az ágyazási tényező talajállandó: egy adott talajra egyetlen értéke van.', a: false, e: 'Függ a talaj alakváltozási paramétereitől, a szerkezet merevségétől, az alap és a terhelés kiterjedésétől, sőt a terhelés időtartamától is.' },
+  { s: 'A Winkler-féle rugómodellben a terhelt felület mellett a talaj nem süllyed.', a: true, e: 'A rugók egymástól függetlenek; a valódi talajon a teher körül süllyedési teknő alakul ki.' },
+  { s: 'Jobb teherbírású talajon ugyanahhoz a kinyúláshoz alacsonyabb vasalatlan beton alaptest elég.', a: false, e: 'Fordítva: a nagyobb talpfeszültség jobban hajlítja a konzolt, ezért tömör talajon k : h = 1 : 2, kis teherbírású talajon 1 : 1.' }
 ];
 
 // fogalomtár: [fogalom, magyarázat, ugrási cél (azonosító), témakör]
-const GL_TOPICS = [['t1', 'Síkalap vagy mélyalap'], ['t2', 'Alaptípusok'], ['t3', 'Tervezés menete'], ['t4', 'Alapsík'], ['t5', 'Határállapotok'], ['t6', 'Talajtörés']];
+const GL_TOPICS = [['t1', 'Síkalap vagy mélyalap'], ['t2', 'Alaptípusok'], ['t3', 'Tervezés menete'], ['t4', 'Alapsík'], ['t5', 'Határállapotok'], ['t6', 'Talajtörés'], ['t7', 'Szerkezeti méretezés']];
 const GLOSSARY = [
   ['Síkalap', 'A terhet közvetlenül a felszín közeli (1–2 m-en belüli) teherbíró rétegre átadó alap.', 'mikor', 't1'],
   ['Mélyalap', 'Teherközvetítő elemmel (cölöp, résfal, kút- és szekrényalap) a mélyebb teherbíró rétegre alapozó rendszer.', 'mikor', 't1'],
@@ -2455,7 +2756,19 @@ const GLOSSARY = [
   ['Relatív tömörség (T<sub>re</sub>)', 'T<sub>re</sub> = (e<sub>max</sub> − e)/(e<sub>max</sub> − e<sub>min</sub>). A szemcsés talaj tömörségi állapota.', 'lab-toro', 't6'],
   ['Teher–süllyedés görbe', 'Általános nyírási törésnél határozott csúcsa van; helyi nyírási törésnél és benyomódásnál nincs csúcs, a görbe egyre meredekebben halad.', 'lab-toro', 't6'],
   ['Vesić-térkép', 'Mikor melyik tönkremeneteli mód várható a relatív tömörség és a relatív mélység (D/B*) függvényében.', 'lab-toro', 't6'],
-  ['Prandtl-mechanizmus', 'Aktív ék, radiális nyírási zóna és passzív ék – a teherbírási képlet alapja.', 'toro', 't6']
+  ['Prandtl-mechanizmus', 'Aktív ék, radiális nyírási zóna és passzív ék – a teherbírási képlet alapja.', 'toro', 't6'],
+  ['Talpfeszültség', 'Az alapsíkon működő feszültség; az eredője egyensúlyt tart a külső teherrel.', 'szerk', 't7'],
+  ['Merev alaptest', 'Alsó síkja a terhelés hatására sem görbül meg; a talpfeszültséget az eredő helye szabja meg.', 'merev-hajlekony', 't7'],
+  ['Hajlékony alaptest', 'A magasságához képest nagy kiterjedésű alap: meggörbül, a talpfeszültsége a terhek helyét követve hullámzik.', 'merev-hajlekony', 't7'],
+  ['Merevségi viszonyszám (K<sub>s</sub>)', 'Az alap és a talaj merevségének aránya: K<sub>s</sub> = (1/12)·(E<sub>b</sub>·I<sub>ta</sub>)/(E<sub>oed</sub>·I<sub>sa</sub>). 0,1 felett merev, 0,01 alatt hajlékony.', 'merev-hajlekony', 't7'],
+  ['Nyereg alakú talpfeszültség', 'Merev alap alatt, kis tehernél: középen az átlag mintegy kétharmada, a szélek alatt csúcs.', 'lab-talp', 't7'],
+  ['Egyszerűsített talpfeszültség', 'Lineáris eloszlás a méretezéshez: központos tehernél egyenletes, e < B/6 esetén trapéz, e ≥ B/6 esetén háromszög.', 'egyszerusites', 't7'],
+  ['Belső mag', 'Az alapsík középső harmada: ha az eredő ezen belül hat (e < B/6), az egész alapsík nyomott.', 'egyszerusites', 't7'],
+  ['Talaj–szerkezet kölcsönhatás', 'A süllyedések eloszlása függ a talpfeszültségek eloszlásától, és fordítva; a lemez és az épület merevsége is beleszól.', 'hajlekony-alap', 't7'],
+  ['Winkler-elv', 'Egy pont elmozdulása csak az ott ható feszültségtől függ, és azzal arányos: e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>.', 'winkler', 't7'],
+  ['Ágyazási tényező', 'A Winkler-modell rugóállandója (kN/m³): a talpfeszültség és a süllyedés hányadosa. Nem talajállandó, az alap szélességétől is függ.', 'agyazasi', 't7'],
+  ['Rugalmas ágyazású gerenda', 'Rugósorra támaszkodó gerenda: így méretezzük hosszirányban a szalagalapot.', 'agyazasi', 't7'],
+  ['Kinyúlás (k)', 'Az alaptest konzolos túlnyúlása a fal síkján túl: k = (B − b) / 2. Az alapmagasságot a k : h arány adja meg.', 'magassag', 't7']
 ];
 
 // rendező játék: síkalap (s) vagy mélyalap (m)?
@@ -4469,6 +4782,665 @@ onReady(() => renderQuiz($('#quiz6'), QUIZ.q6));
 
 </script>
 <script>
+/* ===== 07 – Szerkezeti méretezés: számítómag (talpfeszültség, merevség, ágyazás) =====
+   Síkbeli alakváltozás, 1 m hosszú sáv. A talaj rugalmas féltér (a felszín süllyedése a sávterhek hatásából),
+   a szélek alatt a talaj helyi teherbírása korlátoz (képlékeny megfolyás), húzás az alapsíkon nincs.
+   Mértékegységek: m, kN, kPa. */
+const SZ = (() => {
+  const NU = 0.3, EB = 30e6;                     // talaj Poisson-tényezője; beton rugalmassági modulusa (kPa)
+  const fromOed = Eo => Eo * (1 + NU) * (1 - 2 * NU) / (1 - NU);
+  // sűrű egyenletrendszer – Gauss-kiküszöbölés részleges főelemkiválasztással
+  function solve(A, b) {
+    const n = b.length;
+    for (let c = 0; c < n; c++) {
+      let p = c, mx = Math.abs(A[c][c]);
+      for (let r = c + 1; r < n; r++) { const v = Math.abs(A[r][c]); if (v > mx) { mx = v; p = r; } }
+      if (mx < 1e-14) return null;
+      if (p !== c) { const t = A[p]; A[p] = A[c]; A[c] = t; const tb = b[p]; b[p] = b[c]; b[c] = tb; }
+      const Ac = A[c], d = Ac[c];
+      for (let r = c + 1; r < n; r++) {
+        const Ar = A[r], f = Ar[c] / d; if (!f) continue;
+        for (let k = c; k < n; k++) Ar[k] -= f * Ac[k];
+        b[r] -= f * b[c];
+      }
+    }
+    const x = new Array(n);
+    for (let r = n - 1; r >= 0; r--) { let s = b[r]; const Ar = A[r]; for (let k = r + 1; k < n; k++) s -= Ar[k] * x[k]; x[r] = s / Ar[r]; }
+    return x;
+  }
+  const grid = (L, n) => { const dx = L / n, x = []; for (let i = 0; i < n; i++) x.push(-L / 2 + (i + 0.5) * dx); return { x, dx }; };
+  // a féltér hajlékonysági mátrixa: s_i = Σ F_ij·p_j (+ tetszőleges állandó)
+  function flexHalf(x, dx, E) {
+    const k = 2 * (1 - NU * NU) / (Math.PI * E), a = dx / 2, n = x.length;
+    const g = u => { const p = u + a, m = u - a; return -((p ? p * Math.log(Math.abs(p)) : 0) - (m ? m * Math.log(Math.abs(m)) : 0)); };
+    const F = [];
+    for (let i = 0; i < n; i++) { const r = new Array(n); for (let j = 0; j < n; j++) r[j] = k * g(x[i] - x[j]); F.push(r); }
+    return F;
+  }
+  // Winkler-ágyazás: s_i = p_i / c
+  function flexWinkler(n, c) { const F = []; for (let i = 0; i < n; i++) { const r = new Array(n).fill(0); r[i] = 1 / c; F.push(r); } return F; }
+  // szabad végű gerenda merevségi mátrixa (véges differencia): K·w = csomóponti erők
+  function beamK(n, dx, EI) {
+    const K = []; for (let i = 0; i < n; i++) K.push(new Array(n).fill(0));
+    const f = EI / (dx * dx * dx), s = [1, -2, 1];
+    for (let r = 0; r < n - 2; r++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) K[r + a][r + b] += f * s[a] * s[b];
+    return K;
+  }
+  const matVec = (M, v) => M.map(r => { let s = 0; for (let j = 0; j < v.length; j++) s += r[j] * v[j]; return s; });
+
+  /* ---- teherbírási tényezők és a talaj helyi teherbírása a merev sáv alatt ---- */
+  function Nfac(phiDeg) {
+    const ph = phiDeg * Math.PI / 180;
+    if (phiDeg < 0.01) return { Nq: 1, Nc: Math.PI + 2, Ng: 0 };
+    const Nq = Math.exp(Math.PI * Math.tan(ph)) * Math.pow(Math.tan(Math.PI / 4 + ph / 2), 2);
+    return { Nq, Nc: (Nq - 1) / Math.tan(ph), Ng: 2 * (Nq - 1) * Math.tan(ph) };
+  }
+  // p_lim(x) = c·N_c + q·N_q + (a szélességi tag harang alakban elosztva); a szélesség mentén összegezve éppen R.
+  // A szélességi tag a széleken zérus (ott semmi nem támasztja meg a szemcséket), középen az átlagának kétszerese.
+  const BELL = 2.4, BELLAVG = 0.4986;               // ∫₀¹ (1 − u²)^2,4 du
+  function plimOf(soil, B, t, x) {
+    const N = Nfac(soil.phi), q = soil.gamma * t, a = 0.5 * soil.gamma * B * N.Ng / BELLAVG;
+    return x.map(xi => soil.c * N.Nc + q * N.Nq + a * Math.pow(Math.max(0, 1 - Math.pow(2 * xi / B, 2)), BELL));
+  }
+  // a talaj hajlékonysága a merev sáv alatt: szemcsés talajban a merevség a megtámasztással (a helyi teherbírással) nő,
+  // ezért a szélek alatt lágyabb, középen merevebb; kötött talajban egyenletes
+  function flexSoil(x, dx, B, lim, granular) {
+    const k = 2 * (1 - NU * NU) / (Math.PI * 2e4), a = dx / 2, n = x.length;
+    const g = u => { const p = u + a, m = u - a; return -((p ? p * Math.log(Math.abs(p)) : 0) - (m ? m * Math.log(Math.abs(m)) : 0)); };
+    const gr = g(3 * B), mx = Math.max(...lim), kap = lim.map(v => granular ? Math.max(0.03, Math.sqrt(v / mx)) : 1), F = [];
+    for (let i = 0; i < n; i++) { const r = new Array(n); for (let j = 0; j < n; j++) r[j] = k * (g(x[i] - x[j]) - gr) / Math.sqrt(kap[i] * kap[j]); F.push(r); }
+    return F;
+  }
+  const Rcentral = (soil, B, t) => { const N = Nfac(soil.phi); return B * (soil.c * N.Nc + soil.gamma * t * N.Nq + 0.5 * soil.gamma * B * N.Ng); };
+
+  /* ---- merev sávalap: talpfeszültség adott V teherre és e külpontosságra ----
+     állapotok csomópontonként: 0 rugalmas érintkezés (p ismeretlen), 1 megfolyt (p = p_lim, többletsüllyedés ismeretlen),
+     2 elvált (p = 0, hézag ismeretlen) */
+  function rigid(o) {
+    const n = o.n || 61, { x, dx } = grid(o.B, n), F = o.F || flexHalf(x, dx, o.E || 2e4);
+    const lim = o.plim || x.map(() => Infinity), free = !!o.free;      // free: korlát nélküli (elméleti) megoldás
+    const st = new Array(n).fill(0);
+    let u = null, ok = false, it = 0;
+    for (; it < 90; it++) {
+      const N = n + 2, A = [], b = [];
+      for (let i = 0; i < n; i++) {
+        const r = new Array(N).fill(0); let rhs = 0;
+        for (let j = 0; j < n; j++) { if (st[j] === 0) r[j] += F[i][j]; else if (st[j] === 1) rhs -= F[i][j] * lim[j]; }
+        if (st[i] === 1) r[i] += 1; else if (st[i] === 2) r[i] -= 1;
+        r[n] = -1; r[n + 1] = -x[i];
+        A.push(r); b.push(rhs);
+      }
+      const r1 = new Array(N).fill(0), r2 = new Array(N).fill(0); let b1 = o.V, b2 = o.V * (o.e || 0);
+      for (let j = 0; j < n; j++) { if (st[j] === 0) { r1[j] = dx; r2[j] = dx * x[j]; } else if (st[j] === 1) { b1 -= lim[j] * dx; b2 -= lim[j] * dx * x[j]; } }
+      A.push(r1, r2); b.push(b1, b2);
+      // sorok skálázása (a hajlékonyság nagyságrendje ~1e-5)
+      const sc = 1 / Math.abs(F[0][0] || 1); for (let i = 0; i < n; i++) { for (let k = 0; k < N; k++) A[i][k] *= sc; b[i] *= sc; }
+      u = solve(A, b); if (!u) break;
+      if (free) { ok = true; break; }
+      let ch = 0;
+      for (let i = 0; i < n; i++) {
+        if (st[i] === 0) { if (u[i] > lim[i] * (1 + 1e-9) + 1e-9) { st[i] = 1; ch++; } else if (u[i] < -1e-9) { st[i] = 2; ch++; } }
+        else if (u[i] < -1e-10) { st[i] = 0; ch++; }
+      }
+      if (!ch) { ok = true; break; }
+    }
+    if (!u) return { ok: false, x, dx, p: lim.map(v => (isFinite(v) ? v : 0)), st };
+    const p = x.map((_, i) => st[i] === 0 ? u[i] : st[i] === 1 ? lim[i] : 0);
+    const nfree = st.filter(s => s === 0).length;
+    return { ok: ok && nfree >= 2, x, dx, p, st, a: u[n], b: u[n + 1], it };
+  }
+  // a legnagyobb teher, amelyet a helyi teherbírás az adott külpontossággal még egyensúlyoz (felezéssel)
+  function Rmax(soil, B, t, e, F, n) {
+    n = n || 61; const { x } = grid(B, n), lim = plimOf(soil, B, t, x);
+    let lo = 0, hi = Math.min(Rcentral(soil, B, t), lim.reduce((s, v) => s + v, 0) * B / n);
+    if (!e) return hi;
+    for (let k = 0; k < 22; k++) { const mid = (lo + hi) / 2, r = rigid({ B, n, F, plim: lim, V: mid, e }); if (r.ok) lo = mid; else hi = mid; }
+    return lo;
+  }
+  // egyszerűsített (lineáris) talpfeszültség: egyenletes, trapéz vagy háromszög
+  function linear(V, B, e) {
+    e = Math.abs(e || 0);
+    if (e < 1e-9) return { kind: 'egy', s1: V / B, s2: V / B, len: B };
+    if (e < B / 6 - 1e-9) return { kind: 'trap', s1: V / B * (1 + 6 * e / B), s2: V / B * (1 - 6 * e / B), len: B };
+    const c = B / 2 - e; return { kind: 'har', s1: 2 * V / (3 * c), s2: 0, len: Math.min(B, 3 * c) };
+  }
+
+  /* ---- hajlékony lemezsáv rugalmas ágyazáson ----
+     o: L, h, Eoed (féltér) vagy cW (Winkler, kN/m³), q (kN/m² egyenletes), P: [{x, P}] (kN/m),
+     rigidB: merev épület (a pillérpontok egy egyenesen süllyednek, a pillérerők átrendeződnek) */
+  function plate(o) {
+    const n = o.n || 81, { x, dx } = grid(o.L, n);
+    const F = o.cW ? flexWinkler(n, o.cW) : flexHalf(x, dx, fromOed(o.Eoed));
+    const EI = EB * Math.pow(o.h, 3) / 12, K = beamK(n, dx, EI);
+    const cols = (o.P || []).map(c => { const f = (c.x + o.L / 2) / dx - 0.5, i0 = clamp(Math.floor(f), 0, n - 2), t = clamp(f - i0, 0, 1); return { i0, t, P: c.P, x: c.x }; });
+    const m = o.rigidB ? cols.length : 0, N = n + (m ? m + 2 : 0);
+    const st = new Array(n).fill(0);              // 0 érintkezik, 1 megfolyt (p = cap), 2 elvált
+    const cap = o.cap || Infinity;
+    const KF = K.map(r => { const out = new Array(n).fill(0); for (let k = 0; k < n; k++) { const v = r[k]; if (!v) continue; const Fk = F[k]; for (let j = 0; j < n; j++) out[j] += v * Fk[j]; } return out; });
+    const sc = EI / (dx * dx * dx) * Math.abs(F[0][0]) + dx;
+    let u = null;
+    for (let it = 0; it < 40; it++) {
+      const A = [], b = [];
+      for (let i = 0; i < n; i++) {
+        const r = new Array(N).fill(0);
+        let rhs = (o.q || 0) * dx;
+        for (let j = 0; j < n; j++) {
+          if (st[j] === 0) r[j] = KF[i][j] + (i === j ? dx : 0);
+          else { r[j] = K[i][j]; if (st[j] === 1) rhs -= (KF[i][j] + (i === j ? dx : 0)) * cap; }
+        }
+        if (!m) cols.forEach(c => { if (i === c.i0) rhs += c.P * (1 - c.t); if (i === c.i0 + 1) rhs += c.P * c.t; });
+        else cols.forEach((c, k) => { if (i === c.i0) r[n + k] -= (1 - c.t); if (i === c.i0 + 1) r[n + k] -= c.t; });
+        A.push(r); b.push(rhs);
+      }
+      if (m) {
+        const Pt = cols.reduce((s, c) => s + c.P, 0), Mt = cols.reduce((s, c) => s + c.P * c.x, 0);
+        cols.forEach((c, k) => {                 // w(x_k) − a − b·x_k = 0
+          const r = new Array(N).fill(0);
+          let rhs = 0;
+          [[c.i0, 1 - c.t], [c.i0 + 1, c.t]].forEach(([i, wt]) => { for (let j = 0; j < n; j++) { if (st[j] === 0) r[j] += wt * F[i][j]; else { if (i === j) r[j] += wt; if (st[j] === 1) rhs -= wt * F[i][j] * cap; } } });
+          r[n + m] = -1; r[n + m + 1] = -c.x;
+          const s2 = sc / Math.abs(F[0][0]); for (let j = 0; j < N; j++) r[j] *= s2;
+          A.push(r); b.push(rhs * s2);
+        });
+        const r1 = new Array(N).fill(0), r2 = new Array(N).fill(0);
+        cols.forEach((c, k) => { r1[n + k] = 1; r2[n + k] = c.x; });
+        A.push(r1, r2); b.push(Pt, Mt);
+      }
+      u = solve(A, b); if (!u) return null;
+      let ch = 0;
+      for (let i = 0; i < n; i++) {
+        if (st[i] === 0) { if (u[i] < -1e-7) { st[i] = 2; ch++; } else if (u[i] > cap * (1 + 1e-9)) { st[i] = 1; ch++; } }
+        else if (u[i] < -1e-12) { st[i] = 0; ch++; }
+      }
+      if (!ch) break;
+    }
+    // megfolyt és elvált csomópontban az ismeretlen a lemez és a rugalmas talajfelszín közti különbség
+    const p = x.map((_, i) => st[i] === 0 ? u[i] : st[i] === 1 ? cap : 0), gap = x.map((_, i) => st[i] === 0 ? 0 : u[i]);
+    const w = matVec(F, p).map((v, i) => v + gap[i]);
+    const M = x.map((_, i) => (i === 0 || i === n - 1) ? 0 : -EI * (w[i - 1] - 2 * w[i] + w[i + 1]) / (dx * dx));
+    const Pc = m ? cols.map((c, k) => u[n + k]) : cols.map(c => c.P);
+    const tot = (o.q || 0) * o.L + cols.reduce((s, c) => s + c.P, 0);
+    return { x, dx, p, w, M, st, Pc, pavg: tot / o.L, EI };
+  }
+  // merevségi viszonyszám (DIN 4018): K_s = (1/12)·(E_b/E_oed)·(h/L)³
+  const Ks = (h, L, Eoed) => EB / Eoed * Math.pow(h / L, 3) / 12;
+  function KsClass(k) { return k > 0.5 ? 0 : k > 0.1 ? 1 : k > 0.01 ? 2 : k > 0.001 ? 3 : 4; }
+
+  /* ---- ágyazási tényező: c = q / s; a süllyedés a határmélységig (σ_z = 0,2·σ_0) összegezve, a sáv tengelyében ---- */
+  function bedding(o) {
+    const B = o.B, q = o.q, gam = o.gamma || 19, D = o.D || 1, dz = Math.min(0.05, B / 60);
+    const sz = z => { const a = 2 * Math.atan(B / (2 * z)); return q / Math.PI * (a + Math.sin(a)); };
+    let s = 0, m0 = 0; const prof = [];
+    for (let z = dz / 2; z < 80; z += dz) {
+      const v = sz(z), s0 = gam * (D + z);
+      if (v < 0.2 * s0) { m0 = z - dz / 2; break; }
+      const E = (o.impr && z < o.impr.depth) ? o.Eoed * o.impr.fac : o.Eoed;
+      s += v / E * dz; if (prof.length < 2000) prof.push([z, v, s0]);
+      m0 = z;
+    }
+    return { s, m0, c: q / s, prof, sz };
+  }
+  return { NU, EB, fromOed, solve, grid, flexSoil, flexHalf, flexWinkler, beamK, Nfac, plimOf, Rcentral, rigid, Rmax, linear, plate, Ks, KsClass, bedding };
+})();
+
+</script>
+<script>
+/* ===== 07 – Szerkezeti méretezés: laborok (2D rajzok, vezérlés); a 3D nézetek az s3d_szerk.js-ben ===== */
+const SZS = { rg: null, pl: null, mg: null };      // a laborok pillanatnyi állapota a 3D nézetekhez
+onReady(function szerkUI() {
+  const sec = $('#szerk'); if (!sec) return;
+  const emit = lab => window.dispatchEvent(new CustomEvent('szerk', { detail: { lab } }));
+  const setH = (el, html) => { if (!el || el.__h === html) return; el.__h = html; el.innerHTML = html; };
+  const setT = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  const dc = s => EN ? s.replace(/(\d),(\d)/g, '$1.$2') : s;
+  const C = () => ({ k: cssv('--k', sec), ks: cssv('--ks', sec), ink: cssv('--ink'), ink2: cssv('--ink-2'), ink3: cssv('--ink-3'), card: cssv('--card'), card2: cssv('--card-2'), line: cssv('--line'), ok: cssv('--ok'), bad: cssv('--bad'), warn: cssv('--warn'), lime: cssv('--lime-ink') || cssv('--lime'), water: cssv('--water') });
+  const F = (wgt, px, mono) => `${wgt} ${px}px ${mono ? '"IBM Plex Mono", monospace' : '"IBM Plex Sans", sans-serif'}`;
+  function prep(cv, ratio, minH, maxH) {
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const w = Math.max(200, Math.round(cv.clientWidth || cv.parentNode.clientWidth || 360)), h = Math.round(clamp(w * ratio, minH, maxH));
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  // szöveg valódi alsó indexszel („σ_1”, „p_{átl}”), világos udvarral; align: 'l' | 'r' | 'c'
+  function txt(ctx, str, x, y, col, align, noHalo) {
+    const parts = []; const re = /_(\{[^}]*\}|[A-Za-z0-9])/g; let last = 0, mm;
+    while ((mm = re.exec(str))) { if (mm.index > last) parts.push([str.slice(last, mm.index), 0]); parts.push([mm[1].replace(/[{}]/g, ''), 1]); last = re.lastIndex; }
+    if (last < str.length) parts.push([str.slice(last), 0]);
+    const base = ctx.font, px = parseFloat((base.match(/([\d.]+)px/) || [0, 12])[1]), small = base.replace(/[\d.]+px/, (px * 0.72).toFixed(1) + 'px');
+    let tw = 0; parts.forEach(q => { ctx.font = q[1] ? small : base; q[2] = ctx.measureText(q[0]).width; tw += q[2]; });
+    const x0 = align === 'r' ? x - tw : align === 'c' ? x - tw / 2 : x;
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 3.4; ctx.strokeStyle = cssv('--card');
+    for (let pass = noHalo ? 1 : 0; pass < 2; pass++) { let cx = x0; parts.forEach(q => { ctx.font = q[1] ? small : base; const yy = y + (q[1] ? px * 0.28 : 0); if (pass) { ctx.fillStyle = col; ctx.fillText(q[0], cx, yy); } else ctx.strokeText(q[0], cx, yy); cx += q[2]; }); }
+    ctx.restore(); ctx.font = base; return tw;
+  }
+  // talajkitöltés: finom, eljárásos mintázat (homok: pöttyök, agyag: hullámok)
+  const PAT = {};
+  function soilPat(ctx, kind) {
+    const dark = isDark(), key = kind + (dark ? 'd' : 'l'); if (PAT[key]) return PAT[key];
+    const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
+    const base = kind === 's' ? (dark ? '#5f4f30' : '#e6cf9a') : kind === 'k' ? (dark ? '#573f2c' : '#cfa57d') : (dark ? '#4a4338' : '#c9bda3');
+    const ink = kind === 's' ? (dark ? '#8f7a4c' : '#b49257') : kind === 'k' ? (dark ? '#7b5a3f' : '#a27a55') : (dark ? '#6c6252' : '#a2957a');
+    g.fillStyle = base; g.fillRect(0, 0, 48, 48); g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = 1;
+    let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    if (kind === 'k') for (let y = 6; y < 48; y += 12) { g.beginPath(); for (let x = -6; x <= 54; x += 12) { g.moveTo(x + (y % 24 ? 6 : 0), y); g.quadraticCurveTo(x + 3 + (y % 24 ? 6 : 0), y - 2.2, x + 7 + (y % 24 ? 6 : 0), y); } g.globalAlpha = 0.55; g.stroke(); }
+    else for (let i = 0; i < 26; i++) { g.globalAlpha = 0.35 + 0.4 * r(); g.beginPath(); g.arc(r() * 48, r() * 48, 0.6 + r() * 0.9, 0, 7); g.fill(); }
+    return (PAT[key] = ctx.createPattern(c, 'repeat'));
+  }
+  function arrow(ctx, x1, y1, x2, y2, col, lw) {
+    const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(6, (lw || 2) * 3.2);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hl * 0.7, y2 - Math.sin(a) * hl * 0.7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - Math.cos(a - 0.42) * hl, y2 - Math.sin(a - 0.42) * hl); ctx.lineTo(x2 - Math.cos(a + 0.42) * hl, y2 - Math.sin(a + 0.42) * hl); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function dim(ctx, x1, y1, x2, y2, label, col, side) {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    [[x1, y1], [x2, y2]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x - 4, y + 4); ctx.lineTo(x + 4, y - 4); ctx.lineWidth = 1.4; ctx.stroke(); });
+    ctx.font = F(600, 11.5, 1); const vert = Math.abs(x2 - x1) < Math.abs(y2 - y1);
+    if (vert) txt(ctx, label, (x1 + x2) / 2 + (side < 0 ? -11 : 11), (y1 + y2) / 2 + 4, col, side < 0 ? 'r' : 'l'); else txt(ctx, label, (x1 + x2) / 2, (y1 + y2) / 2 + (side < 0 ? -6 : 15), col, 'c');
+    ctx.restore();
+  }
+  const concrete = ctx => { const d = isDark(); return { fill: d ? '#8d918c' : '#c3c5c0', edge: d ? '#d5d9d3' : '#4b524d' }; };
+  const brick = (ctx, x, y, w, h) => {              // falazat: téglasorok
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = isDark() ? '#8a4a36' : '#b9593f'; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = isDark() ? '#c9b7a6' : '#ead9c8'; ctx.lineWidth = 1; const rh = 7;
+    for (let r = 0, yy = y + h; yy > y - rh; yy -= rh, r++) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); for (let xx = x + (r % 2 ? 8 : 0); xx < x + w; xx += 16) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy - rh); ctx.stroke(); } }
+    ctx.restore(); ctx.strokeStyle = cssv('--ink-2'); ctx.lineWidth = 1.2; ctx.strokeRect(x, y, w, h);
+  };
+
+  /* ================= merev sávalap ================= */
+  const SOIL = { k: { c: 80, phi: 0, gamma: 19 }, s: { c: 0, phi: 32, gamma: 19 } };
+  const RG = { soil: 'k', B: 2, t: 1, lam: 0.2, eB: 0, th: true, lin: true };
+  const cache = {};
+  function rigidState(P, n) {
+    n = n || 61; const soil = SOIL[P.soil], e = P.eB * P.B;
+    const g = SZ.grid(P.B, n), lim = SZ.plimOf(soil, P.B, P.t, g.x);
+    const fk = `F${P.soil}|${P.B}|${P.t}|${n}`, Fm = cache[fk] || (cache[fk] = SZ.flexSoil(g.x, g.dx, P.B, lim, P.soil === 's'));
+    const f0 = `F0|${P.B}|${n}`, F0 = cache[f0] || (cache[f0] = SZ.flexSoil(g.x, g.dx, P.B, lim, false));
+    const rk = `R${P.soil}|${P.B}|${P.t}|${P.eB}|${n}`; const R = cache[rk] || (cache[rk] = SZ.Rmax(soil, P.B, P.t, e, Fm, n));
+    const V = P.lam * R;
+    const res = SZ.rigid({ B: P.B, n, F: Fm, plim: lim, V, e });
+    const th = SZ.rigid({ B: P.B, n, F: F0, V, e, free: true });
+    return { P, soil, e, R, V, lim, res, th, lin: SZ.linear(V, P.B, e), x: g.x, dx: g.dx, pavg: V / P.B };
+  }
+  function drawRigid(cv, S, o) {
+    o = o || {}; const mini = !!o.mini, P = S.P, col = C();
+    const { ctx, w, h } = mini ? prep(cv, 0.72, 150, 210) : prep(cv, 0.6, 300, 460);
+    const pxm = (mini ? 0.62 : 0.52) * w / (mini ? P.B : 3), cx = w / 2, vs = Math.min(pxm, mini ? 30 : 44);
+    const yG = mini ? h * 0.2 : h * 0.19, yB = yG + P.t * vs, hf = 0.55 * vs, x0 = cx - P.B / 2 * pxm, x1 = cx + P.B / 2 * pxm;
+    const X = xx => cx + xx * pxm;
+    // talaj
+    ctx.fillStyle = soilPat(ctx, P.soil); ctx.fillRect(0, yG, w, h - yG);
+    ctx.fillStyle = col.card; ctx.globalAlpha = 0.55; ctx.fillRect(0, yB, w, h - yB); ctx.globalAlpha = 1;       // a diagram mögött halványabb
+    ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, yG); ctx.lineTo(x0 - 2, yG); ctx.moveTo(x1 + 2, yG); ctx.lineTo(w, yG); ctx.stroke();
+    // alaptest (téglalap, vízszintes tetővel) és fal
+    const cc = concrete(ctx), wallW = Math.max(10, 0.38 * pxm), top = yB - hf;
+    ctx.fillStyle = cc.fill; ctx.fillRect(x0, top, x1 - x0, hf); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.5; ctx.strokeRect(x0, top, x1 - x0, hf);
+    brick(ctx, cx - wallW / 2, mini ? 6 : 12, wallW, top - (mini ? 6 : 12));
+    // diagram
+    const dTop = yB + 1, dH = h - dTop - (mini ? 10 : 34), pS = dH / (Math.max(...S.lim) * 1.06), Yp = p => dTop + Math.min(p * pS, dH + 6);
+    // a talaj helyi teherbírása (burkoló)
+    if (!mini) { ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = col.ink3; ctx.lineWidth = 1.3; ctx.beginPath(); S.x.forEach((xx, i) => { const y = Yp(S.lim[i]); i ? ctx.lineTo(X(xx), y) : ctx.moveTo(X(xx), y); }); ctx.stroke(); ctx.restore(); }
+    // valódi (gyakorlati) eloszlás
+    const p = S.res.p, n = p.length, hw = S.dx / 2 * pxm;
+    ctx.beginPath(); ctx.moveTo(x0, dTop);
+    for (let i = 0; i < n; i++) { const y = Yp(p[i]); ctx.lineTo(X(S.x[i]) - (i ? 0 : hw), y); if (i === n - 1) ctx.lineTo(x1, y); }
+    ctx.lineTo(x1, dTop); ctx.closePath();
+    const gr = ctx.createLinearGradient(0, dTop, 0, dTop + dH); gr.addColorStop(0, col.k + '55'); gr.addColorStop(1, col.k + 'cc'); ctx.fillStyle = gr; ctx.fill();
+    ctx.strokeStyle = col.k; ctx.lineWidth = 2.2; ctx.stroke();
+    // feszültségnyilak a talp alatt
+    ctx.globalAlpha = 0.75; for (let i = 2; i < n - 1; i += mini ? 5 : 4) { const y = Yp(p[i]); if (y - dTop > 14) arrow(ctx, X(S.x[i]), y - 3, X(S.x[i]), dTop + 3, col.k, 1.3); } ctx.globalAlpha = 1;
+    // megfolyt és elvált szakaszok a talp vonalán
+    for (let i = 0; i < n; i++) { const st = S.res.st[i]; if (!st) continue; ctx.strokeStyle = st === 1 ? col.bad : col.ink3; ctx.lineWidth = st === 1 ? 4 : 2; if (st === 2) ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(S.x[i]) - hw, dTop + 1); ctx.lineTo(X(S.x[i]) + hw, dTop + 1); ctx.stroke(); ctx.setLineDash([]); }
+    // elméleti (rugalmas) eloszlás
+    if (P.th && !mini || o.th) {
+      ctx.save(); ctx.beginPath(); ctx.rect(x0 - 2, dTop, x1 - x0 + 4, dH + 8); ctx.clip(); ctx.setLineDash([6, 4]); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.5; ctx.beginPath();
+      S.th.p.forEach((v, i) => { const y = dTop + Math.max(0, v) * pS; i ? ctx.lineTo(X(S.x[i]), y) : ctx.moveTo(X(S.x[i]), y); }); ctx.stroke(); ctx.restore();
+    }
+    // egyszerűsített, lineáris eloszlás
+    if (P.lin && !mini) {
+      const L = S.lin, sgn = S.e >= 0 ? 1 : -1; ctx.save(); ctx.setLineDash([9, 5]); ctx.strokeStyle = col.lime; ctx.lineWidth = 2.2; ctx.beginPath();
+      const xa = sgn > 0 ? x1 : x0, xb = sgn > 0 ? x1 - L.len * pxm : x0 + L.len * pxm;   // σ1 a teher felőli szélen
+      ctx.moveTo(xa, dTop); ctx.lineTo(xa, Yp(L.s1)); ctx.lineTo(xb, Yp(L.s2)); ctx.lineTo(xb, dTop); ctx.stroke(); ctx.restore();
+      ctx.font = F(600, 11.5, 1);
+      txt(ctx, `σ_1 = ${fmt(L.s1, 0)} kPa`, xa + (sgn > 0 ? 8 : -8), Math.min(Yp(L.s1), dTop + dH) + 4, col.lime, sgn > 0 ? 'l' : 'r');
+      if (L.kind !== 'egy') txt(ctx, L.s2 > 0.5 ? `σ_2 = ${fmt(L.s2, 0)} kPa` : 'σ_2 = 0', xb + (sgn > 0 ? -8 : 8), Math.max(Yp(L.s2), dTop + 12) + 4, col.lime, sgn > 0 ? 'r' : 'l');
+    }
+    if (mini) return;
+    // teher
+    const xe = X(S.e), aTop = 4, vLen = clamp(24 + 46 * P.lam, 26, 70);
+    arrow(ctx, xe, aTop, xe, aTop + vLen, col.bad, 3.2);
+    ctx.font = F(700, 13, 1); txt(ctx, `V = ${fmt(S.V, 0)} kN/m`, xe + (S.e > 0.02 ? 10 : wallW / 2 + 10), aTop + 14, col.bad, 'l');
+    if (S.e > 0.004) { ctx.strokeStyle = col.ink3; ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, aTop + 2); ctx.lineTo(cx, top); ctx.stroke(); ctx.setLineDash([]); dim(ctx, cx, aTop + vLen + 10, xe, aTop + vLen + 10, `e = ${fmt(S.e, 2)} m`, col.ink2, -1); }
+    // méretek
+    dim(ctx, x0, h - 12, x1, h - 12, `B = ${fmt(P.B, 2)} m`, col.ink2, -1);
+    if (P.t > 0.04) dim(ctx, x1 + 26, yG, x1 + 26, yB, `t = ${fmt(P.t, 2)} m`, col.ink2, 1);
+    ctx.font = F(500, 11, 0); txt(ctx, P.soil === 'k' ? 'kötött talaj' : 'szemcsés talaj', 10, yG + 16, col.ink2, 'l');
+    txt(ctx, 'a talaj helyi teherbírása', w - 10, Yp(S.lim[0]) < dTop + 20 ? dTop + dH - 4 : Yp(S.lim[0]) - 6, col.ink3, 'r');
+  }
+  function rgCaption(S) {
+    const p = S.res.p, n = p.length, mid = p[(n - 1) / 2] / S.pavg, yl = S.res.st.filter(v => v === 1).length / n, lift = S.res.st.filter(v => v === 2).length / n;
+    const edge = Math.max(p[0], p[n - 1]) / S.pavg, lam = S.P.lam;
+    let ph, cls, t;
+    if (S.P.eB > 0.004 && lift > 0.02) { ph = 'a talp egy része elvált'; cls = 'warn'; t = `A nagy külpontosság miatt az alapsík ${fmt(lift * 100, 0)} %-a nem dolgozik: ott a talaj nem tud húzást felvenni.`; }
+    else if (S.P.soil === 's' && S.P.t < 0.06) { ph = lam > 0.8 ? 'törés közelében: parabola' : 'parabola alak'; cls = lam > 0.8 ? 'bad' : 'ok'; t = `A térszínen a szélek alatt semmi nem támasztja meg a szemcséket: ott a feszültség zérus. A csúcs középen van, az átlag ${fmt(Math.max(...p) / S.pavg, 2)}-szorosa.`; }
+    else if (yl < 0.12 && edge > 1.3) { ph = 'kis teher: nyereg alak'; cls = 'ok'; t = `Középen az átlag ${fmt(mid, 2)}-szorosa, a szélek felé nő. A szélek alatt már megfolyt a talaj (piros szakasz), ezért a csúcs véges.`; }
+    else if (lam < 0.8) { ph = 'növekvő teher: kiegyenlítődés'; cls = 'warn'; t = `A talp ${fmt(yl * 100, 0)} %-a alatt megfolyt a talaj: a csúcsok ellaposodnak, a teher befelé rendeződik át. Középen már az átlag ${fmt(mid, 2)}-szorosa hat.`; }
+    else { ph = 'törés közelében'; cls = 'bad'; t = S.P.soil === 'k' ? 'A talp szinte teljes szélességében megfolyt a talaj: az eloszlás közel egyenletes, tartalék már csak középen van.' : `A feszültség a közép felé húzódott: az eloszlás domború, a csúcs az átlag ${fmt(Math.max(...p) / S.pavg, 2)}-szorosa.`; }
+    return { ph, cls, t };
+  }
+  function rgOut() {
+    const S = rigidState(RG); SZS.rg = S;
+    setT($('#rgLamO'), `${fmt(RG.lam * 100, 0)} %`); setT($('#rgEO'), RG.eB < 0.0025 ? '0 (központos)' : `${fmt(RG.eB, 3)} · ${RG.eB < 1 / 6 ? 'e < B/6' : 'e ≥ B/6'}`);
+    setT($('#rgBO'), `${fmt(RG.B, 2)} m`); setT($('#rgTO'), `${fmt(RG.t, 2)} m`);
+    const L = S.lin, cap = rgCaption(S), pv = $('#rgPhase'); const cn = 'verdict ' + cap.cls; if (pv.className !== cn) pv.className = cn; setT(pv, cap.ph); setH($('#rgCap'), cap.t);
+    const kind = { egy: 'egyenletes', trap: 'trapéz', har: 'háromszög' }[L.kind];
+    setH($('#rgKpi'), `<div><small>Teher és ellenállás</small><b>${fmt(S.V, 0)} / ${fmt(S.R, 0)} kN/m</b></div><div><small>Átlagos talpfeszültség</small><b>${fmt(S.pavg, 0)} kPa</b></div><div><small>Legnagyobb valódi érték</small><b>${fmt(Math.max(...S.res.p), 0)} kPa</b></div><div><small>Egyszerűsített: ${kind}</small><b>${fmt(L.s1, 0)} / ${fmt(L.s2, 0)} kPa</b></div>`);
+    if ($('#rgCv').offsetParent) drawRigid($('#rgCv'), S); emit('rg');
+  }
+  (function rgInit() {
+    if (!$('#rgCv')) return;
+    const c = C();
+    $('#rgLeg').innerHTML = `<span><i style="background:${'var(--k)'}"></i>valódi talpfeszültség</span><span><i style="background:var(--bad)"></i>megfolyt talaj a talp alatt</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink-2) 0 5px,transparent 5px 8px)"></i>elméleti (rugalmas)</span><span><i style="background:repeating-linear-gradient(90deg,var(--lime-ink,var(--lime)) 0 6px,transparent 6px 9px)"></i>egyszerűsített</span>`;
+    bindSeg($('#rgSoil'), v => { RG.soil = v; rgOut(); });
+    const bind = (id, key, f) => { const el = $(id); el.addEventListener('input', () => { RG[key] = f ? f(el) : +el.value; rangeFill(el); stop(); rgOut(); }); };
+    bind('#rgLam', 'lam'); bind('#rgE', 'eB'); bind('#rgB', 'B'); bind('#rgT', 't');
+    $('#rgTh').addEventListener('change', e => { RG.th = e.target.checked; rgOut(); });
+    $('#rgLin').addEventListener('change', e => { RG.lin = e.target.checked; rgOut(); });
+    let raf = 0, t0 = 0; const btn = $('#rgPlay');
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; setT(btn, '▶ Terhelés a törésig'); } }
+    function step(now) { if (!t0) t0 = now; const u = (now - t0) / 16000; RG.lam = 0.05 + 0.93 * Math.min(1, u); const el = $('#rgLam'); el.value = RG.lam; rangeFill(el); rgOut(); if (u >= 1) { raf = 0; setT(btn, '▶ Terhelés a törésig'); return; } raf = requestAnimationFrame(step); }
+    btn.addEventListener('click', () => { if (raf) { stop(); return; } t0 = 0; if (RG.lam > 0.95) RG.lam = 0.05; else t0 = performance.now() - (RG.lam - 0.05) / 0.93 * 16000; setT(btn, '❚❚ Szünet'); raf = requestAnimationFrame(step); });
+    $('#rgReset').addEventListener('click', () => { stop(); RG.lam = 0.05; const el = $('#rgLam'); el.value = 0.05; rangeFill(el); rgOut(); });
+    onVisible($('#lab-talp'), rgOut, '600px');
+    window.addEventListener('themechange', () => { if (SZS.rg) rgOut(); });
+  })();
+
+  /* ================= hajlékony lemezsáv ================= */
+  const PL = { load: 'p5', h: 0.3, L: 20, Eoed: 60, rigidB: false };
+  const QAVG = 100;                                   // az átlagos talpfeszültség minden teheresetben 100 kPa
+  function plateLoads(P) {
+    const tot = QAVG * P.L, L = P.L;
+    if (P.load === 'q') return { q: QAVG, P: [] };
+    if (P.load === 'p1') return { P: [{ x: 0, P: tot }] };
+    if (P.load === 'p2') return { P: [{ x: -L / 4, P: tot / 2 }, { x: L / 4, P: tot / 2 }] };
+    return { P: [-0.4, -0.2, 0, 0.2, 0.4].map((f, i) => ({ x: f * L, P: tot * [0.15, 0.225, 0.25, 0.225, 0.15][i] })) };
+  }
+  function plateState(P, n) {
+    const ld = plateLoads(P), rb = P.rigidB && ld.P.length > 1;
+    const res = SZ.plate({ L: P.L, h: P.h, Eoed: P.Eoed * 1000, q: ld.q, P: ld.P, rigidB: rb, cap: 2.5 * QAVG, n: n || 81 });
+    const Ks = SZ.Ks(P.h, P.L, P.Eoed * 1000);
+    return { P, ld, rb, res, Ks, cls: SZ.KsClass(Ks), tot: QAVG * P.L };
+  }
+  function drawPlate(cv, S, o) {
+    o = o || {}; const mini = !!o.mini, P = S.P, R = S.res, col = C();
+    const { ctx, w, h } = mini ? prep(cv, 0.7, 150, 220) : prep(cv, 0.72, 340, 520);
+    const mL = mini ? 10 : 16, pw = w - 2 * mL, pxm = pw / P.L, X = xx => w / 2 + xx * pxm, n = R.x.length;
+    const yG = mini ? h * 0.36 : h * 0.26, th = clamp(P.h * (mini ? 9 : 14), 4, mini ? 26 : 44);
+    // lehajlás (nagyítva): a legkisebb süllyedéshez képest
+    const wmin = Math.min(...R.w), dwm = Math.max(...R.w) - wmin, kk = (mini ? 16 : 26) / Math.max(dwm, 0.025), dy = R.w.map(v => (v - wmin) * kk);
+    // talaj a lemez alatt, a lemez alakját követve
+    const yBase = i => yG + th + dy[i];
+    ctx.beginPath(); ctx.moveTo(0, yG + th * 0.5); ctx.lineTo(X(R.x[0]) - R.dx / 2 * pxm, yG + th * 0.5);
+    for (let i = 0; i < n; i++) ctx.lineTo(X(R.x[i]), yBase(i));
+    ctx.lineTo(X(R.x[n - 1]) + R.dx / 2 * pxm, yG + th * 0.5); ctx.lineTo(w, yG + th * 0.5); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = soilPat(ctx, 'k'); ctx.fill();
+    ctx.fillStyle = col.card; ctx.globalAlpha = 0.62; ctx.fillRect(0, yG + th + Math.max(...dy) + 6, w, h); ctx.globalAlpha = 1;   // a diagramok mögött halványabb
+    // lemez
+    const cc = concrete(ctx); ctx.beginPath();
+    for (let i = 0; i < n; i++) { const x = X(R.x[i]) + (i === 0 ? -R.dx / 2 * pxm : i === n - 1 ? R.dx / 2 * pxm : 0); i ? ctx.lineTo(x, yBase(i)) : ctx.moveTo(x, yBase(i)); }
+    for (let i = n - 1; i >= 0; i--) { const x = X(R.x[i]) + (i === 0 ? -R.dx / 2 * pxm : i === n - 1 ? R.dx / 2 * pxm : 0); ctx.lineTo(x, yBase(i) - th); }
+    ctx.closePath(); ctx.fillStyle = cc.fill; ctx.fill(); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.4; ctx.stroke();
+    const yTopAt = xx => { const f = (xx + P.L / 2) / R.dx - 0.5, i0 = clamp(Math.floor(f), 0, n - 2), t = clamp(f - i0, 0, 1); return yBase(i0) * (1 - t) + yBase(i0 + 1) * t - th; };
+    // terhek, falak, épület
+    const cols = S.ld.P, aTop = mini ? 4 : 8;
+    if (S.ld.q) { ctx.fillStyle = col.bad + '33'; ctx.strokeStyle = col.bad; ctx.lineWidth = 1.2; const y0 = yG - (mini ? 26 : 44); ctx.fillRect(X(-P.L / 2), y0, pw, 8); ctx.strokeRect(X(-P.L / 2), y0, pw, 8); for (let k = 0; k <= 12; k++) { const xx = -P.L / 2 + P.L * k / 12; arrow(ctx, X(xx), y0 + 8, X(xx), yTopAt(clamp(xx, -P.L / 2 + 0.01, P.L / 2 - 0.01)) - 2, col.bad, 1.4); } if (!mini) { ctx.font = F(700, 12, 1); txt(ctx, `q = ${fmt(QAVG, 0)} kPa`, w / 2, y0 - 6, col.bad, 'c'); } }
+    else {
+      const wallW = Math.max(6, 0.35 * pxm), yRoof = aTop + (mini ? 12 : 30);
+      if (S.rb) {                                     // merev épület: egybefüggő, merevített doboz
+        const xa = X(cols[0].x) - wallW / 2, xb = X(cols[cols.length - 1].x) + wallW / 2, yb = Math.min(...cols.map(c => yTopAt(c.x)));
+        ctx.fillStyle = col.k + '22'; ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.fillRect(xa, yRoof, xb - xa, yb - yRoof - 2); ctx.strokeRect(xa, yRoof, xb - xa, yb - yRoof - 2);
+        ctx.save(); ctx.beginPath(); ctx.rect(xa, yRoof, xb - xa, yb - yRoof - 2); ctx.clip(); ctx.strokeStyle = col.k + '66'; ctx.lineWidth = 1; for (let xx = xa - 200; xx < xb; xx += 14) { ctx.beginPath(); ctx.moveTo(xx, yb); ctx.lineTo(xx + (yb - yRoof), yRoof); ctx.stroke(); } ctx.restore();
+        if (!mini) { ctx.font = F(600, 12, 0); txt(ctx, 'merev épület', (xa + xb) / 2, yRoof + 16, col.k, 'c'); }
+      }
+      cols.forEach((c, i) => { const xw = X(c.x), yb = yTopAt(c.x); if (!S.rb) { brick(ctx, xw - wallW / 2, yRoof + 8, wallW, yb - yRoof - 8); } else { ctx.fillStyle = col.k; ctx.fillRect(xw - wallW / 2, yb - 8, wallW, 8); }
+        const Pv = R.Pc[i], len = clamp(10 + 30 * Pv / (S.tot / cols.length), 8, mini ? 20 : 44); if (Pv > 1) arrow(ctx, xw, yRoof - len + 6, xw, yRoof + 6, col.bad, clamp(1.2 + 2.2 * Pv / (S.tot / cols.length), 1.4, 4.6));
+        if (!mini) { ctx.font = F(600, 10.5, 1); txt(ctx, `${fmt(Pv, 0)} kN/m`, clamp(xw, mL + 30, w - mL - 30), aTop + 2, col.bad, 'c'); } });
+    }
+    // talpfeszültség-sáv
+    const b2 = yG + th + (mini ? 22 : 34), band2 = mini ? h - b2 - 8 : (h - b2) * 0.5 - 16, pS = band2 / (2.6 * QAVG);
+    ctx.beginPath(); ctx.moveTo(X(-P.L / 2), b2); for (let i = 0; i < n; i++) ctx.lineTo(X(R.x[i]) + (i === 0 ? -R.dx / 2 * pxm : i === n - 1 ? R.dx / 2 * pxm : 0), b2 + R.p[i] * pS); ctx.lineTo(X(P.L / 2), b2); ctx.closePath();
+    const gr = ctx.createLinearGradient(0, b2, 0, b2 + band2); gr.addColorStop(0, col.k + '55'); gr.addColorStop(1, col.k + 'cc'); ctx.fillStyle = gr; ctx.fill(); ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.stroke();
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(-P.L / 2), b2 + QAVG * pS); ctx.lineTo(X(P.L / 2), b2 + QAVG * pS); ctx.stroke(); ctx.setLineDash([]);
+    if (mini) return;
+    ctx.font = F(600, 11.5, 0); txt(ctx, 'talpfeszültség', mL, b2 - 6, col.k, 'l');
+    ctx.font = F(600, 11, 1); txt(ctx, `p_{átl} = ${QAVG} kPa`, w - mL, b2 + QAVG * pS - 5, col.ink2, 'r');
+    const im = R.p.indexOf(Math.max(...R.p)); txt(ctx, `${fmt(R.p[im], 0)} kPa`, clamp(X(R.x[im]), mL + 30, w - mL - 30), b2 + R.p[im] * pS + 14, col.k, 'c');
+    // nyomatéki ábra (a húzott oldalra rajzolva: pozitív nyomaték alul húz)
+    const b3 = b2 + band2 + 40, band3 = h - b3 - 12, Mref = 0.11 * S.tot * P.L, mS = band3 / Mref;
+    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-P.L / 2), b3); ctx.lineTo(X(P.L / 2), b3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(R.x[0]), b3); for (let i = 0; i < n; i++) ctx.lineTo(X(R.x[i]), b3 + clamp(R.M[i] * mS, -18, band3)); ctx.lineTo(X(R.x[n - 1]), b3); ctx.closePath();
+    ctx.fillStyle = col.warn + '44'; ctx.fill(); ctx.strokeStyle = col.warn; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = F(600, 11.5, 0); txt(ctx, 'hajlítónyomaték a lemezben', mL, b3 - 8, col.warn, 'l');
+    const iM = R.M.indexOf(Math.max(...R.M)); ctx.font = F(600, 11, 1); txt(ctx, `M_{max} = ${fmt(R.M[iM], 0)} kNm/m`, clamp(X(R.x[iM]), mL + 70, w - mL - 70), b3 + clamp(R.M[iM] * mS, 0, band3) + 14 > h - 4 ? h - 6 : b3 + R.M[iM] * mS + 14, col.warn, 'c');
+  }
+  const KSN = ['biztosan merev', 'merevnek vehető', 'átmeneti', 'hajlékonynak tekintendő', 'bizonyosan hajlékony'];
+  function plOut() {
+    const S = plateState(PL); SZS.pl = S;
+    setT($('#plHO'), `${fmt(PL.h, 2)} m`); setT($('#plLO'), `${fmt(PL.L, 1)} m`); setT($('#plEO'), `${fmt(PL.Eoed, 0)} MPa`);
+    const R = S.res, dw = (Math.max(...R.w) - Math.min(...R.w)) * 1000, pm = Math.max(...R.p), pn = Math.min(...R.p);
+    const kv = S.Ks >= 0.01 ? fmt(S.Ks, S.Ks >= 1 ? 1 : 3) : fmt(S.Ks, 4);
+    setH($('#plKpi'), `<div><small>Merevségi viszonyszám</small><b>K<sub>s</sub> = ${kv}</b></div><div><small>Talpfeszültség (legkisebb–legnagyobb)</small><b>${fmt(pn, 0)}–${fmt(pm, 0)} kPa</b></div><div><small>Süllyedéskülönbség a lemezen</small><b>${fmt(dw, 1)} mm</b></div><div><small>Legnagyobb nyomaték</small><b>${fmt(Math.max(...R.M), 0)} kNm/m</b></div>`);
+    const v = $('#plVerd'), cn = 'verdict ' + (S.cls <= 1 ? 'ok' : S.cls === 2 ? 'warn' : 'bad'); if (v.className !== cn) v.className = cn; setT(v, KSN[S.cls]);
+    // skála: 10⁻⁴ … 10 (logaritmikus)
+    const pos = clamp((Math.log10(S.Ks) + 4) / 5, 0, 1) * 100; const ptr = $('#plKs .ptr'); if (ptr && ptr.__p !== pos) { ptr.__p = pos; ptr.style.left = pos.toFixed(2) + '%'; }
+    $$('#plKs .z').forEach((z, i) => z.classList.toggle('on', 4 - i === S.cls));
+    const bld = $('#plBld'); const dis = S.ld.P.length < 2; $$('button', bld).forEach(b => { if (b.disabled !== dis) b.disabled = dis; });
+    if ($('#plCv').offsetParent) drawPlate($('#plCv'), S); emit('pl');
+  }
+  (function plInit() {
+    if (!$('#plCv')) return;
+    const ks = $('#plKs');
+    ks.innerHTML = '<div class="bar">' + [['&lt; 0,001', 'bizonyosan hajlékony'], ['0,001–0,01', 'hajlékony'], ['0,01–0,1', 'átmeneti'], ['0,1–0,5', 'merevnek vehető'], ['&gt; 0,5', 'biztosan merev']].map((z, i) => `<span class="z z${i}" style="flex:${[1, 1, 1, 0.699, 1.301][i]}"><b>${dc(z[0]).replace('–', '–</span><span>').replace(/^/, '<span>') + '</span>'}</b><small>${z[1]}</small></span>`).join('') + '<i class="ptr"></i></div>';
+    $('#plLeg').innerHTML = '<span><i style="background:var(--k)"></i>talpfeszültség</span><span><i style="background:var(--warn)"></i>hajlítónyomaték</span><span><i style="background:var(--bad)"></i>teher</span>';
+    bindSeg($('#plBld'), v => { PL.rigidB = v === '1'; stop(); plOut(); });
+    bindSeg($('#plLoad'), v => { PL.load = v; stop(); plOut(); });
+    const bind = (id, key) => { const el = $(id); el.addEventListener('input', () => { PL[key] = +el.value; rangeFill(el); stop(); plOut(); }); };
+    bind('#plH', 'h'); bind('#plL', 'L'); bind('#plE', 'Eoed');
+    let raf = 0, t0 = 0; const btn = $('#plPlay');
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; setT(btn, '▶ A lemez elvékonyodik'); } }
+    function step(now) { if (!t0) t0 = now; const u = Math.min(1, (now - t0) / 14000); PL.h = Math.round(3 * Math.pow(0.2 / 3, smooth(u)) * 50) / 50; const el = $('#plH'); el.value = PL.h; rangeFill(el); plOut(); if (u >= 1) { raf = 0; setT(btn, '▶ A lemez elvékonyodik'); return; } raf = requestAnimationFrame(step); }
+    btn.addEventListener('click', () => { if (raf) { stop(); return; } t0 = 0; setT(btn, '❚❚ Szünet'); raf = requestAnimationFrame(step); });
+    onVisible($('#lab-lemez2'), plOut, '600px');
+    window.addEventListener('themechange', () => { if (SZS.pl) plOut(); });
+  })();
+
+  /* ================= kis ábrák (ábrasorozatok) ================= */
+  function mini1(cv) {
+      if (!cv.clientWidth) return; cv.__on = 1;
+      if (cv.id === 'szMiniR') return drawPlate(cv, plateState({ load: 'p2', h: 2.6, L: 12, Eoed: 20, rigidB: false }, 61), { mini: 1 });
+      if (cv.id === 'szMiniF') return drawPlate(cv, plateState({ load: 'p2', h: 0.25, L: 12, Eoed: 60, rigidB: false }, 61), { mini: 1 });
+      if (cv.dataset.rig) { const a = cv.dataset.rig.split(','); return drawRigid(cv, rigidState({ soil: a[0], B: 2, t: +a[1], lam: +a[2], eB: 0, th: false, lin: false }, 41), { mini: 1, th: a[0] === 'k' && +a[2] < 0.5 }); }
+      if (cv.dataset.pl) { const a = cv.dataset.pl.split(','); return drawPlate(cv, plateState({ load: 'p5', h: +a[0], L: 20, Eoed: 80, rigidB: a[1] === '1' }, 61), { mini: 1 }); }
+  }
+  const minis = () => $$('canvas.szmini', sec).forEach(cv => { if (cv.__on) mini1(cv); });
+  $$('canvas.szmini', sec).forEach(cv => onVisible(cv, () => mini1(cv), '500px'));
+  window.addEventListener('themechange', minis);
+
+  /* ================= egyszerűsített eloszlások (három eset) ================= */
+  $$('#szLin svg[data-lin]').forEach(svg => {
+    const kind = +svg.dataset.lin, { f } = soilDefs(svg), g = S('g', {}, svg), x0 = 60, x1 = 240, B = x1 - x0, cx = 150, yT = 74, yB = 104;
+    S('rect', { x: 0, y: 60, width: 300, height: 150, fill: f(kind === 0 ? 'homok' : 'agyag'), opacity: 0.4 }, g);
+    S('rect', { x: x0, y: yT, width: B, height: yB - yT, fill: f('beton'), style: 'stroke:var(--ink);stroke-width:1.5' }, g);
+    S('rect', { x: cx - 16, y: 30, width: 32, height: yT - 30, fill: f('tegla'), style: 'stroke:var(--ink-2);stroke-width:1.2' }, g);
+    const e = [0, B * 0.1, B * 0.27][kind], xe = cx + e, c = x1 - xe, s1 = [34, 54, 78][kind], s2 = [34, 14, 0][kind], len = kind === 2 ? 3 * c : B, xb = x1 - len;
+    S('path', { d: `M${x1} ${yB}V${yB + s1}L${xb} ${yB + s2}V${yB}Z`, style: 'fill:color-mix(in srgb,var(--k) 38%,transparent);stroke:var(--k);stroke-width:2' }, g);
+    for (let k = 0; k < 7; k++) { const xx = x1 - 6 - (len - 12) * k / 6, hh = s1 + (s2 - s1) * (x1 - xx) / len; if (hh > 12) S('line', { x1: xx, y1: yB + hh - 3, x2: xx, y2: yB + 5, style: 'stroke:var(--k);stroke-width:1.3', 'marker-end': f('arrk') }, g); }
+    S('line', { x1: xe, y1: 6, x2: xe, y2: yT - 34 + 26, style: 'stroke:var(--bad);stroke-width:3', 'marker-end': f('arrbad') }, g);
+    S('text', { x: xe + 8, y: 18, class: 't-b t-m', style: 'fill:var(--bad)', text: 'F' }, g);
+    if (kind) { S('line', { x1: cx, y1: 10, x2: cx, y2: yB, style: 'stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3' }, g); dimLine(g, cx, 26, xe, 26, 'e', { dy: -5 }); }
+    S('text', { x: x1 + 6, y: yB + s1, class: 't-s t-m t-halo t-hb', style: 'fill:var(--k)' }, g).innerHTML = 'σ<tspan dy="3" font-size="8">1</tspan>';
+    S('text', { x: xb - 6, y: yB + Math.max(s2, 10), 'text-anchor': 'end', class: 't-s t-m t-halo t-hb', style: 'fill:var(--k)' }, g).innerHTML = kind === 2 ? 'σ<tspan dy="3" font-size="8">2</tspan><tspan dy="-3"> = 0</tspan>' : 'σ<tspan dy="3" font-size="8">2</tspan>';
+    dimLine(g, x0, 196, x1, 196, 'B', { dy: -5 });
+    if (kind === 2) { dimLine(g, xb, 176, x1, 176, '3c', { dy: -5 }); dimLine(g, xe, 52, x1, 52, 'c', { dy: -5 }); }
+  });
+
+  /* ================= Winkler-rugók és valódi talaj ================= */
+  const WK = { q: 150, c: 10, b: 4 };
+  function wkOut() {
+    setT($('#wkQO'), `${fmt(WK.q, 0)} kPa`); setT($('#wkCO'), `${fmt(WK.c, 1)} MN/m³`); setT($('#wkWO'), `${fmt(WK.b, 2)} m`);
+    const e = WK.q / (WK.c * 1000), col = C(), cv = $('#wkCv'), { ctx, w, h } = prep(cv, 0.74, (cv.clientWidth || 600) < 460 ? 400 : 340, 520), nar = w < 460;
+    const view = nar ? 12 : 16, pxm = w / view, X = xx => w / 2 + xx * pxm, a = WK.b / 2;
+    // a féltér felszínének süllyedése egyenletes sávteherre; középen a rugómodellel egyező értékre skálázva
+    const g = x => -((x + a) * Math.log(Math.abs(x + a) || 1e-9) - (x - a) * Math.log(Math.abs(x - a) || 1e-9)), gr = g(13), sHS = x => e * (g(x) - gr) / (g(0) - gr);
+    const ex = Math.min(46, 46 * e / 0.03) / Math.max(e, 1e-9);     // px/m nagyítás: 30 mm → 46 px
+    const out1 = sHS(a + 1) * 1000;
+    const panel = (y0, ph, title, mode) => {
+      const yS = y0 + (nar ? 96 : 78), yBase = y0 + ph - 12;
+      ctx.font = F(700, 13, 0); txt(ctx, title, 12, y0 + 16, col.ink, 'l', 1);
+      const sAt = x => mode ? sHS(x) : (Math.abs(x) <= a ? e : 0);
+      if (mode) { ctx.beginPath(); ctx.moveTo(0, yS + sAt(-view / 2) * ex); for (let i = 0; i <= 160; i++) { const x = -view / 2 + view * i / 160; ctx.lineTo(X(x), yS + sAt(x) * ex); } ctx.lineTo(w, yBase + 12); ctx.lineTo(0, yBase + 12); ctx.closePath(); ctx.fillStyle = soilPat(ctx, 'k'); ctx.fill(); ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 2.5; ctx.beginPath(); for (let i = 0; i <= 160; i++) { const x = -view / 2 + view * i / 160; i ? ctx.lineTo(X(x), yS + sAt(x) * ex) : ctx.moveTo(X(x), yS + sAt(x) * ex); } ctx.stroke(); }
+      else {
+        ctx.fillStyle = col.ink3; ctx.fillRect(0, yBase, w, 4);
+        const ns = Math.round(view / 0.55); for (let k = 0; k < ns; k++) { const x = -view / 2 + (k + 0.5) * view / ns, yt = yS + sAt(x) * ex, on = Math.abs(x) <= a; ctx.strokeStyle = on ? col.k : col.ink3; ctx.lineWidth = on ? 1.8 : 1.3; ctx.beginPath(); ctx.moveTo(X(x), yt); const m = 9, zz = (yBase - yt - 8) / m; ctx.lineTo(X(x), yt + 4); for (let j = 0; j < m; j++) ctx.lineTo(X(x) + (j % 2 ? -5 : 5), yt + 4 + zz * (j + 0.5)); ctx.lineTo(X(x), yBase - 4); ctx.lineTo(X(x), yBase); ctx.stroke(); ctx.fillStyle = on ? col.k : col.ink3; ctx.fillRect(X(x) - view / ns * pxm * 0.42, yt - 3, view / ns * pxm * 0.84, 3); }
+      }
+      // eredeti felszín, teher
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, yS); ctx.lineTo(w, yS); ctx.stroke(); ctx.setLineDash([]);
+      const yq = yS + e * ex - (mode ? 0 : 3), hq = 14; ctx.fillStyle = col.bad + '33'; ctx.strokeStyle = col.bad; ctx.lineWidth = 1.2;
+      if (mode) { ctx.beginPath(); for (let i = 0; i <= 40; i++) { const x = -a + WK.b * i / 40; i ? ctx.lineTo(X(x), yS + sAt(x) * ex) : ctx.moveTo(X(x), yS + sAt(x) * ex); } for (let i = 40; i >= 0; i--) { const x = -a + WK.b * i / 40; ctx.lineTo(X(x), yS + sAt(x) * ex - hq); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      else { ctx.fillRect(X(-a), yq - hq, WK.b * pxm, hq); ctx.strokeRect(X(-a), yq - hq, WK.b * pxm, hq); }
+      for (let k = 0; k <= 6; k++) { const x = -a + WK.b * k / 6, yt = yS + sAt(x * 0.999) * ex - hq - (mode ? 0 : 3); arrow(ctx, X(x), y0 + (nar ? 48 : 30), X(x), yt - 1, col.bad, 1.5); }
+      ctx.font = F(700, 12, 1); txt(ctx, `σ = ${fmt(WK.q, 0)} kPa`, X(0), y0 + (nar ? 42 : 26), col.bad, 'c');
+      // süllyedés méretvonala középen és a sávon kívül
+      ctx.font = F(600, 11.5, 1);
+      const pill = (t, x, y, c) => { if (!mode) { const tw = ctx.measureText(t).width + 12; ctx.fillStyle = col.card; ctx.globalAlpha = 0.93; ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 12, tw, 17, 6); ctx.fill(); ctx.globalAlpha = 1; } txt(ctx, t, x, y, c, 'c'); };
+      pill(`e = ${fmt(e * 1000, 1)} mm`, X(0), yS + e * ex + 20, col.k);
+      const xo = a + 1; if (X(xo) < w - 40) pill(mode ? `${fmt(out1, 1)} mm` : '0 mm', X(xo), yS + sAt(xo) * ex + 20, col.ink2);
+    };
+    const ph = (h - 8) / 2; panel(0, ph, 'Winkler-féle rugómodell', 0);
+    ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, ph + 4); ctx.lineTo(w, ph + 4); ctx.stroke();
+    panel(ph + 8, ph, 'Valódi talaj (rugalmas féltér)', 1);
+    setH($('#wkKpi'), `<div><small>Süllyedés a teher alatt</small><b>e = σ / c = ${fmt(e * 1000, 1)} mm</b></div><div><small>A sáv mellett 1 m‑rel: rugók</small><b>0 mm</b></div><div><small>A sáv mellett 1 m‑rel: valódi talaj</small><b>${fmt(out1, 1)} mm</b></div>`);
+    setH($('#wkNote'), 'A rugók csak a teher alatt nyomódnak össze, a sáv mellett a felszín a helyén marad. A valódi talaj a teher mellett is lehajlik, és a sáv közepe jobban süllyed, mint a széle. A két képen a középső süllyedés azonos: a rugóállandót ehhez igazítottuk.');
+  }
+  (function wkInit() {
+    if (!$('#wkCv')) return;
+    [['#wkQ', 'q'], ['#wkC', 'c'], ['#wkW', 'b']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { WK[key] = +el.value; rangeFill(el); wkOut(); }); });
+    onVisible($('#lab-winkler'), wkOut, '600px'); window.addEventListener('themechange', () => { if ($('#wkCv').width > 300 || $('#wkKpi').__h) wkOut(); });
+  })();
+
+  /* ================= ágyazási tényező ================= */
+  const BD = { u: 0.33, q: 150, Eoed: 12, imp: false };
+  const Bof = u => Math.round(0.5 * Math.pow(60, u) * 20) / 20, Bsm = u => 0.5 * Math.pow(60, u);
+  function bdOut() {
+    const B = Bof(BD.u), o = { B, q: BD.q, Eoed: BD.Eoed * 1000 }, r0 = SZ.bedding(o), r = BD.imp ? SZ.bedding(Object.assign({ impr: { depth: 2, fac: 4 } }, o)) : r0, col = C();
+    setT($('#bdBO'), `${fmt(B, 2)} m`); setT($('#bdQO'), `${fmt(BD.q, 0)} kPa`); setT($('#bdEO'), `${fmt(BD.Eoed, 0)} MPa`);
+    const cv = $('#bdCv'), nar = (cv.clientWidth || 600) < 460, { ctx, w, h } = prep(cv, nar ? 1.6 : 0.66, nar ? 470 : 330, nar ? 600 : 500), hS = nar ? Math.round(h * 0.56) : h;
+    // bal: metszet a határmélységgel és a feszültségek mélység szerinti ábrájával
+    const sw = nar ? w : w * 0.6, D = 1, zMax = Math.max(8, r.m0 * 1.22 + D), Wv = Math.max(8, 2.3 * B), sc = Math.min((sw - 24) / Wv, (hS - 44) / zMax), cx = sw * 0.42, yG = 30, Y = z => yG + (D + z) * sc;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, hS); ctx.clip();
+    ctx.fillStyle = soilPat(ctx, 'k'); ctx.fillRect(0, yG, sw, hS - yG); ctx.fillStyle = col.card; ctx.globalAlpha = 0.45; ctx.fillRect(0, yG, sw, hS - yG); ctx.globalAlpha = 1;
+    if (BD.imp) { ctx.fillStyle = soilPat(ctx, 's'); const xa = cx - B / 2 * sc - 0.6 * sc, xb = cx + B / 2 * sc + 0.6 * sc; ctx.fillRect(xa, Y(0), xb - xa, 2 * sc); ctx.strokeStyle = col.ok; ctx.lineWidth = 1.5; ctx.strokeRect(xa, Y(0), xb - xa, 2 * sc); }
+    // az összenyomódó zóna a határmélységig
+    ctx.fillStyle = col.k + '2e'; ctx.fillRect(cx - B / 2 * sc, Y(0), B * sc, r.m0 * sc);
+    ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, yG); ctx.lineTo(sw, yG); ctx.stroke();
+    const cc = concrete(ctx), hf = Math.max(5, 0.5 * sc); ctx.fillStyle = cc.fill; ctx.fillRect(cx - B / 2 * sc, Y(0) - hf, B * sc, hf); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.4; ctx.strokeRect(cx - B / 2 * sc, Y(0) - hf, B * sc, hf);
+    for (let k = 0; k <= 4; k++) { const xx = cx - B / 2 * sc + B * sc * k / 4; arrow(ctx, xx, 6, xx, Y(0) - hf - 1, col.bad, 1.4); }
+    // határmélység
+    ctx.setLineDash([8, 5]); ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(6, Y(r.m0)); ctx.lineTo(sw - 6, Y(r.m0)); ctx.stroke(); ctx.setLineDash([]);
+    // feszültségek a tengelyben: Δσ_z (teher) és 0,2·σ_0 (az önsúlyfeszültség ötöde)
+    const xs = cx + B / 2 * sc + 14, sS = Math.min(sw - xs - 10, 150) / BD.q;
+    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xs, Y(0)); ctx.lineTo(xs, Y(zMax - D)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xs, Y(0)); ctx.lineTo(xs + BD.q * sS, Y(0)); for (let z = 0.05; z < zMax; z += 0.1) ctx.lineTo(xs + r.sz(z) * sS, Y(z)); ctx.lineTo(xs, Y(zMax)); ctx.closePath(); ctx.fillStyle = col.bad + '26'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(xs + BD.q * sS, Y(0)); for (let z = 0.05; z < zMax; z += 0.1) ctx.lineTo(xs + r.sz(z) * sS, Y(z)); ctx.strokeStyle = col.bad; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xs + 0.2 * 19 * D * sS, Y(0)); ctx.lineTo(xs + 0.2 * 19 * zMax * sS, Y(zMax - D)); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(xs + r.sz(r.m0) * sS, Y(r.m0), 4.5, 0, 7); ctx.fillStyle = col.k; ctx.fill();
+    ctx.restore();
+    ctx.font = F(600, 11.5, 1); txt(ctx, `határmélység: m_0 = ${fmt(r.m0, 1)} m`, 10, Y(r.m0) - 7, col.k, 'l');
+    txt(ctx, 'Δσ_z', Math.min(xs + BD.q * sS + 6, sw - 36), Y(0) + 14, col.bad, 'l'); txt(ctx, dc('0,2·σ_0'), Math.min(xs + 0.2 * 19 * zMax * sS + 4, sw - 50), Y(zMax - D) - 6, col.ink2, 'l');
+    ctx.font = F(600, 11.5, 1); txt(ctx, `B = ${fmt(B, 2)} m`, clamp(cx, 46, sw - 46), Y(0) + 16, col.ink, 'c');
+    // jobb: c az alapszélesség függvényében (logaritmikus B-tengely)
+    const gx0 = nar ? 46 : sw + 46, gx1 = w - 12, gy0 = nar ? hS + 34 : 26, gy1 = h - 34, cu = u => { const bb = Bsm(u), o2 = { B: bb, q: BD.q, Eoed: BD.Eoed * 1000 }; return [SZ.bedding(o2).c / 1000, SZ.bedding(Object.assign({ impr: { depth: 2, fac: 4 } }, o2)).c / 1000]; };
+    const key = `${BD.q}|${BD.Eoed}`; if (bdOut.key !== key) { bdOut.key = key; bdOut.curve = []; for (let i = 0; i <= 40; i++) bdOut.curve.push(cu(i / 40)); }
+    const cmax = Math.max(...bdOut.curve.map(v => BD.imp ? v[1] : v[0])) * 1.08, GX = u => gx0 + (gx1 - gx0) * u, GY = c => gy1 - (gy1 - gy0) * Math.min(1, c / cmax);
+    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+    ctx.font = F(500, 10.5, 1); [0.5, 1, 2, 5, 10, 30].forEach(bb => { const u = Math.log(bb / 0.5) / Math.log(60); ctx.strokeStyle = col.line; ctx.beginPath(); ctx.moveTo(GX(u), gy1); ctx.lineTo(GX(u), gy1 + 4); ctx.stroke(); txt(ctx, String(bb).replace('.', EN ? '.' : ','), GX(u), gy1 + 16, col.ink3, 'c', 1); });
+    [0, 0.5, 1].forEach(fr => { const cvv = cmax * fr / 1.08; txt(ctx, fmt(cvv, cvv < 10 ? 1 : 0), gx0 - 6, GY(cvv) + 4, col.ink3, 'r', 1); });
+    const line = (ix, c2, dash) => { ctx.beginPath(); bdOut.curve.forEach((v, i) => { i ? ctx.lineTo(GX(i / 40), GY(v[ix])) : ctx.moveTo(GX(i / 40), GY(v[ix])); }); ctx.strokeStyle = c2; ctx.lineWidth = 2.2; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+    if (BD.imp) { line(0, col.ink3, [5, 4]); line(1, col.ok); } else line(0, col.k);
+    ctx.beginPath(); ctx.arc(GX(BD.u), GY(r.c / 1000), 6, 0, 7); ctx.fillStyle = BD.imp ? col.ok : col.k; ctx.fill(); ctx.strokeStyle = col.card; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = F(600, 11.5, 0); txt(ctx, 'c, MN/m³', gx0 - 34, gy0 - 10, col.ink2, 'l'); txt(ctx, 'B, m →', gx1, gy1 + 30, col.ink2, 'r');
+    ctx.font = F(700, 12, 1); txt(ctx, `${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)}`, clamp(GX(BD.u) + 10, gx0 + 20, gx1 - 30), GY(r.c / 1000) - 10, BD.imp ? col.ok : col.k, 'l');
+    setH($('#bdKpi'), `<div><small>Határmélység</small><b>m<sub>0</sub> = ${fmt(r.m0, 1)} m</b></div><div><small>Süllyedés</small><b>s = ${fmt(r.s * 1000, 0)} mm</b></div><div><small>Ágyazási tényező</small><b>c = σ / s = ${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)} MN/m³</b></div>`);
+    setH($('#bdNote'), BD.imp ? `A felső 2 m cseréje az ágyazási tényezőt ${fmt(r.c / r0.c, 2)}-szorosára növeli. ${r.c / r0.c > 1.5 ? 'Keskeny alapnál a határmélység nagy része a javított zónába esik, ezért sokat számít.' : 'Széles alapnál a süllyedés nagy részét a mélyebb, érintetlen rétegek adják, ezért alig számít.'}` : 'A határmélység ott van, ahol a teherből származó Δσ<sub>z</sub> feszültség az önsúlyfeszültség ötödére csökken. A süllyedést eddig a mélységig összegezzük; az ágyazási tényező a talpfeszültség és a süllyedés hányadosa.');
+  }
+  (function bdInit() {
+    if (!$('#bdCv')) return;
+    [['#bdB', 'u'], ['#bdQ', 'q'], ['#bdE', 'Eoed']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { BD[key] = +el.value; rangeFill(el); bdOut(); }); });
+    $('#bdImp').addEventListener('change', e => { BD.imp = e.target.checked; bdOut(); });
+    onVisible($('#lab-agyazas'), bdOut, '600px'); window.addEventListener('themechange', () => { if ($('#bdKpi').__h) bdOut(); });
+  })();
+
+  /* ================= magasságtervező ================= */
+  const MGC = [
+    { v: 'a', t: 'Beton, tömör szemcsés vagy kemény kötött talaj', r: 2, kh: '1 : 2', soil: 'kavics', rc: 0 },
+    { v: 'b', t: 'Beton, szemcsés vagy gyúrható kötött talaj', r: 1.5, kh: '1 : 1,5', soil: 'homok', rc: 0 },
+    { v: 'c', t: 'Beton, kis teherbírású talaj', r: 1, kh: '1 : 1', soil: 'iszap', rc: 0 },
+    { v: 'd', t: 'Vasalt beton, pecsétnyomásra vasalva', r: 0.75, kh: 'közbenső', soil: 'homok', rc: 1 },
+    { v: 'e', t: 'Hajlított vasbeton alaptest', r: 0.5, kh: '2 : 1', soil: 'homok', rc: 2 }
+  ];
+  const MG = { c: 'a', B: 1.2, b: 0.38 };
+  function mgOut() {
+    const K = MGC.find(x => x.v === MG.c), k = Math.max(0, (MG.B - MG.b) / 2), up5 = v => Math.ceil(v * 20 - 1e-9) / 20;
+    let hh = up5(K.r * k), note = ''; const minH = K.rc === 2 ? Math.max(0.3, up5(MG.B / 10)) : 0.5;
+    if (hh < minH) { hh = minH; note = K.rc === 2 ? 'itt a szerkesztési legkisebb magasság a mértékadó' : 'itt a legkisebb alapmagasság (50 cm) a mértékadó'; }
+    SZS.mg = { K, k, h: hh, B: MG.B, b: MG.b };
+    setT($('#mgBO'), `${fmt(MG.B * 100, 0)} cm`); setT($('#mgbO'), `${fmt(MG.b * 100, 0)} cm`);
+    setH($('#mgKpi'), `<div><small>Kinyúlás</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Arány</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Alapmagasság</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Beton</small><b>legalább ${K.rc ? 'C16/20' : 'C12/15'}</b></div>`);
+    const v = $('#mgVerd'), cn = 'verdict ' + (K.rc ? 'warn' : 'ok'); if (v.className !== cn) v.className = cn;
+    setH(v, `<span>${K.rc === 2 ? 'Kiinduló érték: a végleges magasságot és a vasalást hajlításra és nyírásra kell méretezni.' : K.rc === 1 ? 'A vasalatlan és a hajlított vasbeton alap közötti magasság; a vasalás a pecsétnyomásból számítható.' : `Vasalatlan beton: h = ${fmt(K.r, K.r % 1 ? 1 : 0)} · k.`}${note ? ' Megjegyzés: ' + note + '.' : ''}</span>`);
+    // rajz
+    const svg = $('#mgSvg'); svg.innerHTML = ''; const { f } = soilDefs(svg), g = S('g', {}, svg), W = 720, cx = 330, yG = 120;
+    const sc = Math.min(230, 520 / MG.B, 230 / hh), Bp = MG.B * sc, bp = MG.b * sc, hp = hh * sc, kp = k * sc, yT = yG + 26, yB = yT + hp, x0 = cx - Bp / 2, x1 = cx + Bp / 2;
+    S('rect', { x: 0, y: yG, width: W, height: 440 - yG, fill: f(K.soil), opacity: 0.5 }, g);
+    S('line', { x1: 0, y1: yG, x2: W, y2: yG, stroke: '#3d5a1f', 'stroke-width': 3 }, g);
+    S('rect', { x: cx - bp / 2, y: 30, width: bp, height: yT - 30, fill: f('tegla'), style: 'stroke:var(--ink);stroke-width:1.5' }, g);
+    S('rect', { x: x0, y: yT, width: Bp, height: hp, fill: f('beton'), style: 'stroke:var(--ink);stroke-width:2' }, g);
+    if (K.rc) { for (let i = 0; i < Math.max(4, Math.round(Bp / 34)); i++) S('circle', { cx: x0 + 14 + (Bp - 28) * i / (Math.max(4, Math.round(Bp / 34)) - 1), cy: yB - 12, r: 3.2, style: 'fill:var(--ink)' }, g); S('line', { x1: x0 + 8, y1: yB - 18, x2: x1 - 8, y2: yB - 18, style: 'stroke:var(--ink);stroke-width:2.4' }, g); }
+    // mértékadó keresztmetszet a fal síkjában
+    S('line', { x1: cx + bp / 2, y1: yT - 16, x2: cx + bp / 2, y2: yB + 16, style: 'stroke:var(--bad);stroke-width:1.6;stroke-dasharray:7 4' }, g);
+    S('text', { x: cx + bp / 2 + 8, y: yT + 18, class: 't-s t-halo t-hb', style: 'fill:var(--bad)', text: 'mértékadó keresztmetszet' }, g);
+    // talpfeszültség alulról
+    const nA = Math.max(5, Math.round(Bp / 46)); for (let i = 0; i < nA; i++) { const xx = x0 + 10 + (Bp - 20) * i / (nA - 1); S('line', { x1: xx, y1: yB + 44, x2: xx, y2: yB + 6, style: 'stroke:var(--k);stroke-width:1.6', 'marker-end': f('arrk') }, g); }
+    S('line', { x1: x0, y1: yB + 44, x2: x1, y2: yB + 44, style: 'stroke:var(--k);stroke-width:1.6' }, g);
+    S('text', { x: x0 - 8, y: yB + 34, 'text-anchor': 'end', class: 't-s t-halo t-hb', style: 'fill:var(--k)', text: 'talpfeszültség' }, g);
+    dimLine(g, x0, yB + 70, x1, yB + 70, `B = ${fmt(MG.B * 100, 0)} cm`, { dy: 16 });
+    if (kp > 26) dimLine(g, cx + bp / 2, yT - 40, x1, yT - 40, `k = ${fmt(k * 100, 0)} cm`, { dy: -6 });
+    dimLine(g, cx - bp / 2, 20, cx + bp / 2, 20, `b = ${fmt(MG.b * 100, 0)} cm`, { dy: -6 });
+    dimLine(g, x1 + 30, yT, x1 + 30, yB, `h = ${fmt(hh * 100, 0)} cm`, { dx: 9 });
+    emit('mg');
+  }
+  (function mgInit() {
+    if (!$('#mgSvg')) return;
+    const box = $('#mgCase'); MGC.forEach(c => { const b = H('button', { type: 'button', text: c.t }, box); b.dataset.v = c.v; if (c.v === MG.c) b.classList.add('on'); });
+    bindSeg(box, v => { MG.c = v; mgOut(); });
+    [['#mgB', 'B'], ['#mgb', 'b']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { MG[key] = +el.value; rangeFill(el); mgOut(); }); });
+    mgOut();
+  })();
+
+  // nézetváltó: 3D modell vagy 2D metszet (a 3D nézetet az s3d_szerk.js kapcsolja be, ha a WebGL elérhető)
+  function setView(lab, v) {
+    const d3 = $('#' + lab + '3d'), d2 = $('#' + lab + '2dWrap'); if (!d3 || !d2) return;
+    d3.style.display = v === '3d' ? '' : 'none'; d2.style.display = v === '2d' ? '' : 'none'; setSeg($('#' + lab + 'View'), v);
+    if (v === '2d') ({ rg: rgOut, pl: plOut, mg: mgOut })[lab](); else emit(lab);
+  }
+  window.SZVIEW = setView;
+  $$('.szview', sec).forEach(seg => bindSeg(seg, v => setView(seg.dataset.lab, v)));
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (SZS.rg) rgOut(); if (SZS.pl) plOut(); if ($('#wkKpi').__h) wkOut(); if ($('#bdKpi').__h) bdOut(); minis(); }, 150); });
+});
+onReady(() => renderQuiz($('#quiz7'), QUIZ.q7));
+
+</script>
+<script>
 /* ===== 07 – Teszt és fogalomtár: rendező játék, 40 igaz/hamis állítás, fogalomtár ===== */
 const shuffleArr = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -5631,6 +6603,141 @@ function initToro3D(container) {
     const x = document.getElementById('tmXray');
     if (x) { x.addEventListener('change', () => T.setX(x.checked)); T.setX(x.checked); }
   });
+})();
+
+/* ===== 3D: szerkezeti méretezés – talpfeszültség-test a merev sávalap és a lemez alatt, magassági méretezés ===== */
+(function szerk3D() {
+  if (typeof SZS === 'undefined') return;
+  const sec = document.getElementById('szerk'); if (!sec) return;
+  const KCOL = () => new THREE.Color(cssv('--k', sec) || '#8b46b3');
+  // hasáb két törtvonal (felső és alsó) között, a z irányban kihúzva; col: csúcsonkénti szín (0..1 érték a magasság szerint)
+  function prism(xs, yTop, yBot, z0, z1, mat, shade) {
+    const n = xs.length, pos = [], colr = [], idx = [], c0 = new THREE.Color(), base = shade ? shade.base : null;
+    const push = (x, y, z, t) => { pos.push(x, y, z); if (base) { c0.copy(base).lerp(shade.to, t); colr.push(c0.r, c0.g, c0.b); } };
+    const tOf = i => shade ? clamp((yTop[i] - yBot[i]) / shade.max, 0, 1) : 0;
+    for (let i = 0; i < n; i++) { push(xs[i], yTop[i], z0, 0.15); push(xs[i], yBot[i], z0, tOf(i)); push(xs[i], yTop[i], z1, 0.15); push(xs[i], yBot[i], z1, tOf(i)); }
+    for (let i = 0; i < n - 1; i++) { const a = i * 4, b = a + 4;
+      idx.push(a, a + 1, b + 1, a, b + 1, b);             // elöl
+      idx.push(a + 2, b + 3, a + 3, a + 2, b + 2, b + 3); // hátul
+      idx.push(a + 1, a + 3, b + 3, a + 1, b + 3, b + 1); // alul
+      idx.push(a, b + 2, a + 2, a, b, b + 2);             // felül
+    }
+    idx.push(0, 2, 3, 0, 3, 1); const e = (n - 1) * 4; idx.push(e, e + 1, e + 3, e, e + 3, e + 2);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); if (base) g.setAttribute('color', new THREE.Float32BufferAttribute(colr, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.castShadow = false; m.receiveShadow = false; return m;
+  }
+  const outline = (xs, ys, z, color, dashed) => { const pts = xs.map((x, i) => new THREE.Vector3(x, ys[i], z)); const g = new THREE.BufferGeometry().setFromPoints(pts); const l = new THREE.Line(g, dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.12, gapSize: 0.09 }) : new THREE.LineBasicMaterial({ color })); if (dashed) l.computeLineDistances(); return l; };
+  const pressMat = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.05, transparent: true, opacity: 0.93, side: THREE.DoubleSide, emissive: KCOL(), emissiveIntensity: 0.12 });
+  const shadeOf = max => { const k = KCOL(); return { base: k.clone().lerp(new THREE.Color(0xffffff), 0.55), to: k.clone().multiplyScalar(0.85), max }; };
+  const concMat = (rx, ry) => stdMat(0xffffff, { map: matTex('beton', [rx || 2, ry || 1]) });
+  const brickMat = (rx, ry) => stdMat(0xffffff, { map: matTex('tegla', [Math.max(1, Math.round(rx)), Math.max(1, Math.round(ry))]) });
+
+  function mount(lab, opt, buildStatic, buildDyn, keyOf) {
+    const el = document.getElementById(lab + '3d'), host = document.getElementById('lab-' + opt.host); if (!el || !host) return;
+    let st = null, stat = null, dyn = null, key = '', raf = 0, dead = false;
+    function ensure() {
+      if (st || dead) return !!st;
+      try { el.style.display = ''; st = makeStage(el, Object.assign({ shadows: false, minDist: 2, maxDist: 60, maxPolar: Math.PI * 0.6, fitAspect: 1.35 }, opt.stage)); }
+      catch (e) { dead = true; el.style.display = 'none'; return false; }
+      stat = new THREE.Group(); dyn = new THREE.Group(); st.scene.add(stat, dyn); st.L = {};
+      if (typeof window.SZVIEW === 'function') window.SZVIEW(lab, '3d');
+      return true;
+    }
+    function build() {
+      raf = 0; const S = SZS[lab]; if (!S || !st || el.style.display === 'none') return;
+      const k = keyOf(S) + '|' + (isDark() ? 'd' : 'l');
+      if (k !== key) { key = k; disposeGroup(stat); buildStatic(S, stat, st); }
+      disposeGroup(dyn); buildDyn(S, dyn, st); st.kick(); st.renderer.render(st.scene, st.camera);
+    }
+    const req = () => { if (!raf) raf = requestAnimationFrame(build); };
+    onVisible(host, () => { if (ensure()) req(); }, '500px');
+    window.addEventListener('szerk', e => { if (e.detail && e.detail.lab === lab && st) req(); });
+    window.addEventListener('themechange', () => { if (st) req(); });
+  }
+  const lbl = (st, id, text, cls, x, y, z) => { const L = st.L[id] || (st.L[id] = st.label(text, cls, [x, y, z])); L.set(text); L.pos.set(x, y, z); L.show = true; return L; };
+  const hide = (st, ids) => ids.forEach(id => { if (st.L[id]) st.L[id].show = false; });
+
+  /* ---- merev sávalap ---- */
+  mount('rg', { host: 'talp', stage: { pos: [5.6, 2.3, 8.2], target: [0, -1.1, -1.6] } },
+    (S, g) => {
+      const P = S.P, W = 3.4, Hd = 3.3, Lz = 3.6, kind = P.soil === 'k' ? 'agyag' : 'homok';
+      g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], -W, W, -Lz, 0, { opacity: 0.5 }));
+      const hf = 0.5, yB = -P.t, fb = boxAt(P.B, hf, Lz + 0.04, 0, yB + hf / 2, -Lz / 2, concMat(2, 1)); edges(fb, 0x1b221e, 0.4); g.add(fb);
+      const wh = 1.25 - (yB + hf), wl = boxAt(0.38, wh, Lz + 0.04, 0, yB + hf + wh / 2, -Lz / 2, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
+    },
+    (S, g, st) => {
+      const P = S.P, Lz = 3.6, yB = -P.t, ks = 1.9 / Math.max(...S.lim), n = S.x.length, hw = S.dx / 2;
+      const xs = [-P.B / 2], pp = [S.res.p[0]]; for (let i = 0; i < n; i++) { xs.push(S.x[i]); pp.push(S.res.p[i]); } xs.push(P.B / 2); pp.push(S.res.p[n - 1]);
+      const top = xs.map(() => yB - 0.004), bot = pp.map(v => yB - 0.004 - v * ks);
+      g.add(prism(xs, top, bot, 0.02, -Lz, pressMat(), shadeOf(1.9)));
+      g.add(outline(xs, bot, 0.03, 0x1b221e));
+      g.add(outline(S.x, S.lim.map(v => yB - Math.min(v * ks, 2.3)), 0.035, isDark() ? 0xd0d6d0 : 0x47524b, true));
+      // megfolyt szakaszok a talp élén
+      const red = new THREE.MeshBasicMaterial({ color: 0xd23f2a });
+      for (let i = 0; i < n; i++) if (S.res.st[i] === 1) { const m = new THREE.Mesh(new THREE.BoxGeometry(S.dx, 0.05, 0.08), red); m.position.set(S.x[i], yB - 0.02, 0.06); g.add(m); }
+      const len = 0.6 + 0.9 * P.lam, ar = arrow3(len, 0xd23f2a, 0.07); ar.position.set(S.e, 1.3, -Lz / 2); g.add(ar);
+      lbl(st, 'v', `V = ${fmt(S.V, 0)} kN/m`, 'bad', S.e + 0.9, 1.45 + len * 0.5, -Lz / 2);
+      const im = S.res.p.indexOf(Math.max(...S.res.p));
+      lbl(st, 'p', `talpfeszültség: legfeljebb ${fmt(S.res.p[im], 0)} kPa`, 'k', S.x[im], yB - S.res.p[im] * ks - 0.25, 0.1);
+    },
+    S => `${S.P.soil}|${S.P.B}|${S.P.t}`);
+
+  /* ---- hajlékony lemez ---- */
+  mount('pl', { host: 'lemez2', stage: { pos: [8.5, 5.2, 14.5], target: [0, -0.9, -2.6], fitAspect: 1.5 } },
+    (S, g) => { g.add(soilBlock([{ kind: 'agyag', top: -0.02, bot: -4.6, topColor: 1 }], -7.6, 7.6, -5.2, 0, { opacity: 0.5 })); },
+    (S, g, st) => {
+      const P = S.P, R = S.res, sc = 12.4 / P.L, Lz = 5.2, n = R.x.length, th = Math.max(0.08, P.h * sc);
+      const wmin = Math.min(...R.w), dwm = Math.max(...R.w) - wmin, kk = 0.55 / Math.max(dwm, 0.025);
+      const xs = [], yb = [];
+      for (let i = 0; i < n; i++) { const x = (R.x[i] + (i === 0 ? -R.dx / 2 : i === n - 1 ? R.dx / 2 : 0)) * sc; xs.push(x); yb.push(-0.02 - (R.w[i] - wmin) * kk); }
+      const slab = prism(xs, yb.map(v => v + th), yb, 0.03, -Lz - 0.03, concMat(6, 2)); g.add(slab);
+      g.add(outline(xs, yb.map(v => v + th), 0.04, 0x1b221e)); g.add(outline(xs, yb, 0.04, 0x1b221e));
+      const kp = 1.7 / 260, bot = yb.map((v, i) => v - 0.006 - R.p[i] * kp);
+      g.add(prism(xs, yb.map(v => v - 0.006), bot, 0.02, -Lz, pressMat(), shadeOf(1.7)));
+      g.add(outline(xs, bot, 0.03, 0x1b221e));
+      g.add(outline([xs[0], xs[n - 1]], [yb[0] - 0.006 - 100 * kp, yb[n - 1] - 0.006 - 100 * kp], 0.05, isDark() ? 0xd0d6d0 : 0x47524b, true));
+      const yAt = xx => { const f = (xx + P.L / 2) / R.dx - 0.5, i0 = clamp(Math.floor(f), 0, n - 2), t = clamp(f - i0, 0, 1); return yb[i0] * (1 - t) + yb[i0 + 1] * t + th; };
+      const cols = S.ld.P, wh = 2.3;
+      if (S.ld.q) { const m = new THREE.Mesh(new THREE.BoxGeometry(P.L * sc, 0.16, Lz), new THREE.MeshStandardMaterial({ color: 0xd23f2a, transparent: true, opacity: 0.35 })); m.position.set(0, th + 0.75, -Lz / 2); g.add(m); for (let k = 0; k <= 8; k++) { const a = arrow3(0.62, 0xd23f2a, 0.04); a.position.set((-0.5 + k / 8) * P.L * sc * 0.96, th + 0.03, -0.25); g.add(a); } }
+      cols.forEach((c, i) => { const x = c.x * sc, y0 = yAt(c.x), wl = boxAt(0.3, wh, Lz, x, y0 + wh / 2, -Lz / 2, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.3); g.add(wl);
+        const Pv = R.Pc[i], len = clamp(0.5 + 1.0 * Pv / (S.tot / cols.length), 0.35, 2.4); if (Pv > 1) { const a = arrow3(len, 0xd23f2a, 0.06 + 0.03 * Pv / (S.tot / cols.length)); a.position.set(x, y0 + wh + (S.rb ? 0.36 : 0.05), -Lz / 2); g.add(a); } });
+      if (S.rb && cols.length > 1) {                    // merev épület: födémek és véglapok kötik össze a falakat
+        const xa = cols[0].x * sc - 0.15, xb = cols[cols.length - 1].x * sc + 0.15, y0 = Math.max(...cols.map(c => yAt(c.x))), cm = stdMat(KCOL().getHex(), { transparent: true, opacity: 0.42, roughness: 0.6 });
+        [wh, wh * 0.5].forEach(yy => { const f = boxAt(xb - xa, 0.14, Lz, (xa + xb) / 2, y0 + yy, -Lz / 2, stdMat(KCOL().getHex(), { roughness: 0.6 })); g.add(f); });
+        const back = boxAt(xb - xa, wh, 0.1, (xa + xb) / 2, y0 + wh / 2, -Lz + 0.05, cm); g.add(back);
+        lbl(st, 'b', 'merev épület', 'k', 0, y0 + wh + 0.55, -Lz / 2 - 1.2);
+      } else hide(st, ['b']);
+      const im = R.p.indexOf(Math.max(...R.p));
+      lbl(st, 'p', `talpfeszültség: ${fmt(Math.min(...R.p), 0)}–${fmt(R.p[im], 0)} kPa`, 'k', xs[Math.round(n * 0.3)], bot[Math.round(n * 0.3)] - 0.3, 0.1);
+    },
+    S => 'pl');
+
+  /* ---- magassági méretezés ---- */
+  mount('mg', { host: 'magassag', stage: { pos: [4.6, 2.5, 6.4], target: [0, -0.35, -1.2], fitAspect: 1.3 } },
+    (S, g, st) => {
+      const z = 2.2, B = S.B * z, b = S.b * z, h = S.h * z, k = S.k * z, Lz = 3.2, W = Math.max(2.6, B / 2 + 1.1), yT = -0.12, yB = yT - h, Hd = h + 1.5;
+      const kind = { kavics: 'kavics', homok: 'homok', iszap: 'iszap' }[S.K.soil] || 'homok';
+      // talaj két oldalt és az alap alatt (az alaptest helye kimarad, hogy a metszet tiszta legyen)
+      g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], -W, -B / 2, -Lz, 0)); g.add(soilBlock([{ kind, top: 0, bot: -Hd, topColor: 1 }], B / 2, W, -Lz, 0));
+      g.add(soilBlock([{ kind, top: yB, bot: -Hd }], -B / 2, B / 2, -Lz, 0));
+      const fb = boxAt(B, h, Lz + 0.06, 0, yT - h / 2, -Lz / 2 + 0.03, concMat(2, 1)); edges(fb, 0x1b221e, 0.45); g.add(fb);
+      const wh = 2.0, wl = boxAt(b, wh, Lz + 0.06, 0, yT + wh / 2, -Lz / 2 + 0.03, brickMat(Lz / 0.9, wh / 0.45)); edges(wl, 0x1b221e, 0.35); g.add(wl);
+      if (S.K.rc) { const steel = new THREE.MeshStandardMaterial({ color: 0x2a2f2c, metalness: 0.6, roughness: 0.4 }); const nb = Math.max(4, Math.round(B / 0.35)); for (let i = 0; i < nb; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 12), steel); r.rotation.x = Math.PI / 2; r.position.set(-B / 2 + 0.14 + (B - 0.28) * i / (nb - 1), yB + 0.12, 0.075); g.add(r); } const bar = boxAt(B - 0.2, 0.035, 0.03, 0, yB + 0.17, 0.075, steel); g.add(bar); }
+      // mértékadó keresztmetszet a fal síkjában
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(Lz * 0.9, h + 0.5), new THREE.MeshBasicMaterial({ color: 0xd23f2a, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })); pl.rotation.y = Math.PI / 2; pl.position.set(b / 2 + 0.004, yT - h / 2, -Lz * 0.45 + 0.1); g.add(pl);
+      // talpfeszültség alulról (a metszet síkja előtt)
+      const kc = KCOL().getHex(), na = Math.max(5, Math.round(B / 0.42)); for (let i = 0; i < na; i++) { const a = arrow3(0.62, kc, 0.035); a.rotation.z = Math.PI; a.position.set(-B / 2 + 0.1 + (B - 0.2) * i / (na - 1), yB - 0.02, 0.12); g.add(a); }
+      const bar2 = boxAt(B, 0.03, 0.03, 0, yB - 0.66, 0.12, new THREE.MeshBasicMaterial({ color: kc })); g.add(bar2);
+      lbl(st, 'k', `k = ${fmt(S.k * 100, 0)} cm`, 'bad', (b / 2 + B / 2) / 2, yT + 0.22, 0.1);
+      lbl(st, 'h', `h = ${fmt(S.h * 100, 0)} cm`, '', B / 2 + 0.35, yT - h / 2, 0.1);
+      lbl(st, 'B', `B = ${fmt(S.B * 100, 0)} cm`, '', 0, yB - 0.95, 0.15);
+      lbl(st, 'b', `b = ${fmt(S.b * 100, 0)} cm`, '', 0, yT + wh + 0.2, 0.1);
+      lbl(st, 's', 'talpfeszültség', 'k', -B / 2 - 0.5, yB - 0.4, 0.15);
+      lbl(st, 'm', 'mértékadó keresztmetszet', 'bad', b / 2 + 0.05, yT - h - 0.38, -Lz * 0.55);
+    },
+    () => {},
+    S => `${S.K.v}|${S.B}|${S.b}|${S.h}`);
 })();
 
 </script>

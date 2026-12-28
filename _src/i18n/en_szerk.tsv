@@ -1,0 +1,291 @@
+36abf2f	Decide for each of the fifty statements whether it is true. The statements follow the order of the chapters; the bar at the bottom keeps track of your score, and <b>Start again</b> lets you begin anew at any time.
+c9a79ab	You have reached the end of shallow foundation design! Now check how much has stuck: first decide for thirteen situations whether a shallow or a deep foundation suits them, then for fifty statements whether they are true – after each answer you get a short explanation. At the end a searchable glossary helps you revise.
+1d28bf6	Station 8 · sorting game · 50 true/false · glossary
+6267558	The footing projects beyond the face of the wall by <span class="nw">k = (B − b) / 2</span> as a cantilever; its depth follows from the k : h ratio. For a plain concrete footing on dense coarse or stiff fine soil <span class="nw">k : h = 1 : 2,</span> on coarse or firm fine soil <span class="nw">1 : 1.5,</span> on ground of low bearing resistance <span class="nw">1 : 1.</span> For a reinforced concrete footing in bending the ratio is <span class="nw">k : h = 2 : 1</span> or even flatter; a lightly reinforced footing lies between the two. Where the groundwater is not aggressive, plain concrete should be at least C12/15 and reinforced concrete at least C16/20.
+b151867	How can the depth of strip and pad footings be determined in a simplified way?
+e4aac80	According to Winkler’s hypothesis, the displacement of a point of the ground depends only on the pressure acting at that same point and is proportional to it: <span class="nw">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>,</span> where c<sub>i</sub> is the modulus of subgrade reaction, i.e. the spring constant. In the spring model the ground is replaced by a row of independent springs, and the raft is analysed as a plate on an elastic foundation. The modulus of subgrade reaction is not a soil constant: it depends on the deformation parameters of the ground, on the bending stiffness of the structure, on the extent of the foundation and of the loading and, in special cases, on the duration of loading as well.
+c28121a	What is Winkler’s hypothesis, and what is the Winkler spring model?
+0feb452	Under a rigid raft the contact pressure resembles that under rigid footings: it increases towards the edges and the position of the loads hardly shows. With a flexible raft and a flexible building, every column presses down its own surroundings: the contact pressure peaks under the columns and walls and is small at mid-span, and the settlement is uneven. If a rigid building stands on the flexible raft, the columns settle together, the loads are redistributed to the outer columns, the average trend of the contact pressure resembles that of a rigid raft, and the raft undulates only locally, between the columns.
+9287c25	For flexible foundations, how do the stiffness of the raft and of the building affect the contact pressure?
+4c3b7fb	At small loads the distribution is saddle-shaped: about two thirds of the average in the middle, with peaks under the edges. As the load increases the ground yields under the edges, the peaks are cut off and the distribution evens out; close to failure the pressure moves towards the middle and the distribution becomes parabolic. In fine soil the saddle shape persists for a long time; in coarse soil at ground surface the pressure is zero at the edges and the peak is about twice the average. In practice we use a linear distribution: uniform for a central load, trapezoidal for a small eccentricity (e &lt; B/6) and triangular for a large eccentricity (e ≥ B/6).
+d4c235a	For a rigid footing, how does the contact pressure distribution change with the load, and what simplification do we use in practice?
+acf0148	The base of a rigid footing does not deform under load: the contact pressure distribution is governed by the position of the resultant. Concrete footings whose width and depth are of similar size are like this – strip and pad footings. A flexible foundation – a raft that is large compared with its thickness – bends: it is pressed down more under the loads and its contact pressure “undulates”, so for it the position and distribution of the loading matter. Which group a foundation belongs to is shown by the ratio of the stiffness of the foundation to that of the ground, the stiffness ratio K<sub>s</sub>: above 0.1 it is treated as rigid, below 0.01 as flexible.
+69c7cbe	What is the difference between flexible and rigid foundations?
+50ac240	The essence of the chapter in five questions. Try to answer in your head first, and only then open the answer.
+d293096	Five questions – five answers
+23f2fd1	Where the groundwater is not aggressive, a plain concrete footing should be made of concrete of at least strength class C12/15 and a reinforced concrete footing of at least C16/20. With aggressive groundwater the concrete has to be chosen according to the exposure class.
+4e61cbd	Concrete quality
+96e26b3	Wall thickness b
+7cc5f33	Footing and subsoil
+c4aa181	Cross-section of a strip footing with the projection k and the depth h
+d953f23	Rotatable 3D model: strip footing with the wall, the projection and the contact pressure
+d1fd156	Footing depth designer: strip footing
+dad4441	where σ<sub>gd</sub> is the design value of the contact pressure and f<sub>ctd,pl</sub> is the design tensile strength of plain concrete; as a simplification <span class="nw">h / k ≥ 2</span> may also be used. The formula shows why better ground – that is, a higher contact pressure – calls for a deeper footing, and why a shallower one is enough on weak ground.
+5cc3b21	<span class="formula">0.85 · h / k ≥ √(3 · σ<sub>gd</sub> / f<sub>ctd,pl</sub>)</span>
+7106964	The projecting part is a cantilever loaded from below: at the face of the wall the contact pressure causes a bending moment of <span class="nw">M = σ · k² / 2</span>, which puts the bottom of the footing in tension. Plain concrete has little tensile strength, so the footing has to be deep enough for the tensile stress not to exceed it. For plain concrete strip and pad footings Eurocode 2 also gives this as a formula:
+718dc2c	Where does the rule come from?
+570ee82	<span class="nw">h ≈ k / 2,</span> designed for bending and shear
+beb820c	<span class="nw">2 : 1</span> or flatter
+4f557cc	Reinforced concrete footing in bending
+740be36	between the values for the plain and the reinforced concrete footing
+e127a11	intermediate
+b97820d	Lightly reinforced concrete footing, with reinforcement designed for the local bearing pressure
+da96946	Plain concrete footing on ground of low bearing resistance
+5d02894	Plain concrete footing on coarse or firm fine (c<sub>u</sub> ≥ 40 kPa) soil
+8c2a3d6	Plain concrete footing on dense coarse (φ ≥ 36°) or stiff fine (c<sub>u</sub> ≥ 75 kPa) soil
+134364b	Footing depth
+4e179be	Field of application
+46fbf29	The depth h of the footing follows from the <b>k : h ratio</b>. The higher the contact pressure the ground allows, the larger the force bending the cantilever, so the same projection needs a deeper plain concrete footing. Reinforcement works the other way round: the tension is carried by the steel, so the footing can be flatter.
+265218c	The standard does not deal in detail with the depth design of strip and pad footings, so practice uses a simplified rule. The footing projects beyond the face of the wall or column by a length k as a cantilever. The cantilever is loaded from below by the contact pressure, and the critical section – in shear and bending – is at the face of the wall. For a strip footing <span class="nw">k = (B − b) / 2,</span> where B is the foundation width and b the thickness of the wall.
+c01dd22	The depth of strip and pad footings
+af010fb	The design of continuous beam foundations rests on similar principles. In the transverse direction they can be designed like strip footings, but in the longitudinal direction – like rafts – they are flexible, and the contact pressure varies accordingly. Longitudinally they therefore have to be designed as beams on an elastic foundation.
+e54ab1c	Continuous beam foundations
+8849a14	Oedometer modulus E<sub>oed</sub>
+7ac258c	Contact pressure σ
+b21e6f3	The influence depth and the modulus of subgrade reaction as a function of the foundation width
+4f89d04	Soil replacement in the top 2 m
+3d0eba2	How large is the modulus of subgrade reaction?
+d764234	A footing of small extent has little effect at depth, so there the modulus of subgrade reaction can be improved by improving or replacing the top zone. The effect of a raft of large extent, however, reaches much deeper: its influence depth is larger, and the deformation comes not only from the layers directly beneath the foundation but also from the compression of the deeper layers. On the same ground the modulus of subgrade reaction of a wide foundation is therefore much smaller than that of a narrow one.
+d0e2351	in special cases, on the duration of loading as well.
+69d0a3c	on the extent of the foundation and of the loading,
+1b58b4f	on the bending stiffness of the connected structure,
+739af9f	on the deformation parameters of the surrounding ground,
+506a587	The modulus of subgrade reaction, i.e. the spring constant, is not a constant value. It depends
+70941a7	The modulus of subgrade reaction is not a soil constant
+e7b249a	Width of the loaded strip
+37acef4	Modulus of subgrade reaction c
+62577ed	Pressure σ
+37634e5	Uniform load on a row of Winkler springs and on real ground
+02e9b60	Springs or real ground?
+5a1993c	The model is simple and therefore popular – but the springs know nothing of one another. Beside the loaded area the “spring ground” does not settle, whereas real ground also bends down around the loading: a settlement trough forms. Under a uniform load the springs compress equally, while on real ground the middle settles more than the edges.
+2458144	where e<sub>i</sub> is the displacement of the point, σ<sub>i</sub> is the pressure acting at the point and c<sub>i</sub> is the modulus of subgrade reaction, i.e. the spring constant, in kN/m³. In the spring model the ground is replaced by a row of closely spaced, independent springs, and the raft can be analysed as a plate on an elastic foundation.
+12d982f	Winkler’s hypothesis
+aa57ad5	In everyday practice, soil–structure interaction – mainly in the design of rafts and of excavation support structures – is still most often taken into account with springs. The most common is the original <b>Winkler spring model.</b> According to <b>Winkler’s hypothesis</b>, the displacement at a point of the ground depends only on the pressure acting at that same point and is proportional to it:
+c5919b9	Winkler’s hypothesis and the spring model
+1fc9cce	Length L
+07bc297	Thickness h
+3597e15	Raft
+fa86269	Five walls
+d18080f	Two walls
+fbe50a7	One wall
+7b7ef6b	Uniform
+edb991d	Position of the stiffness ratio on the five-step scale
+a7dfa08	▶ The raft gets thinner
+f39589b	Raft strip on elastic ground: deflection, contact pressure and bending moment
+0c91f34	Rotatable 3D model: raft with the walls and the body of contact pressure beneath it
+0f27a6a	Rigid building
+16f2dc9	Flexible building
+1fc1f83	Raft lab: rigid or flexible?
+03b9ab3	The design of flexible rafts is therefore far more complicated than that of strip and pad footings: the distribution of settlements depends on the distribution of contact pressures – and vice versa. This is <b>soil–structure interaction.</b> Today we increasingly use numerical methods and finite element modelling, which require geotechnical software capable of describing the behaviour of the ground as well.
+0805135	A rigid building – with shear walls or a basement working as a box – does not allow the columns to move relative to one another. The loads are therefore redistributed, the outer columns take more, and the average trend of the contact pressure resembles that of a rigid raft. A flexible building – for example a hall with separate columns – does not help: there the raft has to spread the loads on its own.
+2f41b2e	<b>c) Flexible raft, rigid building</b>The walls settle together and the load is redistributed to the outer ones; the raft undulates only locally
+9c57849	<b>b) Flexible raft, flexible building</b>Each wall presses down its own surroundings: peaks under the walls, uneven settlement
+f39db99	<b>a) Rigid raft</b>The raft does not bend: the contact pressure increases towards the edges and the position of the loads hardly shows
+350a0d4	If the horizontal dimensions of the foundation are many times larger than its depth – as with a raft – the contact pressure distribution also depends on the position and distribution of the loading: under the points that are pressed down more, i.e. under the columns and walls, extra pressure develops, while at mid-span the contact pressure is lower than average. How large this undulation is depends on the stiffness of the raft and of the structure built on it.
+90f0f8b	Flexible foundations: the stiffness of the raft and of the building
+3d9267b	The deviation from a uniform distribution is the smaller, the larger the extent of the footing, the smaller the load and the greater the foundation depth. In the lab above, the dashed line shows this simplified distribution next to the real one. When verifying bearing resistance, the same eccentricity is taken into account through the effective width <span class="nw">B′ = B − 2e</span> – this is covered in the <a href="https://sikalapok-teherbirasszamitasa.vercel.app/#keplet" target="_blank" rel="noopener">bearing resistance module ↗</a>.
+1f3ea16	When is this approximation good?
+3919067	The ground cannot take tension: the distribution is triangular and the compressed length is 3c, where c is the distance of the force from the nearer edge.
+f9e8a40	Triangular contact pressure for a large eccentricity
+25b2cfe	Large eccentricity
+8b52a0a	The resultant acts within the middle third: the distribution is trapezoidal and the whole base is in compression.
+4147f1f	Trapezoidal contact pressure for a small eccentricity
+410ca13	Small eccentricity
+9d8a975	The distribution is uniform.
+0047e44	Uniform contact pressure under a central load
+c420cd2	Central load
+76c9f65	Strip and pad footings are not designed with the real, curved distribution. Since the base of a rigid footing remains plane, the contact pressure is taken as <b>linear</b>, such that its resultant is in equilibrium with the load. The distribution is then given by the magnitude and eccentricity of the load alone:
+e75169f	Simplification in practice
+0b68cac	Simplified, linear distribution
+25e48a8	Theoretical (elastic) distribution
+5e7f491	Foundation depth t
+e062521	Footing and ground
+4c3f8b9	Eccentricity e/B
+fb63ed6	Load level V/R
+c3525b5	▶ Load up to failure
+e9180b1	Contact pressure distribution under a rigid strip footing as a function of the load and the ground
+2fee508	Rotatable 3D model: strip footing and the body of contact pressure beneath it
+48a0b37	Coarse soil
+08671c8	Fine soil
+88c6b06	Contact pressure lab: rigid strip footing
+058c729	<b>Coarse soil, t = 1 m</b>Because of the overburden there is pressure under the edges too
+e79c738	<b>Coarse soil, t = 0</b>Zero at the edges, nearly twice the average in the middle
+9f3e8da	<b>Fine soil, before failure</b>The peaks have been cut off, the distribution is nearly uniform
+622259e	<b>Fine soil, small load</b>Saddle shape: two thirds of the average in the middle, peaks at the edges
+4d3f3b0	The type of ground and the foundation depth also play a part. <b>In fine soil</b>, because of cohesion, high pressure can develop under the edges too, so the saddle shape persists for a long time. <b>In coarse soil at ground surface</b> nothing supports the grains under the edges: the pressure there is zero, the distribution is parabolic and its peak is about twice the average. <b>With a deeper foundation level</b> the overburden beside the edges supports the ground, so pressure develops under the edges too, and the parabola sits on top of it.
+73530a3	<b>close to failure</b> the pressure moves towards the middle and the distribution becomes convex, parabolic.
+3bebd60	<b>as the load increases</b> the peaks flatten and the distribution evens out;
+64903f2	<b>at small loads</b> – when the foundation has a large margin of safety against bearing failure – it is saddle-shaped, with peaks under the edges;
+85de5f6	The larger the load, the wider the zone in which the ground yields, so the shape of the distribution <b>changes with the load:</b>
+8737478	According to the theory of elasticity, the contact pressure under a rigid footing is <b>saddle-shaped:</b> only about two thirds of the average in the middle, increasing towards the edges, and theoretically infinite at the edges themselves. The ground cannot sustain an infinite pressure: it yields under the edges, the peaks are cut off, and part of the load is redistributed inwards. This is the distribution found in practice.
+2866a63	Rigid footings: contact pressure and load
+ac60c9a	<b>Certainly behaves as flexible,</b> and must be designed accordingly.
+9332147	<b>To be treated as flexible,</b> because a design based on this assumption can be more economical.
+502e57a	<b>Transitional:</b> its behaviour is also affected by the distribution of the loads from the superstructure, so no generally valid statement can be made on the basis of K<sub>s</sub> alone.
+81e4d7d	<b>May be taken as rigid,</b> because it can still be designed economically this way.
+63553c9	<b>Certainly behaves as rigid,</b> its curvature is negligible.
+162c8e4	Assessment
+38b1bd0	Stiffness ratio
+0f16dd5	For example, on ground with an oedometer modulus of 20 MPa, a concrete strip footing 1.2 m wide and 60 cm deep has K<sub>s</sub> ≈ 16 in the transverse direction, whereas a reinforced concrete raft 20 m long and 50 cm thick has only K<sub>s</sub> ≈ 0.002. The first is certainly rigid, the second flexible.
+c2b58ee	<span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> / E<sub>oed</sub>) · (h / L)<sup>3</sup></span>
+734caf9	where E<sub>b</sub> is the modulus of elasticity of the concrete, E<sub>oed</sub> the (average) oedometer modulus of the ground, I<sub>ta</sub> the second moment of area of the foundation structure and I<sub>sa</sub> the second moment of area of the contact surface between the foundation and the ground. For a raft strip of rectangular cross-section, h thick and L long, this takes a simpler form:
+476d81b	<span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> · I<sub>ta</sub>) / (E<sub>oed</sub> · I<sub>sa</sub>)</span>
+7d88c3f	The stiffness ratio
+35eeb43	Stiffness is not a property of the foundation alone: the same raft may appear rigid on soft clay and flexible on dense gravel. The ratio of the stiffness of the foundation to that of the ground is expressed by the <b>stiffness ratio</b> of the German standard DIN 4018:
+8ec182b	Its horizontal dimensions are many times larger than its depth: rafts are like this, and so are continuous beam foundations in the longitudinal direction. It is pressed down more under the loads and less between them, so its base bends and the contact pressure “undulates”. Here the <b>position and distribution of the loading</b> matter.
+7f82826	Flexible foundation: pressed down more under the loads, the contact pressure undulates
+c117bdf	Flexible foundation
+b44e012	flexible
+2f93232	Its base does not bend under load: it remains plane and at most settles uniformly or rotates. The contact pressure distribution is governed by the <b>position of the resultant</b>; how the load is distributed over the footing is irrelevant. Concrete footings whose width and depth are of similar size are like this: strip and pad footings.
+d7ca10a	Rigid footing: it remains plane, the contact pressure increases towards the edges
+a6bce85	Rigid footing
+663aa17	rigid
+4588fcc	The first question is always whether the foundation is rigid compared with the ground. This decides whether the contact pressure is governed by the position of the resultant alone, or whether the arrangement of the loads also plays a part.
+61de9fe	Rigid or flexible foundation?
+f2b18bd	The magnitude of the loading, the way it is distributed and its point of application, i.e. the eccentricity.
+a80afa1	The loading
+d726a58	The type of ground – coarse or fine – and how much pressure it can sustain under the edges without yielding.
+bcfb4e2	The ground
+aa3249f	The stiffness, shape and width of the foundation, the stiffness of the structure built on it and the depth of the foundation level.
+e490a71	The foundation
+1b00d01	The contact pressure is the stress acting on the foundation base: the pressure with which the footing acts on the ground and the ground on the footing. Its resultant has to be in equilibrium with the loads: it is equal in magnitude to the resultant of the external loads and acts at the same place. The magnitude and position of the resultant are therefore given; the shape of the distribution, however, depends on the foundation, the ground and the loading.
+7a4cfcf	Contact pressure
+97caa8c	This is no longer a check of the failure of the ground but of the footing itself: the <b>STR limit state</b>. The footing is loaded from above by the wall or column and from below by the contact pressure; between the two it bends and shears. The design therefore starts with the distribution of the contact pressure.
+b820c91	The bearing resistance and settlement checks have given the width of the foundation. The next step of the design is the structural design of the foundation: what material, what depth and what reinforcement it should have. For this we need to know how the reaction of the ground – the contact pressure – is distributed over the foundation base.
+315d474	Structural design of shallow foundations
+f0b7564	Station 7 · from width to depth
+83a28a2	<b>Designing the foundation structure</b> – determining the material, the depth and the reinforcement from the contact pressure, by structural design (<a href="#szerk">Station 7</a>).
+57a6a80	Simplified rule: k is the projection (c in the drawing), h the footing depth (m). The details are in the <a href="#magassag">structural design</a> chapter.
+958092b	<span><b>7</b> foundation types in 3D</span><span><b>6</b> aspects of the foundation level</span><span><b>3</b> failure mechanisms</span><span><b>50</b> true/false statements</span>
+02b7855	Before we calculate anything, we have to decide what kind of foundation is needed, how deep it should go and which limit states it has to be verified for. This module walks that route: from the boundary between shallow and deep foundations, through the seven foundation types, choosing the foundation level and the three mechanisms of bearing failure, to the structural design of the footing. The bearing resistance calculation starts from the bearing failure chapter.
+ed89f1b	<span class="fill"></span>⏎      <a class="st" data-sec="mikor" href="#mikor" style="--k:var(--c1)"><i></i><span>01 Shallow?</span></a>⏎      <a class="st" data-sec="tipusok" href="#tipusok" style="--k:var(--c2)"><i></i><span>02 Types</span></a>⏎      <a class="st" data-sec="menet" href="#menet" style="--k:var(--c3)"><i></i><span>03 Process</span></a>⏎      <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Foundation level</span></a>⏎      <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Limit states</span></a>⏎      <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Bearing failure</span></a>⏎      <a class="st" data-sec="szerk" href="#szerk" style="--k:var(--c8)"><i></i><span>07 Structural design</span></a>⏎      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>08 Test and glossary</span></a>⏎      <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/" target="_blank" rel="noopener"><i></i><span>Bearing res. ↗</span></a>
+e363197	08 Shallow or deep? (sorting)
+ad47437	07 Structural design
+6ee7b20	The cantilever projection of the footing beyond the face of the wall: k = (B − b) / 2. The footing depth follows from the k : h ratio.
+61c609d	Projection (k)
+9d23915	A beam supported on a row of springs: this is how a continuous beam foundation is designed in the longitudinal direction.
+a40f8cd	Beam on an elastic foundation
+a3b1b94	The spring constant of the Winkler model (kN/m³): the ratio of contact pressure to settlement. It is not a soil constant; it also depends on the width of the foundation.
+6e9d9da	Modulus of subgrade reaction
+83a7b6c	The displacement of a point depends only on the pressure acting there and is proportional to it: e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>.
+24aaa7e	The distribution of settlements depends on the distribution of contact pressures, and vice versa; the stiffness of the raft and of the building also plays a part.
+1bcf410	Soil–structure interaction
+9e452d5	The middle third of the foundation base: if the resultant acts within it (e < B/6), the whole base is in compression.
+8e3ce86	Middle third (kern)
+69c6757	A linear distribution for design: uniform for a central load, trapezoidal for e < B/6, triangular for e ≥ B/6.
+5cd3637	Simplified contact pressure
+d3a92b8	Under a rigid footing at small loads: about two thirds of the average in the middle, peaks under the edges.
+2c59471	Saddle-shaped contact pressure
+05800d5	The ratio of the stiffness of the foundation to that of the ground: K<sub>s</sub> = (1/12)·(E<sub>b</sub>·I<sub>ta</sub>)/(E<sub>oed</sub>·I<sub>sa</sub>). Rigid above 0.1, flexible below 0.01.
+5c0ef15	Stiffness ratio (K<sub>s</sub>)
+f1ebc3e	A foundation that is large compared with its thickness: it bends, and its contact pressure undulates, following the position of the loads.
+6ec6905	Its base does not bend under load; the contact pressure is governed by the position of the resultant.
+11bff5d	The stress acting on the foundation base; its resultant is in equilibrium with the external load.
+71871a3	Contact pressure
+c8b1cfd	Structural design
+1b0a9cf	The other way round: a higher contact pressure bends the cantilever more, so on dense ground k : h = 1 : 2, on ground of low bearing resistance 1 : 1.
+90575cb	On ground of better bearing resistance, a shallower plain concrete footing is enough for the same projection.
+dd9c87f	The springs are independent of one another; on real ground a settlement trough forms around the load.
+3b473d5	In the Winkler spring model the ground does not settle beside the loaded area.
+ccdb252	It depends on the deformation parameters of the ground, the stiffness of the structure, the extent of the foundation and of the loading, and even on the duration of loading.
+df4294a	The modulus of subgrade reaction is a soil constant: a given soil has a single value.
+ecb8027	The other way round: extra pressure develops under the columns and walls, and at mid-span the contact pressure is lower than average.
+a6f93f4	Under a flexible raft the contact pressure is largest at mid-span.
+cad7b12	The stiffness ratio contains the ratio of the moduli of concrete and ground: K<sub>s</sub> is larger for a smaller E<sub>oed</sub>.
+537fdcc	The same raft appears stiffer on soft ground than on dense ground.
+e87c786	The ground cannot take tension: the simplified distribution is triangular and the compressed length is 3c.
+fb8be58	If the resultant acts outside the middle third (e ≥ B/6), part of the foundation base does not work.
+96601e5	The ground yields under the edges, the peaks are cut off, and close to failure the distribution becomes convex.
+4f2b3c7	As the load increases, the shape of the contact pressure distribution under a rigid footing does not change, only its magnitude.
+903e782	This is the saddle-shaped distribution; about two thirds of the average acts in the middle.
+a64bf37	Under a rigid footing at small loads, the contact pressure increases towards the edges.
+e448abe	For a rigid footing only the position of the resultant matters; the arrangement of the loads is important for a flexible foundation.
+eadf776	Under a rigid footing, the contact pressure distribution depends on how the load is distributed over the footing.
+98c6c56	The magnitude and position of the resultant are therefore given; only the shape of the distribution is in question.
+61a7020	The resultant of the contact pressures has to be in equilibrium with the external load.
+7388811	k = (B − b) / 2 = 40 cm; on dense coarse soil k : h = 1 : 2, so h ≥ 2 · 40 = 80 cm.
+949daf9	Plain concrete strip footing on dense gravel: B = 1.20 m, the wall is 40 cm thick. What is the minimum footing depth?
+ff72aae	e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>, where c<sub>i</sub> is the modulus of subgrade reaction. The springs are independent of one another, so the model gives no settlement beside the load.
+d1aa93c	The ground behaves as an elastic half-space
+d072854	Settlement is independent of the width of the loaded area
+f99dc21	The contact pressure is always uniform
+7dbfa46	The displacement of a point depends only on the pressure acting at that same point and is proportional to it
+c094152	What does Winkler’s hypothesis state?
+5b5119f	Between 0.01 and 0.001 the foundation is to be treated as flexible, because a design on this basis can be more economical.
+e517e20	The ratio says nothing
+a2b3e86	It may be taken as rigid
+b208629	We treat it as flexible
+35bb279	The stiffness ratio of a raft is K<sub>s</sub> = 0.004. How do we treat it?
+043daad	If the resultant leaves the middle third (e ≥ B/6), part of the foundation base does not work: σ<sub>1</sub> = 2F / (3c), and the compressed length is 3c.
+d9b2726	A saddle-shaped one
+0d5bbe5	A trapezoidal one, because e &lt; B/2
+494b165	A triangular one, because e ≥ B/6
+fdef188	A strip footing is loaded with an eccentricity of e = B/4. What simplified contact pressure do we use?
+dafb617	Nothing supports the grains under the edges; the distribution is parabolic and its peak is about twice the average.
+04a7c51	Theoretically infinite
+d99e332	Equal to the average
+bc696f0	Twice the average
+1dbda77	Zero
+674df31	A rigid footing on coarse soil at ground surface (t = 0). How large is the contact pressure under the edges?
+b3f323f	About two thirds of the average in the middle; the ground yields under the edges, so the peaks are finite.
+dc1579f	Triangular
+73152fa	Parabolic: largest in the middle
+6008140	Saddle-shaped: smaller in the middle, with peaks under the edges
+9d083c9	What is the contact pressure like under a rigid footing, at a small load, on fine soil?
+8eb5a3b	The base of a rigid footing remains plane, so only the resultant matters; for a flexible foundation the position and distribution of the loading are important.
+184ed0a	The concrete quality
+5509473	Only the self-weight of the footing
+6db392f	The arrangement of the loads over the footing
+ce6f0b5	The magnitude and position of the resultant
+235ac92	What governs the contact pressure distribution under a rigid footing?
+0713d63	Quiz – structural design of shallow foundations
+dd8bcf1	contact pressure
+55f33e0	critical section
+587db93	 Note: 
+0e430cd	A depth between that of the plain and the reinforced concrete footing; the reinforcement follows from the local bearing pressure.
+8dd1ec3	Starting value: the final depth and the reinforcement have to be designed for bending and shear.
+fcb9042	<div><small>Projection</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Ratio</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Footing depth</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Concrete</small><b>at least ${K.rc ? 'C16/20' : 'C12/15'}</b></div>
+8765700	here the minimum footing depth (50 cm) governs
+dfb937f	here the minimum detailing depth governs
+fa5d551	Lightly reinforced concrete, reinforced for local bearing
+0649295	Plain concrete, ground of low bearing resistance
+302d807	Plain concrete, coarse or firm fine soil
+7834191	Plain concrete, dense coarse or stiff fine soil
+7f779d8	The influence depth is where the stress Δσ<sub>z</sub> caused by the load falls to one fifth of the overburden stress. The settlement is summed down to this depth; the modulus of subgrade reaction is the ratio of the contact pressure to the settlement.
+e35ed94	Under a wide foundation most of the settlement comes from the deeper, untouched layers, so it hardly matters.
+af21f4f	Under a narrow foundation most of the influence depth falls within the improved zone, so it matters a lot.
+4a00d9c	Replacing the top 2 m multiplies the modulus of subgrade reaction by ${fmt(r.c / r0.c, 2)}. ${r.c / r0.c > 1.5 ? 'Keskeny alapnál a határmélység nagy része a javított zónába esik, ezért sokat számít.' : 'Széles alapnál a süllyedés nagy részét a mélyebb, érintetlen rétegek adják, ezért alig számít.'}
+56544dd	<div><small>Influence depth</small><b>m<sub>0</sub> = ${fmt(r.m0, 1)} m</b></div><div><small>Settlement</small><b>s = ${fmt(r.s * 1000, 0)} mm</b></div><div><small>Modulus of subgrade reaction</small><b>c = σ / s = ${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)} MN/m³</b></div>
+14bfb4a	influence depth: m_0 = ${fmt(r.m0, 1)} m
+2628ea1	The springs compress only under the load; beside the strip the surface stays where it was. Real ground also bends down beside the load, and the middle of the strip settles more than its edge. The settlement in the middle is the same in both pictures: the spring constant has been matched to it.
+38cafcd	<div><small>Settlement under the load</small><b>e = σ / c = ${fmt(e * 1000, 1)} mm</b></div><div><small>1 m beside the strip: springs</small><b>0 mm</b></div><div><small>1 m beside the strip: real ground</small><b>${fmt(out1, 1)} mm</b></div>
+1c1928f	Real ground (elastic half-space)
+b32a7b1	Winkler spring model
+e086656	<span><i style="background:var(--k)"></i>contact pressure</span><span><i style="background:var(--warn)"></i>bending moment</span><span><i style="background:var(--bad)"></i>load</span>
+4f3739f	taken as rigid
+b5da253	transitional
+f101a0b	certainly flexible
+d7d77bc	<div><small>Stiffness ratio</small><b>K<sub>s</sub> = ${kv}</b></div><div><small>Contact pressure (smallest–largest)</small><b>${fmt(pn, 0)}–${fmt(pm, 0)} kPa</b></div><div><small>Differential settlement of the raft</small><b>${fmt(dw, 1)} mm</b></div><div><small>Largest moment</small><b>${fmt(Math.max(...R.M), 0)} kNm/m</b></div>
+7323c9c	to be treated as flexible
+4ed38ee	bending moment in the raft
+5370084	p_{avg} = ${QAVG} kPa
+8df1fdc	rigid building
+d95b882	<span><i style="background:${'var(--k)'}"></i>real contact pressure</span><span><i style="background:var(--bad)"></i>yielded ground under the base</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink-2) 0 5px,transparent 5px 8px)"></i>theoretical (elastic)</span><span><i style="background:repeating-linear-gradient(90deg,var(--lime-ink,var(--lime)) 0 6px,transparent 6px 9px)"></i>simplified</span>
+213a62b	<div><small>Load and resistance</small><b>${fmt(S.V, 0)} / ${fmt(S.R, 0)} kN/m</b></div><div><small>Average contact pressure</small><b>${fmt(S.pavg, 0)} kPa</b></div><div><small>Largest real value</small><b>${fmt(Math.max(...S.res.p), 0)} kPa</b></div><div><small>Simplified: ${kind}</small><b>${fmt(L.s1, 0)} / ${fmt(L.s2, 0)} kPa</b></div>
+b652603	triangular
+5789f41	trapezoidal
+472c117	0 (central)
+3c4f890	The pressure has moved towards the middle: the distribution is convex and the peak is ${fmt(Math.max(...p) / S.pavg, 2)} times the average.
+55cc6e7	The ground has yielded under almost the full width of the base: the distribution is nearly uniform and the only reserve left is in the middle.
+b769597	close to failure
+1ed6555	The ground has yielded under ${fmt(yl * 100, 0)} % of the base: the peaks flatten and the load is redistributed inwards. In the middle the pressure is already ${fmt(mid, 2)} times the average.
+843b943	increasing load: evening out
+aa94708	In the middle the pressure is ${fmt(mid, 2)} times the average and it increases towards the edges. Under the edges the ground has already yielded (red section), so the peak is finite.
+711507f	At ground surface nothing supports the grains under the edges: the pressure there is zero. The peak is in the middle, ${fmt(Math.max(...p) / S.pavg, 2)} times the average.
+56b8af0	close to failure: parabola
+4ed28a9	Because of the large eccentricity, ${fmt(lift * 100, 0)} % of the foundation base does not work: there the ground cannot take tension.
+280b2e8	part of the base has lifted off
+19904cc	local bearing resistance of the ground
+1149f78	coarse soil
+6df31ee	contact pressure: ${fmt(Math.min(...R.p), 0)}–${fmt(R.p[im], 0)} kPa
+da34c59	contact pressure: at most ${fmt(S.res.p[im], 0)} kPa

@@ -22,7 +22,8 @@
       <a class="st" data-sec="alapsik" href="#alapsik" style="--k:var(--c4)"><i></i><span>04 Az alapsík</span></a>
       <a class="st" data-sec="hatar" href="#hatar" style="--k:var(--c5)"><i></i><span>05 Határállapotok</span></a>
       <a class="st" data-sec="toro" href="#toro" style="--k:var(--c6)"><i></i><span>06 Talajtörés</span></a>
-      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>07 Teszt és fogalomtár</span></a>
+      <a class="st" data-sec="szerk" href="#szerk" style="--k:var(--c8)"><i></i><span>07 Méretezés</span></a>
+      <a class="st" data-sec="onell" href="#onell" style="--k:var(--c7)"><i></i><span>08 Teszt és fogalomtár</span></a>
       <a class="st term" href="https://sikalapok-teherbirasszamitasa.vercel.app/" target="_blank" rel="noopener"><i></i><span>Teherbírás ↗</span></a>
     </div>
   </div>
@@ -34,8 +35,8 @@
     <div>
       <span class="kick">Alapozás · síkalapok, 1. rész</span>
       <h1>Síkalapok <em>tervezése</em></h1>
-      <p class="lead">Mielőtt bármit kiszámolnánk, el kell dönteni, milyen alap kell, milyen mélyre kerüljön, és milyen határállapotokra kell igazolni. Ez a tananyag ezt az utat járja végig: a síkalap és a mélyalap határától a hét alaptípuson és az alapsík felvételén át a talajtörés három mechanizmusáig. Innen indul majd a teherbírásszámítás.</p>
-      <div class="stats"><span><b>7</b> alaptípus 3D-ben</span><span><b>6</b> szempont az alapsíkhoz</span><span><b>3</b> törési mechanizmus</span><span><b>40</b> igaz/hamis állítás</span></div>
+      <p class="lead">Mielőtt bármit kiszámolnánk, el kell dönteni, milyen alap kell, milyen mélyre kerüljön, és milyen határállapotokra kell igazolni. Ez a tananyag ezt az utat járja végig: a síkalap és a mélyalap határától a hét alaptípuson, az alapsík felvételén és a talajtörés három mechanizmusán át az alaptest szerkezeti méretezéséig. A talajtörés fejezetéből indul majd a teherbírásszámítás.</p>
+      <div class="stats"><span><b>7</b> alaptípus 3D-ben</span><span><b>6</b> szempont az alapsíkhoz</span><span><b>3</b> törési mechanizmus</span><span><b>50</b> igaz/hamis állítás</span></div>
       <div class="ctas"><a class="btn" href="#mikor">Indulás az első állomásról</a><a class="btn ghost" href="#toro">Ugrás a törési mechanizmusokhoz</a></div>
     </div>
     <div>
@@ -171,7 +172,7 @@
             <div class="grp">Altalaj</div>
             <div class="chips" id="sKh" style="margin-top:8px"><button type="button" data-v="2" class="on">1 : 2</button><button type="button" data-v="1.5">1 : 1,5</button><button type="button" data-v="1">1 : 1</button></div>
             <div class="small" id="sKhD" style="margin-top:8px;text-align:left;line-height:1.45"></div>
-            <p class="small" style="color:var(--ink-3);margin:8px 0 0">Egyszerűsített szabály: k a kinyúlás (a rajzon c), h az alapmagasság (m). Részletesen lásd majd a síkalapok magasságtervezésénél.</p>
+            <p class="small" style="color:var(--ink-3);margin:8px 0 0">Egyszerűsített szabály: k a kinyúlás (a rajzon c), h az alapmagasság (m). Részletesen a <a href="#magassag">szerkezeti méretezés</a> fejezetében.</p>
           </div>
           <ul class="checks" id="savChecks"></ul>
           <button class="pbtn solid" type="button" id="sFix">Méretezd át a szabályok szerint</button>
@@ -304,7 +305,7 @@
           <li><b>Az alaptípus kiválasztása</b> – a felszerkezet elrendezése, terhei, érzékenysége és a várható süllyedések alapján, a szomszédos építmények figyelembevételével.</li>
           <li><b>Az alapsík felvétele</b> – a teherbíró réteg, a talajvízszint, a fagy- és térfogatváltozási határ, a várható alapmagasság, a szomszédos alapsíkok, valamint az aláüregelődés, a kimosódás és a földkiemelés figyelembevételével.</li>
           <li><b>Az alapszélesség meghatározása</b> – a talajtörés elleni biztonság és a süllyedési kritériumok ellenőrző számításával.</li>
-          <li><b>Az alapszerkezet méretezése</b> – az anyag, a magasság és a vasalás meghatározása a talpfeszültségből, tartószerkezeti méretezéssel.</li>
+          <li><b>Az alapszerkezet méretezése</b> – az anyag, a magasság és a vasalás meghatározása a talpfeszültségből, tartószerkezeti méretezéssel (<a href="#szerk">7. állomás</a>).</li>
           <li><b>Az állékonyság és a felúszás ellenőrzése</b> – a merev testnek tekinthető alap, illetve építmény egyensúlyának vizsgálatával.</li>
         </ol>
       </div>
@@ -611,11 +612,252 @@
   </div>
 </section>
 
-<!-- ================= 07 ================= -->
+<!-- ================= 07 – szerkezeti méretezés ================= -->
+<section class="chap k8" id="szerk">
+  <div class="wrap">
+    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · a szélességből magasság</span><h2>A síkalapok szerkezeti méretezése</h2></div>
+    <div class="prose">
+      <p class="lead">A teherbírás és a süllyedés vizsgálatából megvan az alap szélessége. A tervezés következő lépése az alapszerkezet méretezése: milyen anyagból, milyen magasra, milyen vasalással készüljön. Ehhez azt kell tudni, hogyan oszlik el az alapsíkon a talaj ellenhatása, vagyis a talpfeszültség.</p>
+      <p>Ez már nem a talaj, hanem az alaptest tönkremenetelének vizsgálata: az <b>STR határállapot</b>. Az alaptestet felülről a fal vagy a pillér terheli, alulról a talpfeszültség; a kettő között az alaptest hajlik és nyíródik. A méretezés tehát a talpfeszültség eloszlásával kezdődik.</p>
+    </div>
+    <div class="callout"><b>A talpfeszültség</b><p>A talpfeszültség az alapsíkon működő feszültség: az a nyomás, amellyel az alaptest a talajra, a talaj pedig az alaptestre hat. Az eredőjének egyensúlyt kell tartania a terhekkel: ugyanakkora, és ugyanott hat, mint a külső terhek eredője. Az eredő nagysága és helye tehát adott; az eloszlás alakja viszont az alaptesttől, a talajtól és a terheléstől függ.</p></div>
+    <div class="grid g3">
+      <div class="card k"><h4>Az alaptest</h4><p class="small">Az alaptest merevsége, alakja és szélessége, a ráépülő építmény merevsége, valamint az alapsík mélysége.</p></div>
+      <div class="card k"><h4>A talaj</h4><p class="small">A talaj fajtája – szemcsés vagy kötött – és az, hogy a szélek alatt mekkora feszültséget bír el megfolyás nélkül.</p></div>
+      <div class="card k"><h4>A terhelés</h4><p class="small">A terhelés nagysága, eloszlásának módja és a támadáspontja, vagyis a külpontosság.</p></div>
+    </div>
+
+    <h3 id="merev-hajlekony">Merev vagy hajlékony alaptest?</h3>
+    <div class="prose">
+      <p>Az első kérdés mindig az, hogy az alaptest a talajhoz képest merev-e. Ettől függ, hogy a talpfeszültséget az eredő helye határozza-e meg, vagy a terhek elrendezése is beleszól.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card k"><span class="pill">merev</span><h4 style="margin-top:8px">Merev alaptest</h4>
+        <canvas class="szmini" id="szMiniR" role="img" aria-label="Merev alaptest: sík marad, a talpfeszültség a szélek felé nő"></canvas>
+        <p class="small">Alsó síkja a terhelés hatására sem görbül meg: sík marad, legfeljebb egyenletesen süllyed vagy elfordul. A talpfeszültség eloszlását az <b>eredő helye</b> szabja meg; az, hogy a teher az alaptesten hogyan oszlik el, közömbös. Ilyenek a közel azonos szélességű és magasságú betonalapok: a sáv- és a pilléralapok.</p></div>
+      <div class="card k"><span class="pill">hajlékony</span><h4 style="margin-top:8px">Hajlékony alaptest</h4>
+        <canvas class="szmini" id="szMiniF" role="img" aria-label="Hajlékony alaptest: a terhek alatt jobban benyomódik, a talpfeszültség hullámzik"></canvas>
+        <p class="small">Vízszintes méretei sokszorosan nagyobbak a magasságánál: ilyen a lemezalap és hosszirányban a szalagalap. A terhek alatt jobban benyomódik, közöttük kevésbé, ezért alsó síkja meggörbül, a talpfeszültség pedig „hullámzik”. Itt a <b>terhelés helye és eloszlása</b> a lényeges.</p></div>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <p>A merevség nem az alaptest saját tulajdonsága: ugyanaz a lemez puha agyagon merevnek, tömör kavicson hajlékonynak mutatkozhat. Az alap és a talaj merevségének arányát a német DIN 4018 szerinti <b>merevségi viszonyszám</b> fejezi ki:</p>
+    </div>
+    <div class="callout"><b>A merevségi viszonyszám</b><p class="center"><span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> · I<sub>ta</sub>) / (E<sub>oed</sub> · I<sub>sa</sub>)</span></p><p>ahol E<sub>b</sub> a beton rugalmassági modulusa, E<sub>oed</sub> a talaj (átlagos) ödométeres modulusa, I<sub>ta</sub> az alapszerkezet inercianyomatéka, I<sub>sa</sub> pedig az alaptest és a talaj érintkezési felületének inercianyomatéka. Téglalap keresztmetszetű, h vastag és L hosszú lemezsávra ez egyszerűbb alakot ölt:</p><p class="center"><span class="formula">K<sub>s</sub> = (1/12) · (E<sub>b</sub> / E<sub>oed</sub>) · (h / L)<sup>3</sup></span></p><p>Például 20 MPa összenyomódási modulusú talajon egy 1,2 m széles, 60 cm magas beton sávalapra keresztirányban K<sub>s</sub> ≈ 16 adódik, egy 20 m hosszú, 50 cm vastag vasbeton lemezre viszont csak K<sub>s</sub> ≈ 0,002. Az első biztosan merev, a második hajlékony.</p></div>
+    <div class="tblw"><table class="tbl sztbl">
+      <thead><tr><th>Merevségi viszonyszám</th><th>Megítélés</th></tr></thead>
+      <tbody>
+        <tr><td><span class="nw">K<sub>s</sub> &gt; 0,5</span></td><td><b>Biztosan mereven viselkedik,</b> a meggörbülése elhanyagolható.</td></tr>
+        <tr><td><span class="nw">0,5 &gt; K<sub>s</sub> &gt; 0,1</span></td><td><b>Merevnek vehető,</b> mert így is gazdaságosan méretezhető.</td></tr>
+        <tr><td><span class="nw">0,1 &gt; K<sub>s</sub> &gt; 0,01</span></td><td><b>Átmeneti:</b> a viselkedését a felszerkezeti terhek eloszlása is befolyásolja, ezért pusztán K<sub>s</sub> alapján nem lehet általános érvényű kijelentést tenni.</td></tr>
+        <tr><td><span class="nw">0,01 &gt; K<sub>s</sub> &gt; 0,001</span></td><td><b>Hajlékonynak tekintendő,</b> mert e feltevés alapján méretezve a terv gazdaságosabb lehet.</td></tr>
+        <tr><td><span class="nw">K<sub>s</sub> &lt; 0,001</span></td><td><b>Bizonyosan hajlékonyan viselkedik,</b> ennek megfelelően kell tervezni.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="merev-alap">Merev alapok: a talpfeszültség és a teher</h3>
+    <div class="prose">
+      <p>Merev alaptest alatt a rugalmasságtan szerint a talpfeszültség <b>nyereg alakú:</b> középen az átlagnak csak mintegy kétharmada, a szélek felé nő, a széleken pedig elméletileg végtelen nagy lenne. Végtelen nagy feszültséget a talaj nem bír el: a szélek alatt megfolyik, a csúcsok letörnek, a teher egy része pedig befelé rendeződik át. Ez a gyakorlati eloszlás.</p>
+      <p>Minél nagyobb a teher, annál szélesebb sávban folyik meg a talaj, ezért az eloszlás alakja <b>a terheléssel változik:</b></p>
+      <ul>
+        <li><b>kis tehernél</b> – amikor az alap a talajtöréssel szemben jelentős biztonsággal rendelkezik – nyereg alakú, a szélek alatt csúcsokkal;</li>
+        <li><b>növekvő tehernél</b> a csúcsok ellaposodnak, az eloszlás kiegyenlítődik;</li>
+        <li><b>a törés közelében</b> a feszültség a közép felé húzódik, az eloszlás domború, parabola alakú lesz.</li>
+      </ul>
+      <p>A talaj fajtája és az alapozási mélység is beleszól. <b>Kötött talajban</b> a kohézió miatt a szélek alatt is nagy feszültség alakulhat ki, ezért a nyereg alak sokáig megmarad. <b>Szemcsés talajban, a térszínen</b> a szélek alatt semmi nem támasztja meg a szemcséket: ott a feszültség zérus, az eloszlás parabola alakú, a csúcsa az átlag mintegy kétszerese. <b>Mélyebb alapsíknál</b> a szélek mellett a takarás megtámasztja a talajt, így a szélek alatt is ébred feszültség, és erre ül rá a parabola.</p>
+    </div>
+    <div class="grid g4" id="szSeries">
+      <figure class="card szfig"><canvas class="szmini" data-rig="k,1,0.15"></canvas><figcaption><b>Kötött talaj, kis teher</b>Nyereg alak: középen az átlag kétharmada, a széleken csúcs</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="k,1,0.995"></canvas><figcaption><b>Kötött talaj, törés előtt</b>A csúcsok letörtek, az eloszlás közel egyenletes</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="s,0,0.55"></canvas><figcaption><b>Szemcsés talaj, t = 0</b>A széleken zérus, középen az átlag közel kétszerese</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-rig="s,1,0.55"></canvas><figcaption><b>Szemcsés talaj, t = 1 m</b>A takarás miatt a szélek alatt is van feszültség</figcaption></figure>
+    </div>
+
+    <div class="lab" id="lab-talp">
+      <header><h4>Talpfeszültség-labor: merev sávalap</h4><span class="sp"></span>
+        <div class="seg" id="rgSoil"><button type="button" data-v="k" class="on">Kötött talaj</button><button type="button" data-v="s">Szemcsés talaj</button></div>
+        <div class="seg szview" id="rgView" data-lab="rg"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div>
+      </header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="rg3d" style="display:none" role="img" aria-label="Forgatható 3D modell: sávalap és alatta a talpfeszültség teste"><span class="hint">húzd: forgatás · görgő: nagyítás</span></div>
+          <div class="szstage" id="rg2dWrap"><canvas id="rgCv" role="img" aria-label="Merev sávalap talpfeszültség-eloszlása a teher és a talaj függvényében"></canvas></div>
+          <div class="out">
+            <div class="row"><button class="pbtn solid" type="button" id="rgPlay">▶ Terhelés a törésig</button><button class="pbtn" type="button" id="rgReset">Elölről</button><span class="sp"></span><span class="verdict" id="rgPhase"></span></div>
+            <p class="small szcap" id="rgCap"></p>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Terhelés</div>
+          <div class="rng"><label for="rgLam">Teherszint V/R</label><output id="rgLamO"></output><input type="range" id="rgLam" min="0.05" max="0.98" step="0.005" value="0.2"></div>
+          <div class="rng"><label for="rgE">Külpontosság e/B</label><output id="rgEO"></output><input type="range" id="rgE" min="0" max="0.3" step="0.005" value="0"></div>
+          <div class="grp">Alaptest és talaj</div>
+          <div class="rng"><label for="rgB">Alapszélesség B</label><output id="rgBO"></output><input type="range" id="rgB" min="0.8" max="3" step="0.05" value="2"></div>
+          <div class="rng"><label for="rgT">Alapozási mélység t</label><output id="rgTO"></output><input type="range" id="rgT" min="0" max="2" step="0.05" value="1"></div>
+          <label class="sw"><input type="checkbox" id="rgTh" checked> Elméleti (rugalmas) eloszlás</label>
+          <label class="sw"><input type="checkbox" id="rgLin" checked> Egyszerűsített, lineáris eloszlás</label>
+          <div class="kpi" id="rgKpi"></div>
+          <div class="leg" id="rgLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="egyszerusites">Egyszerűsítés a gyakorlatban</h3>
+    <div class="prose">
+      <p>A sáv- és pilléralapok méretezéséhez nem a valódi, görbe eloszlással számolunk. Mivel a merev alaptest síkja sík marad, a talpfeszültséget <b>lineárisnak</b> vesszük fel úgy, hogy az eredője egyensúlyt tartson a teherrel. Az eloszlást ekkor egyedül a teher nagysága és külpontossága adja meg:</p>
+    </div>
+    <div class="grid g3" id="szLin">
+      <div class="card k"><span class="pill">e = 0</span><h4 style="margin-top:8px">Központos teher</h4><svg class="fig" viewBox="0 0 300 210" data-lin="0" role="img" aria-label="Egyenletes talpfeszültség központos teher alatt"></svg><p class="center"><span class="formula">σ<sub>1</sub> = σ<sub>2</sub> = F / (B · 1)</span></p><p class="small">Az eloszlás egyenletes.</p></div>
+      <div class="card k"><span class="pill">e &lt; B/6</span><h4 style="margin-top:8px">Kis külpontosság</h4><svg class="fig" viewBox="0 0 300 210" data-lin="1" role="img" aria-label="Trapéz alakú talpfeszültség kis külpontosságnál"></svg><p class="center"><span class="formula">σ<sub>1,2</sub> = F / (B · 1) · (1 ± 6e / B)</span></p><p class="small">Az eredő a belső magban hat: az eloszlás trapéz alakú, az egész alapsík nyomott.</p></div>
+      <div class="card k"><span class="pill">e ≥ B/6</span><h4 style="margin-top:8px">Nagy külpontosság</h4><svg class="fig" viewBox="0 0 300 210" data-lin="2" role="img" aria-label="Háromszög alakú talpfeszültség nagy külpontosságnál"></svg><p class="center"><span class="formula">σ<sub>1</sub> = 2F / (3c · 1), σ<sub>2</sub> = 0</span></p><p class="small">A talaj húzást nem vesz fel: az eloszlás háromszög, a nyomott hossz 3c, ahol c az erő távolsága a közelebbi széltől.</p></div>
+    </div>
+    <div class="callout tip"><b>Mikor jó ez a közelítés?</b><p>Az egyenletes eloszlástól való eltérés annál kisebb, minél nagyobb kiterjedésű az alaptest, minél kisebb a teher, és minél nagyobb az alapozási mélység. A fenti laborban a szaggatott vonal ezt az egyszerűsített eloszlást mutatja a valódi mellett. A talajtörés igazolásánál ugyanezt a külpontosságot a dolgozó szélességgel, <span class="nw">B′ = B − 2e</span> értékkel vesszük figyelembe – erről a <a href="https://sikalapok-teherbirasszamitasa.vercel.app/#keplet" target="_blank" rel="noopener">teherbírásszámítás tananyaga ↗</a> szól.</p></div>
+
+    <h3 id="hajlekony-alap">Hajlékony alapok: a lemez és az épület merevsége</h3>
+    <div class="prose">
+      <p>Ha az alaptest vízszintes méretei sokszorosan nagyobbak a magasságánál – ilyen a lemezalap –, a talpfeszültség eloszlása a terhelés helyétől és eloszlásától is függ: az erősebben benyomódó pontok, vagyis a pillérek és a falak alatt feszültségtöbblet ébred, a nyílások közepén viszont az átlagosnál kisebb talpfeszültség keletkezik. Hogy ez a hullámzás mekkora, az a lemez és a rá épülő szerkezet merevségén múlik.</p>
+    </div>
+    <div class="grid g3" id="szStiff">
+      <figure class="card szfig"><canvas class="szmini" data-pl="3,0"></canvas><figcaption><b>a) Merev alaplemez</b>A lemez nem görbül: a talpfeszültség a szélek felé nő, a terhek helye alig látszik rajta</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-pl="0.3,0"></canvas><figcaption><b>b) Hajlékony lemez, hajlékony épület</b>Minden fal a saját környezetét nyomja be: csúcs a falak alatt, a süllyedés egyenlőtlen</figcaption></figure>
+      <figure class="card szfig"><canvas class="szmini" data-pl="0.3,1"></canvas><figcaption><b>c) Hajlékony lemez, merev épület</b>A falak együtt süllyednek, a teher a szélsőkre rendeződik át; a lemez csak helyileg hullámzik</figcaption></figure>
+    </div>
+    <div class="prose" style="margin-top:18px">
+      <p>A merev épület – merevítő falakkal, dobozként működő pinceszinttel – nem engedi, hogy a pillérek egymáshoz képest elmozduljanak. A terhek ezért átrendeződnek, a szélső pillérekre több jut, és a talpfeszültség átlagos menete a merev lemezéhez hasonlít. A hajlékony épület – például egy csarnok különálló pillérekkel – nem segít: ott a lemeznek egyedül kell elosztania a terheket.</p>
+      <p>A hajlékony lemezalapok méretezése ezért jóval bonyolultabb, mint a sáv- és pilléralapoké: a süllyedések eloszlása függ a talpfeszültségek eloszlásától – és fordítva. Ez a <b>talaj–szerkezet kölcsönhatás.</b> Ma egyre inkább numerikus eljárásokat, végeselemes modellezést használunk, amelyhez a talaj viselkedését is leírni képes geotechnikai szoftver kell.</p>
+    </div>
+    <div class="lab" id="lab-lemez2">
+      <header><h4>Lemez-labor: merev vagy hajlékony?</h4><span class="sp"></span>
+        <div class="seg" id="plBld"><button type="button" data-v="0" class="on">Hajlékony épület</button><button type="button" data-v="1">Merev épület</button></div>
+        <div class="seg szview" id="plView" data-lab="pl"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div>
+      </header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="pl3d" style="display:none" role="img" aria-label="Forgatható 3D modell: lemezalap a falakkal, alatta a talpfeszültség teste"><span class="hint">húzd: forgatás · görgő: nagyítás</span></div>
+          <div class="szstage" id="pl2dWrap"><canvas id="plCv" role="img" aria-label="Lemezsáv rugalmas talajon: lehajlás, talpfeszültség és hajlítónyomaték"></canvas></div>
+          <div class="out">
+            <div class="row"><button class="pbtn solid" type="button" id="plPlay">▶ A lemez elvékonyodik</button><span class="sp"></span><span class="verdict" id="plVerd"></span></div>
+            <div class="szks" id="plKs" role="img" aria-label="A merevségi viszonyszám helye az ötfokú skálán"></div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Terhelés</div>
+          <div class="chips" id="plLoad"><button type="button" data-v="q">Egyenletes</button><button type="button" data-v="p1">Egy fal</button><button type="button" data-v="p2">Két fal</button><button type="button" data-v="p5" class="on">Öt fal</button></div>
+          <div class="grp">Lemez</div>
+          <div class="rng"><label for="plH">Vastagság h</label><output id="plHO"></output><input type="range" id="plH" min="0.2" max="3" step="0.02" value="0.3"></div>
+          <div class="rng"><label for="plL">Hossz L</label><output id="plLO"></output><input type="range" id="plL" min="6" max="30" step="0.5" value="20"></div>
+          <div class="grp">Talaj</div>
+          <div class="rng"><label for="plE">Összenyomódási modulus E<sub>oed</sub></label><output id="plEO"></output><input type="range" id="plE" min="5" max="100" step="1" value="60"></div>
+          <div class="kpi" id="plKpi"></div>
+          <div class="leg" id="plLeg"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="winkler">A Winkler-elv és a rugómodell</h3>
+    <div class="prose">
+      <p>A mindennapos gyakorlatban a talaj–szerkezet kölcsönhatást – elsősorban lemezalapok és munkatérhatároló szerkezetek méretezésénél – legtöbbször még rugókkal vesszük számításba. A leggyakoribb az eredeti <b>Winkler-féle rugómodell.</b> A <b>Winkler-elv</b> szerint a talaj egy pontjában kialakuló elmozdulás csak az ugyanott működő feszültségtől függ, és azzal arányos:</p>
+    </div>
+    <div class="callout"><b>A Winkler-elv</b><p class="center"><span class="formula">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub></span></p><p>ahol e<sub>i</sub> az adott pont elmozdulása, σ<sub>i</sub> az adott pontban fellépő feszültség, c<sub>i</sub> pedig az ágyazási tényező, vagyis a rugóállandó; mértékegysége kN/m³. A rugómodellben a talajt egymástól független, sűrűn elhelyezett rugók sora helyettesíti, az alaplemez pedig rugalmas ágyazású lemezként számítható.</p></div>
+    <div class="prose">
+      <p>A modell egyszerű, ezért kedvelt – de a rugók nem tudnak egymásról. A terhelt felület mellett a „rugótalaj” nem süllyed, a valódi talaj viszont a terhelés körül is lehajlik: süllyedési teknő alakul ki. Egyenletes teher alatt a rugók egyformán nyomódnak össze, a valódi talajon a közép jobban süllyed, mint a szélek.</p>
+    </div>
+    <div class="lab" id="lab-winkler">
+      <header><h4>Rugók vagy valódi talaj?</h4></header>
+      <div class="body side">
+        <div>
+          <div class="szstage"><canvas id="wkCv" role="img" aria-label="Egyenletes teher a Winkler-féle rugósoron és a valódi talajon"></canvas></div>
+        </div>
+        <div class="ctrl">
+          <div class="rng"><label for="wkQ">Terhelés σ</label><output id="wkQO"></output><input type="range" id="wkQ" min="20" max="300" step="5" value="150"></div>
+          <div class="rng"><label for="wkC">Ágyazási tényező c</label><output id="wkCO"></output><input type="range" id="wkC" min="2" max="40" step="0.5" value="10"></div>
+          <div class="rng"><label for="wkW">A terhelt sáv szélessége</label><output id="wkWO"></output><input type="range" id="wkW" min="1" max="8" step="0.25" value="4"></div>
+          <div class="kpi" id="wkKpi"></div>
+          <p class="small just" id="wkNote" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="agyazasi">Az ágyazási tényező nem talajállandó</h3>
+    <div class="prose">
+      <p>Az ágyazási tényező, vagyis a rugóállandó nem állandó érték. Függ</p>
+      <ul>
+        <li>a környező talaj alakváltozási paramétereitől,</li>
+        <li>a kapcsolódó szerkezet hajlítási merevségétől,</li>
+        <li>az alap és a terhelés kiterjedésétől,</li>
+        <li>különös esetben a terhelés időtartamától is.</li>
+      </ul>
+      <p>A kis kiterjedésű alaptest mélységi hatása csekély, ezért ott a felső zóna javításával vagy cseréjével az ágyazási tényező is javítható. A nagy kiterjedésű lemezalap hatása viszont sokkal mélyebbre ér: a határmélysége nagyobb, az alakváltozást pedig nemcsak a közvetlenül az alap alatti rétegek adják, hanem a mélyebb rétegek összenyomódása is. Ugyanazon a talajon ezért a széles alap ágyazási tényezője sokkal kisebb, mint a keskenyé.</p>
+    </div>
+    <div class="lab" id="lab-agyazas">
+      <header><h4>Mennyi az ágyazási tényező?</h4><span class="sp"></span><label class="sw"><input type="checkbox" id="bdImp"> Talajcsere a felső 2 m-en</label></header>
+      <div class="body side">
+        <div>
+          <div class="szstage"><canvas id="bdCv" role="img" aria-label="A határmélység és az ágyazási tényező az alapszélesség függvényében"></canvas></div>
+        </div>
+        <div class="ctrl">
+          <div class="rng"><label for="bdB">Alapszélesség B</label><output id="bdBO"></output><input type="range" id="bdB" min="0" max="1" step="0.005" value="0.33"></div>
+          <div class="rng"><label for="bdQ">Talpfeszültség σ</label><output id="bdQO"></output><input type="range" id="bdQ" min="50" max="300" step="5" value="150"></div>
+          <div class="rng"><label for="bdE">Összenyomódási modulus E<sub>oed</sub></label><output id="bdEO"></output><input type="range" id="bdE" min="5" max="50" step="1" value="12"></div>
+          <div class="kpi" id="bdKpi"></div>
+          <p class="small just" id="bdNote" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="callout"><b>Szalagalapok, talpgerendák</b><p>A szalagalapok méretezése hasonló elveken alapul. Keresztirányban a sávalapokéhoz hasonlóan méretezhetők, hosszirányban azonban – a lemezekhez hasonlóan – hajlékonyak, és a talpfeszültség is ennek megfelelően változik. Hosszirányban ezért a rugalmas ágyazású gerendák számítási elvei szerint méretezendők.</p></div>
+
+    <h3 id="magassag">A sáv- és pilléralapok magassága</h3>
+    <div class="prose">
+      <p>A szabvány nem tér ki részletesen a sáv- és a pilléralapok magassági méretezésére, ezért a gyakorlat egyszerűsített szabályt használ. Az alaptest a fal vagy a pillér síkján túl k hosszon konzolosan kinyúlik. A konzolt alulról a talpfeszültség terheli, a mértékadó – nyírt és hajlított – keresztmetszet pedig a fal síkjában van. Sávalapnál <span class="nw">k = (B − b) / 2,</span> ahol B az alapszélesség, b a fal vastagsága.</p>
+      <p>Az alaptest h magasságát a <b>k : h arány</b> adja meg. Minél nagyobb talpfeszültséget enged meg a talaj, annál nagyobb erő hajlítja a konzolt, ezért ugyanahhoz a kinyúláshoz annál magasabb vasalatlan alaptest kell. A vasalás éppen fordítva hat: a húzást a betonacél veszi fel, így az alaptest laposabb lehet.</p>
+    </div>
+    <div class="tblw"><table class="tbl sztbl kh">
+      <thead><tr><th>Alkalmazási terület</th><th>k : h</th><th>Az alapmagasság</th></tr></thead>
+      <tbody>
+        <tr><td>Beton alaptest, tömör szemcsés (φ ≥ 36°) vagy kemény kötött (c<sub>u</sub> ≥ 75 kPa) talajon</td><td><span class="nw">1 : 2</span></td><td><span class="nw">h ≥ 2 · k</span></td></tr>
+        <tr><td>Beton alaptest, szemcsés vagy gyúrható kötött (c<sub>u</sub> ≥ 40 kPa) talajon</td><td><span class="nw">1 : 1,5</span></td><td><span class="nw">h ≥ 1,5 · k</span></td></tr>
+        <tr><td>Beton alaptest, kis teherbírású talajon</td><td><span class="nw">1 : 1</span></td><td><span class="nw">h ≥ k</span></td></tr>
+        <tr><td>Vasalt beton alaptest, pecsétnyomásra méretezett vasalással</td><td>közbenső</td><td>a beton és a hajlított vasbeton alap értéke között</td></tr>
+        <tr><td>Hajlított vasbeton alaptest</td><td><span class="nw">2 : 1</span> vagy laposabb</td><td><span class="nw">h ≈ k / 2,</span> hajlításra és nyírásra méretezve</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>Honnan jön a szabály?</b><p>A kinyúló rész alulról terhelt konzol: a fal síkjában a talpfeszültségből <span class="nw">M = σ · k² / 2</span> hajlítónyomaték ébred, amely az alaptest alsó szélét húzza. A vasalatlan beton húzószilárdsága kicsi, ezért az alaptestnek elég magasnak kell lennie ahhoz, hogy a húzófeszültség ezt ne lépje túl. Az Eurocode 2 a vasalatlan sáv- és pilléralapokra ezt képlettel is megadja:</p><p class="center"><span class="formula">0,85 · h / k ≥ √(3 · σ<sub>gd</sub> / f<sub>ctd,pl</sub>)</span></p><p>ahol σ<sub>gd</sub> a talpfeszültség tervezési értéke, f<sub>ctd,pl</sub> pedig a vasalatlan beton húzószilárdságának tervezési értéke; egyszerűsítésként <span class="nw">h / k ≥ 2</span> is alkalmazható. A képletből látszik, miért kell jobb talajon – vagyis nagyobb talpfeszültségnél – magasabb alaptest, és miért elég gyenge talajon az alacsonyabb.</p></div>
+    <div class="lab" id="lab-magassag">
+      <header><h4>Magasságtervező: sávalap</h4><span class="sp"></span><div class="seg szview" id="mgView" data-lab="mg"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div></header>
+      <div class="body side">
+        <div>
+          <div class="stage3d" id="mg3d" style="display:none" role="img" aria-label="Forgatható 3D modell: sávalap a fallal, a kinyúlással és a talpfeszültséggel"><span class="hint">húzd: forgatás · görgő: nagyítás</span></div>
+          <div class="stage" id="mg2dWrap"><svg class="fig" id="mgSvg" viewBox="0 0 720 440" role="img" aria-label="Sávalap keresztmetszete a k kinyúlással és a h magassággal"></svg></div>
+        </div>
+        <div class="ctrl">
+          <div class="grp">Alaptest és altalaj</div>
+          <div class="chips col" id="mgCase"></div>
+          <div class="rng"><label for="mgB">Alapszélesség B</label><output id="mgBO"></output><input type="range" id="mgB" min="0.5" max="2.4" step="0.05" value="1.2"></div>
+          <div class="rng"><label for="mgb">Falvastagság b</label><output id="mgbO"></output><input type="range" id="mgb" min="0.25" max="0.6" step="0.01" value="0.38"></div>
+          <div class="kpi" id="mgKpi"></div>
+          <div class="verdict" id="mgVerd"></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout tip"><b>A beton minősége</b><p>Nem agresszív talajvíz esetén a beton alaptest legalább C12/15, a vasbeton alaptest legalább C16/20 szilárdsági osztályú betonból készüljön. Agresszív talajvíznél a környezeti osztály szerint kell betont választani.</p></div>
+
+    <h3 id="ot-kerdes">Öt kérdés – öt válasz</h3>
+    <div class="prose"><p>A fejezet lényege öt kérdésben. Előbb próbálj magadban válaszolni, csak utána nyisd le a választ.</p></div>
+    <div class="szqa">
+      <details><summary>Mi a különbség a hajlékony és a merev alaptestek között?</summary><p>A merev alaptest alsó síkja a terhelés hatására sem deformálódik: a talpfeszültség eloszlását az eredő helye szabja meg. Ilyenek a közel azonos szélességű és magasságú betonalapok, a sáv- és a pilléralapok. A hajlékony alaptest – a magasságához képest nagy kiterjedésű lemezalap – meggörbül: a terhek alatt jobban benyomódik, a talpfeszültsége „hullámzik”, ezért nála a terhelés helye és eloszlása a lényeges. Hogy egy alap melyik csoportba tartozik, azt az alap és a talaj merevségének aránya, a K<sub>s</sub> merevségi viszonyszám mutatja meg: 0,1 felett merevnek, 0,01 alatt hajlékonynak tekintjük.</p></details>
+      <details><summary>Merev alaptestnél hogyan változik a talpfeszültség eloszlása a terheléssel, és mivel egyszerűsítünk a gyakorlatban?</summary><p>Kis tehernél az eloszlás nyereg alakú: középen az átlag mintegy kétharmada, a szélek alatt csúcs. A teher növelésével a szélek alatt a talaj megfolyik, a csúcsok letörnek, az eloszlás kiegyenlítődik, a törés közelében pedig a feszültség a közép felé húzódik, és az eloszlás parabola alakú lesz. Kötött talajban a nyereg alak sokáig megmarad; szemcsés talajban, a térszínen a széleken zérus a feszültség, a csúcs az átlag mintegy kétszerese. A gyakorlatban lineáris eloszlással számolunk: központos tehernél egyenletes, kis külpontosságnál (e &lt; B/6) trapéz, nagy külpontosságnál (e ≥ B/6) háromszög alakú a talpfeszültség.</p></details>
+      <details><summary>Hajlékony alapoknál hogyan befolyásolja a talpfeszültséget az alaplemez és az épület merevsége?</summary><p>Merev alaplemez alatt a talpfeszültség a merev alapokéhoz hasonló: a szélek felé nő, a terhek helye alig látszik rajta. Hajlékony lemez és hajlékony épület esetén minden pillér a saját környezetét nyomja be: a talpfeszültség a pillérek, falak alatt csúcsos, a nyílások közepén kicsi, a süllyedés egyenlőtlen. Ha a hajlékony lemezre merev épület kerül, a pillérek együtt süllyednek, a terhek a szélső pillérekre rendeződnek át, a talpfeszültség átlagos menete a merev lemezéhez hasonlít, és a lemez csak a pillérek között, helyileg hullámzik.</p></details>
+      <details><summary>Mit nevezünk Winkler-elvnek, és mi a Winkler-féle rugómodell?</summary><p>A Winkler-elv szerint a talaj egy pontjának elmozdulása csak az ugyanott működő feszültségtől függ, és azzal arányos: <span class="nw">e<sub>i</sub> = σ<sub>i</sub> / c<sub>i</sub>,</span> ahol c<sub>i</sub> az ágyazási tényező, vagyis a rugóállandó. A rugómodellben a talajt egymástól független rugók sora helyettesíti, az alaplemezt pedig rugalmas ágyazású lemezként számítjuk. Az ágyazási tényező nem talajállandó: függ a talaj alakváltozási paramétereitől, a szerkezet hajlítási merevségétől, az alap és a terhelés kiterjedésétől, különös esetben a terhelés időtartamától is.</p></details>
+      <details><summary>Hogyan számítható egyszerűsítve a sáv- és a pilléralapok magassága?</summary><p>Az alaptest a fal síkján túl <span class="nw">k = (B − b) / 2</span> hosszon konzolosan kinyúlik; a magasságot a k : h arány adja meg. Beton alaptestnél tömör szemcsés vagy kemény kötött talajon <span class="nw">k : h = 1 : 2,</span> szemcsés vagy gyúrható kötött talajon <span class="nw">1 : 1,5,</span> kis teherbírású talajon <span class="nw">1 : 1.</span> A hajlított vasbeton alaptestnél <span class="nw">k : h = 2 : 1</span> vagy ennél is laposabb arány adódik, a pecsétnyomásra vasalt beton alaptest a kettő között van. Nem agresszív talajvíznél a beton legalább C12/15, a vasbeton legalább C16/20.</p></details>
+    </div>
+    <div class="quiz" id="quiz7"></div>
+  </div>
+</section>
+
+<!-- ================= 08 ================= -->
 <section class="chap k7" id="onell">
   <div class="wrap">
-    <div class="chead"><div class="num">07</div><span class="kick">7. állomás · rendező játék · 40 igaz/hamis · fogalomtár</span><h2>Teszt és fogalomtár</h2></div>
-    <div class="prose"><p class="lead">Végigértél a síkalapok tervezésén! Most ellenőrizd, mennyi maradt meg: előbb döntsd el tizenhárom helyzetről, hogy síkalap vagy mélyalap illik-e hozzá, aztán negyven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén egy kereshető fogalomtár segít az ismétlésben.</p></div>
+    <div class="chead"><div class="num">08</div><span class="kick">8. állomás · rendező játék · 50 igaz/hamis · fogalomtár</span><h2>Teszt és fogalomtár</h2></div>
+    <div class="prose"><p class="lead">Végigértél a síkalapok tervezésén! Most ellenőrizd, mennyi maradt meg: előbb döntsd el tizenhárom helyzetről, hogy síkalap vagy mélyalap illik-e hozzá, aztán ötven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén egy kereshető fogalomtár segít az ismétlésben.</p></div>
 
     <h3 id="rendezo">Síkalap vagy mélyalap?</h3>
     <div class="prose"><p>Az első állomás döntésével zárjuk a kört. Sorold be a helyzeteket aszerint, hogy síkalappal megoldhatók-e, vagy a terhet teherközvetítő elemmel mélyebbre kell vinni. Húzd a kártyát a megfelelő dobozba – vagy koppints rá, majd a dobozra.</p></div>
@@ -625,7 +867,7 @@
     </div>
 
     <h3 id="igazhamis">Igaz vagy hamis?</h3>
-    <div class="prose"><p>Döntsd el mind a negyven állításról, hogy igaz-e. Az állítások a fejezetek sorrendjét követik; az eredményt az alsó sáv folyamatosan mutatja, az <b>Újrakezdés</b> gombbal bármikor elölről indulhatsz.</p></div>
+    <div class="prose"><p>Döntsd el mind az ötven állításról, hogy igaz-e. Az állítások a fejezetek sorrendjét követik; az eredményt az alsó sáv folyamatosan mutatja, az <b>Újrakezdés</b> gombbal bármikor elölről indulhatsz.</p></div>
     <div class="tf2" id="tf"></div>
 
     <h3 id="eredmenyek">Eredményeid ezen az oldalon</h3>

@@ -18,8 +18,8 @@ def _bxt(h):  # dobozcímek középre (formázás skill) – boxtitle.inc.html a
     return h if 'id="bxt-js"' in h else h.replace('</head>', s + '</head>', 1)
 R = pathlib.Path(__file__).parent
 
-CLASSIC = ['core.js', 'data.js', 'w_ch1.js', 'w_ch2.js', 'w_ch3.js', 'w_ch4.js', 'w_ch5.js', 'toro_geo.js', 'w_ch6.js', 'w_ch7.js']
-MODULES = ['s3d_common.js', 's3d_types.js', 's3d_alapsik.js', 's3d_toro.js']
+CLASSIC = ['core.js', 'data.js', 'w_ch1.js', 'w_ch2.js', 'w_ch3.js', 'w_ch4.js', 'w_ch5.js', 'toro_geo.js', 'w_ch6.js', 'szerk_calc.js', 'w_szerk.js', 'w_ch7.js']
+MODULES = ['s3d_common.js', 's3d_types.js', 's3d_alapsik.js', 's3d_toro.js', 's3d_szerk.js']
 SITE = 'https://sikalapoktervezese.vercel.app'
 ALT = f"""<link rel="alternate" hreflang="hu" href="{SITE}/">
 <link rel="alternate" hreflang="en" href="{SITE}/en">
@@ -40,17 +40,17 @@ Hyphenopoly.config({
 """
 HEAD = {
   'hu': ("""<title>Síkalapok tervezése</title>
-<meta name="description" content="Interaktív tananyag: síkalap vagy mélyalap, a hét síkalaptípus 3D-ben, az alapsík felvétele (fagyhatár, talajvíz, szomszéd), határállapotok és a talajtörés három mechanizmusa – BME Alapozás.">
+<meta name="description" content="Interaktív tananyag: síkalap vagy mélyalap, a hét síkalaptípus 3D-ben, az alapsík felvétele (fagyhatár, talajvíz, szomszéd), határállapotok, a talajtörés három mechanizmusa és az alaptest szerkezeti méretezése – BME Alapozás.">
 <meta name="theme-color" content="#18201c">
 <meta property="og:title" content="Síkalapok tervezése">
-<meta property="og:description" content="BME Alapozás – interaktív tananyag 3D modellekkel, csúszkás laborokkal, kvízekkel és 40 igaz/hamis állítással.">
+<meta property="og:description" content="BME Alapozás – interaktív tananyag 3D modellekkel, csúszkás laborokkal, kvízekkel és 50 igaz/hamis állítással.">
 """ + ALT + """<script>try{if(localStorage.getItem('alap-lang')==='en'&&!/[?&]hu\\b/.test(location.search))location.replace('en'+location.hash)}catch(e){}</script>
 """ + ICON + HYPH % 'hu'),
   'en-GB': ("""<title>Design of shallow foundations</title>
-<meta name="description" content="Interactive learning module: shallow or deep foundation, the seven types of shallow foundation in 3D, setting the foundation level (frost depth, groundwater, neighbours), limit states and the three mechanisms of bearing failure – BME Foundation Engineering.">
+<meta name="description" content="Interactive learning module: shallow or deep foundation, the seven types of shallow foundation in 3D, setting the foundation level (frost depth, groundwater, neighbours), limit states, the three mechanisms of bearing failure and the structural design of the footing – BME Foundation Engineering.">
 <meta name="theme-color" content="#18201c">
 <meta property="og:title" content="Design of shallow foundations">
-<meta property="og:description" content="BME Foundation Engineering – interactive module with 3D models, slider labs, quizzes and 40 true/false statements.">
+<meta property="og:description" content="BME Foundation Engineering – interactive module with 3D models, slider labs, quizzes and 50 true/false statements.">
 """ + ALT + ICON + HYPH % 'en-gb'),
 }
 

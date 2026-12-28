@@ -358,7 +358,7 @@ const SCORE = {
   load() { try { this.data = JSON.parse(localStorage.getItem('sikt-score') || '{}') || {}; } catch (e) { this.data = {}; } },
   render() {
     const el = $('#scoreBoard'); if (!el) return;
-    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', s7: '07 Síkalap vagy mélyalap? (rendező)', tf: '07 Igaz vagy hamis?' };
+    const names = { q1: '01 Síkalap vagy mélyalap?', q2: '02 Alaptípusok', g2: '02 Melyik alaptípus? (játék)', q3: '03 A tervezés menete', q4: '04 Az alapsík', g4: '04 Alapsík-detektív', q5: '05 Határállapotok', g5: '05 Melyik határállapot? (játék)', q6: '06 Talajtörés', q7: '07 Szerkezeti méretezés', s7: '08 Síkalap vagy mélyalap? (rendező)', tf: '08 Igaz vagy hamis?' };
     el.innerHTML = '';
     let so = 0, sn = 0;
     for (const k in names) {
