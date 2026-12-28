@@ -354,6 +354,7 @@ onReady(function szerkUI() {
     const K = MGC.find(x => x.v === MG.c), k = Math.max(0, (MG.B - MG.b) / 2), up5 = v => Math.ceil(v * 20 - 1e-9) / 20;
     let hh = up5(K.r * k), note = ''; const minH = 0.5;
     if (hh < minH) { hh = minH; note = 'itt a legkisebb alapmagasság (50 cm) a mértékadó'; }
+    else if (!K.rc && hh > 1.0) note = 'ilyen magas alaptestet már érdemes vasalni';
     SZS.mg = { K, k, h: hh, B: MG.B, b: MG.b };
     setT($('#mgBO'), `${fmt(MG.B * 100, 0)} cm`); setT($('#mgbO'), `${fmt(MG.b * 100, 0)} cm`);
     setH($('#mgKpi'), `<div><small>Kinyúlás</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Arány</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Alapmagasság</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Beton</small><b>legalább ${K.rc ? 'C16/20' : 'C12/15'}</b></div>`);

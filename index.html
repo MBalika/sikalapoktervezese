@@ -694,6 +694,7 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
 @media(max-width:560px){.sztbl th,.sztbl td{padding:8px 8px;font-size:.86rem}}
 #lab-khfig .stage3d{height:clamp(240px,36vw,470px)}
 .szkhcap{margin:0;padding:12px 16px 14px}
+.szpair{margin:16px 0}.szpair > .callout{margin:0;display:flex;flex-direction:column;justify-content:center}
 .chips.col{flex-direction:column;align-items:stretch}
 .chips.col button{white-space:normal;text-align:left;border-radius:10px;line-height:1.3;padding:7px 12px}
 .szks{margin-top:12px}
@@ -1637,7 +1638,10 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
         <tr><td>Hajlított vasbeton alaptest</td><td><span class="nw">2 : 1</span> vagy laposabb</td><td><span class="nw">h ≈ k / 2,</span> hajlításra és nyírásra méretezve</td></tr>
       </tbody>
     </table></div>
-    <div class="callout"><b>Legalább 50 cm</b><p>Szerkesztési szabály, hogy az alaptest szélessége és magassága legalább 50 cm. Ha a méretezésből ennél kisebb érték adódik, akkor is legalább 50 cm-t alkalmazunk.</p></div>
+    <div class="grid g2 szpair">
+      <div class="callout"><b>Legalább 50 cm</b><p>Szerkesztési szabály, hogy az alaptest szélessége és magassága legalább 50 cm. Ha a méretezésből ennél kisebb érték adódik, akkor is legalább 50 cm-t alkalmazunk.</p></div>
+      <div class="callout"><b>Mikor érdemes vasalni?</b><p>Körülbelül <span class="nw">1,0–1,2 m-nél</span> magasabb alaptestet nem éri meg csak betonból készíteni. Ilyenkor érdemes vasalni: a vasalt alaptestnek sokkal kisebb magasság is elég, így kevesebb talajt kell kiemelni, és az alapsík helyzete is változik. Mindig a gazdaságosság dönt.</p></div>
+    </div>
     <div class="callout"><b>Honnan jön a szabály?</b><p>A kinyúló rész alulról terhelt konzol: a fal síkjában a talpfeszültségből <span class="nw">M = σ · k² / 2</span> hajlítónyomaték ébred, amely az alaptest alsó szélét húzza. A vasalatlan beton húzószilárdsága kicsi, ezért az alaptestnek elég magasnak kell lennie ahhoz, hogy a húzófeszültség ezt ne lépje túl. Az Eurocode 2 a vasalatlan sáv- és pilléralapokra ezt képlettel is megadja:</p><p class="center"><span class="formula">0,85 · h / k ≥ √(3 · σ<sub>gd</sub> / f<sub>ctd,pl</sub>)</span></p><p>ahol σ<sub>gd</sub> a talpfeszültség tervezési értéke, f<sub>ctd,pl</sub> pedig a vasalatlan beton húzószilárdságának tervezési értéke; egyszerűsítésként <span class="nw">h / k ≥ 2</span> is alkalmazható. A képletből látszik, miért kell jobb talajon – vagyis nagyobb talpfeszültségnél – magasabb alaptest, és miért elég gyenge talajon az alacsonyabb.</p></div>
     <div class="lab" id="lab-magassag">
       <header><h4>Magasságtervező: sávalap</h4><span class="sp"></span><div class="seg szview" id="mgView" data-lab="mg"><button type="button" data-v="3d">3D modell</button><button type="button" data-v="2d" class="on">2D metszet</button></div></header>
@@ -5329,6 +5333,7 @@ onReady(function szerkUI() {
     const K = MGC.find(x => x.v === MG.c), k = Math.max(0, (MG.B - MG.b) / 2), up5 = v => Math.ceil(v * 20 - 1e-9) / 20;
     let hh = up5(K.r * k), note = ''; const minH = 0.5;
     if (hh < minH) { hh = minH; note = 'itt a legkisebb alapmagasság (50 cm) a mértékadó'; }
+    else if (!K.rc && hh > 1.0) note = 'ilyen magas alaptestet már érdemes vasalni';
     SZS.mg = { K, k, h: hh, B: MG.B, b: MG.b };
     setT($('#mgBO'), `${fmt(MG.B * 100, 0)} cm`); setT($('#mgbO'), `${fmt(MG.b * 100, 0)} cm`);
     setH($('#mgKpi'), `<div><small>Kinyúlás</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Arány</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Alapmagasság</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Beton</small><b>legalább ${K.rc ? 'C16/20' : 'C12/15'}</b></div>`);

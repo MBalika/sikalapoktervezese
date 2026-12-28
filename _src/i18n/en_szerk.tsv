@@ -283,3 +283,6 @@ eace9df	medium ground
 472d430	between
 2da2689	As a detailing rule, the width and the depth of the footing are at least 50 cm. If the design gives a smaller value, at least 50 cm is still used.
 370fd4a	At least 50 cm
+53a86c0	It is not worth making a footing deeper than about <span class="nw">1.0–1.2 m</span> from plain concrete alone. In such cases it is better to reinforce it: a much smaller depth is enough for a reinforced footing, so less ground has to be excavated, and the position of the foundation level changes too. Economy always decides.
+a6c6a11	When is it worth reinforcing?
+bd8acfd	a footing this deep is better reinforced
