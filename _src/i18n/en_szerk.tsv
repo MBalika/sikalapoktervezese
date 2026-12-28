@@ -236,7 +236,6 @@ dd8bcf1	contact pressure
 8dd1ec3	Starting value: the final depth and the reinforcement have to be designed for bending and shear.
 fcb9042	<div><small>Projection</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Ratio</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Footing depth</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Concrete</small><b>at least ${K.rc ? 'C16/20' : 'C12/15'}</b></div>
 8765700	here the minimum footing depth (50 cm) governs
-dfb937f	here the minimum detailing depth governs
 fa5d551	Lightly reinforced concrete, reinforced for local bearing
 0649295	Plain concrete, ground of low bearing resistance
 302d807	Plain concrete, coarse or firm fine soil
@@ -282,3 +281,5 @@ e53b36e	reinforced for local bearing
 eace9df	medium ground
 75cf393	dense or stiff ground
 472d430	between
+2da2689	As a detailing rule, the width and the depth of the footing are at least 50 cm. If the design gives a smaller value, at least 50 cm is still used.
+370fd4a	At least 50 cm

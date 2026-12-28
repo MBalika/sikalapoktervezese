@@ -1636,6 +1636,7 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
         <tr><td>Reinforced concrete footing in bending</td><td><span class="nw">2 : 1</span> or flatter</td><td><span class="nw">h ≈ k / 2,</span> designed for bending and shear</td></tr>
       </tbody>
     </table></div>
+    <div class="callout"><b>At least 50 cm</b><p>As a detailing rule, the width and the depth of the footing are at least 50 cm. If the design gives a smaller value, at least 50 cm is still used.</p></div>
     <div class="callout"><b>Where does the rule come from?</b><p>The projecting part is a cantilever loaded from below: at the face of the wall the contact pressure causes a bending moment of <span class="nw">M = σ · k² / 2</span>, which puts the bottom of the footing in tension. Plain concrete has little tensile strength, so the footing has to be deep enough for the tensile stress not to exceed it. For plain concrete strip and pad footings Eurocode 2 also gives this as a formula:</p><p class="center"><span class="formula">0.85 · h / k ≥ √(3 · σ<sub>gd</sub> / f<sub>ctd,pl</sub>)</span></p><p>where σ<sub>gd</sub> is the design value of the contact pressure and f<sub>ctd,pl</sub> is the design tensile strength of plain concrete; as a simplification <span class="nw">h / k ≥ 2</span> may also be used. The formula shows why better ground – that is, a higher contact pressure – calls for a deeper footing, and why a shallower one is enough on weak ground.</p></div>
     <div class="lab" id="lab-magassag">
       <header><h4>Footing depth designer: strip footing</h4><span class="sp"></span><div class="seg szview" id="mgView" data-lab="mg"><button type="button" data-v="3d">3D model</button><button type="button" data-v="2d" class="on">2D section</button></div></header>
@@ -5325,8 +5326,8 @@ onReady(function szerkUI() {
   const MG = { c: 'a', B: 1.2, b: 0.38 };
   function mgOut() {
     const K = MGC.find(x => x.v === MG.c), k = Math.max(0, (MG.B - MG.b) / 2), up5 = v => Math.ceil(v * 20 - 1e-9) / 20;
-    let hh = up5(K.r * k), note = ''; const minH = K.rc === 2 ? Math.max(0.3, up5(MG.B / 10)) : 0.5;
-    if (hh < minH) { hh = minH; note = K.rc === 2 ? 'here the minimum detailing depth governs' : 'here the minimum footing depth (50 cm) governs'; }
+    let hh = up5(K.r * k), note = ''; const minH = 0.5;
+    if (hh < minH) { hh = minH; note = 'here the minimum footing depth (50 cm) governs'; }
     SZS.mg = { K, k, h: hh, B: MG.B, b: MG.b };
     setT($('#mgBO'), `${fmt(MG.B * 100, 0)} cm`); setT($('#mgbO'), `${fmt(MG.b * 100, 0)} cm`);
     setH($('#mgKpi'), `<div><small>Projection</small><b>k = (B − b) / 2 = ${fmt(k * 100, 0)} cm</b></div><div><small>Ratio</small><b>k : h = ${dc(K.kh)}</b></div><div><small>Footing depth</small><b>h ${K.rc ? '≈' : '≥'} ${fmt(hh * 100, 0)} cm</b></div><div><small>Concrete</small><b>at least ${K.rc ? 'C16/20' : 'C12/15'}</b></div>`);
