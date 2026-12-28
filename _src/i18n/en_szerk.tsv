@@ -57,7 +57,7 @@ e7b249a	Width of the loaded strip
 62577ed	Pressure σ
 37634e5	Uniform load on a row of Winkler springs and on real ground
 02e9b60	Springs or real ground?
-5a1993c	The model is simple and therefore popular – but the springs know nothing of one another. Beside the loaded area the “spring ground” does not settle, whereas real ground also bends down around the loading: a settlement trough forms. Under a uniform load the springs compress equally, while on real ground the middle settles more than the edges.
+07c4c8d	The model is simple and therefore popular – but the springs “know nothing of one another”: they work independently, although in reality they affect one another. Beside the loaded area the “spring ground” does not settle, whereas real ground also bends down around the loading: a settlement trough forms. Under a uniform load the springs compress equally, while on real ground the middle settles more than the edges.
 2458144	where e<sub>i</sub> is the displacement of the point, σ<sub>i</sub> is the pressure acting at the point and c<sub>i</sub> is the modulus of subgrade reaction, i.e. the spring constant, in kN/m³. In the spring model the ground is replaced by a row of closely spaced, independent springs, and the raft can be analysed as a plate on an elastic foundation.
 12d982f	Winkler’s hypothesis
 aa57ad5	In everyday practice, soil–structure interaction – mainly in the design of rafts and of excavation support structures – is still most often taken into account with springs. The most common is the original <b>Winkler spring model.</b> According to <b>Winkler’s hypothesis</b>, the displacement at a point of the ground depends only on the pressure acting at that same point and is proportional to it:
