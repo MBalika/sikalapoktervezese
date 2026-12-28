@@ -341,58 +341,6 @@ onReady(function szerkUI() {
     onVisible($('#lab-winkler'), wkOut, '600px'); window.addEventListener('themechange', () => { if ($('#wkCv').width > 300 || $('#wkKpi').__h) wkOut(); });
   })();
 
-  /* ================= ágyazási tényező ================= */
-  const BD = { u: 0.33, q: 150, Eoed: 12, imp: false };
-  const Bof = u => Math.round(0.5 * Math.pow(60, u) * 20) / 20, Bsm = u => 0.5 * Math.pow(60, u);
-  function bdOut() {
-    const B = Bof(BD.u), o = { B, q: BD.q, Eoed: BD.Eoed * 1000 }, r0 = SZ.bedding(o), r = BD.imp ? SZ.bedding(Object.assign({ impr: { depth: 2, fac: 4 } }, o)) : r0, col = C();
-    setT($('#bdBO'), `${fmt(B, 2)} m`); setT($('#bdQO'), `${fmt(BD.q, 0)} kPa`); setT($('#bdEO'), `${fmt(BD.Eoed, 0)} MPa`);
-    const cv = $('#bdCv'), nar = (cv.clientWidth || 600) < 460, { ctx, w, h } = prep(cv, nar ? 1.6 : 0.66, nar ? 470 : 330, nar ? 600 : 500), hS = nar ? Math.round(h * 0.56) : h;
-    // bal: metszet a határmélységgel és a feszültségek mélység szerinti ábrájával
-    const sw = nar ? w : w * 0.6, D = 1, zMax = Math.max(8, r.m0 * 1.22 + D), Wv = Math.max(8, 2.3 * B), sc = Math.min((sw - 24) / Wv, (hS - 44) / zMax), cx = sw * 0.42, yG = 30, Y = z => yG + (D + z) * sc;
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sw, hS); ctx.clip();
-    ctx.fillStyle = soilPat(ctx, 'k'); ctx.fillRect(0, yG, sw, hS - yG); ctx.fillStyle = col.card; ctx.globalAlpha = 0.45; ctx.fillRect(0, yG, sw, hS - yG); ctx.globalAlpha = 1;
-    if (BD.imp) { ctx.fillStyle = soilPat(ctx, 's'); const xa = cx - B / 2 * sc - 0.6 * sc, xb = cx + B / 2 * sc + 0.6 * sc; ctx.fillRect(xa, Y(0), xb - xa, 2 * sc); ctx.strokeStyle = col.ok; ctx.lineWidth = 1.5; ctx.strokeRect(xa, Y(0), xb - xa, 2 * sc); }
-    // az összenyomódó zóna a határmélységig
-    ctx.fillStyle = col.k + '2e'; ctx.fillRect(cx - B / 2 * sc, Y(0), B * sc, r.m0 * sc);
-    ctx.strokeStyle = isDark() ? '#7fae4a' : '#3d5a1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, yG); ctx.lineTo(sw, yG); ctx.stroke();
-    const cc = concrete(ctx), hf = Math.max(5, 0.5 * sc); ctx.fillStyle = cc.fill; ctx.fillRect(cx - B / 2 * sc, Y(0) - hf, B * sc, hf); ctx.strokeStyle = cc.edge; ctx.lineWidth = 1.4; ctx.strokeRect(cx - B / 2 * sc, Y(0) - hf, B * sc, hf);
-    for (let k = 0; k <= 4; k++) { const xx = cx - B / 2 * sc + B * sc * k / 4; arrow(ctx, xx, 6, xx, Y(0) - hf - 1, col.bad, 1.4); }
-    // határmélység
-    ctx.setLineDash([8, 5]); ctx.strokeStyle = col.k; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(6, Y(r.m0)); ctx.lineTo(sw - 6, Y(r.m0)); ctx.stroke(); ctx.setLineDash([]);
-    // feszültségek a tengelyben: Δσ_z (teher) és 0,2·σ_0 (az önsúlyfeszültség ötöde)
-    const xs = cx + B / 2 * sc + 14, sS = Math.min(sw - xs - 10, 150) / BD.q;
-    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xs, Y(0)); ctx.lineTo(xs, Y(zMax - D)); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(xs, Y(0)); ctx.lineTo(xs + BD.q * sS, Y(0)); for (let z = 0.05; z < zMax; z += 0.1) ctx.lineTo(xs + r.sz(z) * sS, Y(z)); ctx.lineTo(xs, Y(zMax)); ctx.closePath(); ctx.fillStyle = col.bad + '26'; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(xs + BD.q * sS, Y(0)); for (let z = 0.05; z < zMax; z += 0.1) ctx.lineTo(xs + r.sz(z) * sS, Y(z)); ctx.strokeStyle = col.bad; ctx.lineWidth = 2; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(xs + 0.2 * 19 * D * sS, Y(0)); ctx.lineTo(xs + 0.2 * 19 * zMax * sS, Y(zMax - D)); ctx.strokeStyle = col.ink2; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(xs + r.sz(r.m0) * sS, Y(r.m0), 4.5, 0, 7); ctx.fillStyle = col.k; ctx.fill();
-    ctx.restore();
-    ctx.font = F(600, 11.5, 1); txt(ctx, `határmélység: m_0 = ${fmt(r.m0, 1)} m`, 10, Y(r.m0) - 7, col.k, 'l');
-    txt(ctx, 'Δσ_z', Math.min(xs + BD.q * sS + 6, sw - 36), Y(0) + 14, col.bad, 'l'); txt(ctx, dc('0,2·σ_0'), Math.min(xs + 0.2 * 19 * zMax * sS + 4, sw - 50), Y(zMax - D) - 6, col.ink2, 'l');
-    ctx.font = F(600, 11.5, 1); txt(ctx, `B = ${fmt(B, 2)} m`, clamp(cx, 46, sw - 46), Y(0) + 16, col.ink, 'c');
-    // jobb: c az alapszélesség függvényében (logaritmikus B-tengely)
-    const gx0 = nar ? 46 : sw + 46, gx1 = w - 12, gy0 = nar ? hS + 34 : 26, gy1 = h - 34, cu = u => { const bb = Bsm(u), o2 = { B: bb, q: BD.q, Eoed: BD.Eoed * 1000 }; return [SZ.bedding(o2).c / 1000, SZ.bedding(Object.assign({ impr: { depth: 2, fac: 4 } }, o2)).c / 1000]; };
-    const key = `${BD.q}|${BD.Eoed}`; if (bdOut.key !== key) { bdOut.key = key; bdOut.curve = []; for (let i = 0; i <= 40; i++) bdOut.curve.push(cu(i / 40)); }
-    const cmax = Math.max(...bdOut.curve.map(v => BD.imp ? v[1] : v[0])) * 1.08, GX = u => gx0 + (gx1 - gx0) * u, GY = c => gy1 - (gy1 - gy0) * Math.min(1, c / cmax);
-    ctx.strokeStyle = col.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
-    ctx.font = F(500, 10.5, 1); [0.5, 1, 2, 5, 10, 30].forEach(bb => { const u = Math.log(bb / 0.5) / Math.log(60); ctx.strokeStyle = col.line; ctx.beginPath(); ctx.moveTo(GX(u), gy1); ctx.lineTo(GX(u), gy1 + 4); ctx.stroke(); txt(ctx, String(bb).replace('.', EN ? '.' : ','), GX(u), gy1 + 16, col.ink3, 'c', 1); });
-    [0, 0.5, 1].forEach(fr => { const cvv = cmax * fr / 1.08; txt(ctx, fmt(cvv, cvv < 10 ? 1 : 0), gx0 - 6, GY(cvv) + 4, col.ink3, 'r', 1); });
-    const line = (ix, c2, dash) => { ctx.beginPath(); bdOut.curve.forEach((v, i) => { i ? ctx.lineTo(GX(i / 40), GY(v[ix])) : ctx.moveTo(GX(i / 40), GY(v[ix])); }); ctx.strokeStyle = c2; ctx.lineWidth = 2.2; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
-    if (BD.imp) { line(0, col.ink3, [5, 4]); line(1, col.ok); } else line(0, col.k);
-    ctx.beginPath(); ctx.arc(GX(BD.u), GY(r.c / 1000), 6, 0, 7); ctx.fillStyle = BD.imp ? col.ok : col.k; ctx.fill(); ctx.strokeStyle = col.card; ctx.lineWidth = 2; ctx.stroke();
-    ctx.font = F(600, 11.5, 0); txt(ctx, 'c, MN/m³', gx0 - 34, gy0 - 10, col.ink2, 'l'); txt(ctx, 'B, m →', gx1, gy1 + 30, col.ink2, 'r');
-    ctx.font = F(700, 12, 1); txt(ctx, `${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)}`, clamp(GX(BD.u) + 10, gx0 + 20, gx1 - 30), GY(r.c / 1000) - 10, BD.imp ? col.ok : col.k, 'l');
-    setH($('#bdKpi'), `<div><small>Határmélység</small><b>m<sub>0</sub> = ${fmt(r.m0, 1)} m</b></div><div><small>Süllyedés</small><b>s = ${fmt(r.s * 1000, 0)} mm</b></div><div><small>Ágyazási tényező</small><b>c = σ / s = ${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)} MN/m³</b></div>`);
-    setH($('#bdNote'), BD.imp ? `A felső 2 m cseréje az ágyazási tényezőt ${fmt(r.c / r0.c, 2)}-szorosára növeli. ${r.c / r0.c > 1.5 ? 'Keskeny alapnál a határmélység nagy része a javított zónába esik, ezért sokat számít.' : 'Széles alapnál a süllyedés nagy részét a mélyebb, érintetlen rétegek adják, ezért alig számít.'}` : 'A határmélység ott van, ahol a teherből származó Δσ<sub>z</sub> feszültség az önsúlyfeszültség ötödére csökken. A süllyedést eddig a mélységig összegezzük; az ágyazási tényező a talpfeszültség és a süllyedés hányadosa.');
-  }
-  (function bdInit() {
-    if (!$('#bdCv')) return;
-    [['#bdB', 'u'], ['#bdQ', 'q'], ['#bdE', 'Eoed']].forEach(([id, key]) => { const el = $(id); el.addEventListener('input', () => { BD[key] = +el.value; rangeFill(el); bdOut(); }); });
-    $('#bdImp').addEventListener('change', e => { BD.imp = e.target.checked; bdOut(); });
-    onVisible($('#lab-agyazas'), bdOut, '600px'); window.addEventListener('themechange', () => { if ($('#bdKpi').__h) bdOut(); });
-  })();
-
   /* ================= magasságtervező ================= */
   const MGC = [
     { v: 'a', t: 'Beton, tömör szemcsés vagy kemény kötött talaj', r: 2, kh: '1 : 2', soil: 'kavics', rc: 0 },
@@ -448,6 +396,6 @@ onReady(function szerkUI() {
   }
   window.SZVIEW = setView;
   $$('.szview', sec).forEach(seg => bindSeg(seg, v => setView(seg.dataset.lab, v)));
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (SZS.rg) rgOut(); if (SZS.pl) plOut(); if ($('#wkKpi').__h) wkOut(); if ($('#bdKpi').__h) bdOut(); minis(); }, 150); });
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (SZS.rg) rgOut(); if (SZS.pl) plOut(); if ($('#wkKpi').__h) wkOut(); minis(); }, 150); });
 });
 onReady(() => renderQuiz($('#quiz7'), QUIZ.q7));

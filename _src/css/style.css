@@ -687,7 +687,7 @@ figure.szfig figcaption b{display:block;color:var(--ink);font-family:var(--f-hea
 #scoreBoard .kpi.total{grid-column:1 / -1}
 #lab-magassag .stage{padding:8px}
 @media (min-width:980px){
-  #lab-talp .body.side > div:first-child, #lab-lemez2 .body.side > div:first-child, #lab-magassag .body.side > div:first-child, #lab-winkler .body.side > div:first-child, #lab-agyazas .body.side > div:first-child{display:flex;flex-direction:column;min-width:0}
+  #lab-talp .body.side > div:first-child, #lab-lemez2 .body.side > div:first-child, #lab-magassag .body.side > div:first-child, #lab-winkler .body.side > div:first-child{display:flex;flex-direction:column;min-width:0}
   #szerk .lab .body.side .stage3d{flex:1;height:auto;min-height:clamp(340px,40vw,540px)}
   #szerk .lab .body.side .szstage, #szerk .lab .body.side .stage{flex:1;display:flex;flex-direction:column;justify-content:center}
 }

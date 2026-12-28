@@ -41,10 +41,6 @@ c01dd22	The depth of strip and pad footings
 af010fb	The design of continuous beam foundations rests on similar principles. In the transverse direction they can be designed like strip footings, but in the longitudinal direction – like rafts – they are flexible, and the contact pressure varies accordingly. Longitudinally they therefore have to be designed as beams on an elastic foundation.
 e54ab1c	Continuous beam foundations
 8849a14	Oedometer modulus E<sub>oed</sub>
-7ac258c	Contact pressure σ
-b21e6f3	The influence depth and the modulus of subgrade reaction as a function of the foundation width
-4f89d04	Soil replacement in the top 2 m
-3d0eba2	How large is the modulus of subgrade reaction?
 d764234	A footing of small extent has little effect at depth, so there the modulus of subgrade reaction can be improved by improving or replacing the top zone. The effect of a raft of large extent, however, reaches much deeper: its influence depth is larger, and the deformation comes not only from the layers directly beneath the foundation but also from the compression of the deeper layers. On the same ground the modulus of subgrade reaction of a wide foundation is therefore much smaller than that of a narrow one.
 d0e2351	in special cases, on the duration of loading as well.
 69d0a3c	on the extent of the foundation and of the loading,
@@ -245,12 +241,6 @@ fa5d551	Lightly reinforced concrete, reinforced for local bearing
 0649295	Plain concrete, ground of low bearing resistance
 302d807	Plain concrete, coarse or firm fine soil
 7834191	Plain concrete, dense coarse or stiff fine soil
-7f779d8	The influence depth is where the stress Δσ<sub>z</sub> caused by the load falls to one fifth of the overburden stress. The settlement is summed down to this depth; the modulus of subgrade reaction is the ratio of the contact pressure to the settlement.
-e35ed94	Under a wide foundation most of the settlement comes from the deeper, untouched layers, so it hardly matters.
-af21f4f	Under a narrow foundation most of the influence depth falls within the improved zone, so it matters a lot.
-4a00d9c	Replacing the top 2 m multiplies the modulus of subgrade reaction by ${fmt(r.c / r0.c, 2)}. ${r.c / r0.c > 1.5 ? 'Keskeny alapnál a határmélység nagy része a javított zónába esik, ezért sokat számít.' : 'Széles alapnál a süllyedés nagy részét a mélyebb, érintetlen rétegek adják, ezért alig számít.'}
-56544dd	<div><small>Influence depth</small><b>m<sub>0</sub> = ${fmt(r.m0, 1)} m</b></div><div><small>Settlement</small><b>s = ${fmt(r.s * 1000, 0)} mm</b></div><div><small>Modulus of subgrade reaction</small><b>c = σ / s = ${fmt(r.c / 1000, r.c < 1e4 ? 2 : 1)} MN/m³</b></div>
-14bfb4a	influence depth: m_0 = ${fmt(r.m0, 1)} m
 2628ea1	The springs compress only under the load; beside the strip the surface stays where it was. Real ground also bends down beside the load, and the middle of the strip settles more than its edge. The settlement in the middle is the same in both pictures: the spring constant has been matched to it.
 38cafcd	<div><small>Settlement under the load</small><b>e = σ / c = ${fmt(e * 1000, 1)} mm</b></div><div><small>1 m beside the strip: springs</small><b>0 mm</b></div><div><small>1 m beside the strip: real ground</small><b>${fmt(out1, 1)} mm</b></div>
 1c1928f	Real ground (elastic half-space)
