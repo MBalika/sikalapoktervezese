@@ -5043,6 +5043,20 @@ onReady(function szerkUI() {
   const SOIL = { k: { c: 80, phi: 0, gamma: 19 }, s: { c: 0, phi: 32, gamma: 19 } };
   const RG = { soil: 'k', B: 2, t: 1, lam: 0.2, eB: 0, th: true, lin: true };
   const cache = {};
+  // a ket megfolyt szel koze szorult, meg rugalmas zona nem maradhat keskeny bemelyedes a feszultsegabraban:
+  // ahogy a zona szukul, a feszultseg fokozatosan a helyi hatarertekre simul, az osszeg pedig a teher marad
+  function fillDip(res, lim, V, dx) {
+    const st = res.st, p = res.p, n = p.length; let iL = -1, iR = -1, nc = 0;
+    for (let i = 0; i < n; i++) { if (st[i] === 1) { if (iL < 0) iL = i; iR = i; } if (st[i] !== 2) nc++; }
+    if (iL < 0 || iR <= iL) return;
+    const E = []; for (let i = iL + 1; i < iR; i++) if (st[i] === 0) E.push(i);
+    if (!E.length) return;
+    const a = E.length / nc, g = 1 - smooth(clamp((a - 0.6) / 0.35, 0, 1));
+    if (g <= 0) return;
+    E.forEach(i => { if (isFinite(lim[i]) && lim[i] > p[i]) p[i] += g * (lim[i] - p[i]); if (g > 0.999) st[i] = 1; });
+    let sum = 0; for (let i = 0; i < n; i++) sum += p[i] * dx;
+    if (sum > 0) { const k = V / sum; for (let i = 0; i < n; i++) p[i] *= k; }
+  }
   function rigidState(P, n) {
     n = n || 61; const soil = SOIL[P.soil], e = P.eB * P.B;
     const g = SZ.grid(P.B, n), lim = SZ.plimOf(soil, P.B, P.t, g.x);
@@ -5051,6 +5065,7 @@ onReady(function szerkUI() {
     const rk = `R${P.soil}|${P.B}|${P.t}|${P.eB}|${n}`; const R = cache[rk] || (cache[rk] = SZ.Rmax(soil, P.B, P.t, e, Fm, n));
     const V = P.lam * R;
     const res = SZ.rigid({ B: P.B, n, F: Fm, plim: lim, V, e });
+    fillDip(res, lim, V, g.dx);
     const th = SZ.rigid({ B: P.B, n, F: F0, V, e, free: true });
     return { P, soil, e, R, V, lim, res, th, lin: SZ.linear(V, P.B, e), x: g.x, dx: g.dx, pavg: V / P.B };
   }
@@ -5117,7 +5132,7 @@ onReady(function szerkUI() {
     else if (S.P.soil === 's' && S.P.t < 0.06) { ph = lam > 0.8 ? 'close to failure: parabola' : 'parabolic shape'; cls = lam > 0.8 ? 'bad' : 'ok'; t = `At ground surface nothing supports the grains under the edges: the pressure there is zero. The peak is in the middle, ${fmt(Math.max(...p) / S.pavg, 2)} times the average.`; }
     else if (yl < 0.12 && edge > 1.3) { ph = 'small load: saddle shape'; cls = 'ok'; t = `In the middle the pressure is ${fmt(mid, 2)} times the average and it increases towards the edges. Under the edges the ground has already yielded (red section), so the peak is finite.`; }
     else if (lam < 0.8) { ph = 'increasing load: evening out'; cls = 'warn'; t = `The ground has yielded under ${fmt(yl * 100, 0)} % of the base: the peaks flatten and the load is redistributed inwards. In the middle the pressure is already ${fmt(mid, 2)} times the average.`; }
-    else { ph = 'close to failure'; cls = 'bad'; t = S.P.soil === 'k' ? 'The ground has yielded under almost the full width of the base: the distribution is nearly uniform and the only reserve left is in the middle.' : `The pressure has moved towards the middle: the distribution is convex and the peak is ${fmt(Math.max(...p) / S.pavg, 2)} times the average.`; }
+    else { ph = 'close to failure'; cls = 'bad'; t = S.P.soil === 'k' ? 'The ground has yielded under almost the full width of the base: the peaks have disappeared and the distribution is nearly uniform.' : `The pressure has moved towards the middle: the distribution is convex and the peak is ${fmt(Math.max(...p) / S.pavg, 2)} times the average.`; }
     return { ph, cls, t };
   }
   function rgOut() {

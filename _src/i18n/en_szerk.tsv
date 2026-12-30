@@ -259,7 +259,7 @@ b652603	triangular
 5789f41	trapezoidal
 472c117	0 (central)
 3c4f890	The pressure has moved towards the middle: the distribution is convex and the peak is ${fmt(Math.max(...p) / S.pavg, 2)} times the average.
-55cc6e7	The ground has yielded under almost the full width of the base: the distribution is nearly uniform and the only reserve left is in the middle.
+9b0a475	The ground has yielded under almost the full width of the base: the peaks have disappeared and the distribution is nearly uniform.
 b769597	close to failure
 1ed6555	The ground has yielded under ${fmt(yl * 100, 0)} % of the base: the peaks flatten and the load is redistributed inwards. In the middle the pressure is already ${fmt(mid, 2)} times the average.
 843b943	increasing load: evening out
